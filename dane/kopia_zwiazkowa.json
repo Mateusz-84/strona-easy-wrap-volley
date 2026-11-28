@@ -52,7 +52,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-11-28T13:52",
+  "pobrano": "2026-11-28T21:51",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -257,78 +257,90 @@
    "tabela": [
     {
      "lp": 1,
-     "male_minus": 647,
-     "male_plus": 840,
-     "mecze": 10,
+     "male_minus": 738,
+     "male_plus": 926,
+     "mecze": 11,
      "nasz": true,
      "nazwa": "EASY WRAP Volley Kobyłka",
      "pkt": 27,
-     "sety_minus": 7,
-     "sety_plus": 29,
+     "sety_minus": 10,
+     "sety_plus": 30,
      "zwyciestwa": 9
     },
     {
      "lp": 2,
-     "male_minus": 719,
-     "male_plus": 843,
-     "mecze": 10,
+     "male_minus": 805,
+     "male_plus": 934,
+     "mecze": 11,
      "nasz": false,
      "nazwa": "GKS Orlęta Raszyn",
-     "pkt": 23,
-     "sety_minus": 10,
-     "sety_plus": 26,
-     "zwyciestwa": 8
+     "pkt": 26,
+     "sety_minus": 11,
+     "sety_plus": 29,
+     "zwyciestwa": 9
     },
     {
      "lp": 3,
-     "male_minus": 814,
-     "male_plus": 884,
-     "mecze": 10,
+     "male_minus": 875,
+     "male_plus": 959,
+     "mecze": 11,
      "nasz": false,
      "nazwa": "TPS Bielsk Podlaski",
-     "pkt": 22,
+     "pkt": 25,
      "sety_minus": 14,
-     "sety_plus": 25,
-     "zwyciestwa": 8
+     "sety_plus": 28,
+     "zwyciestwa": 9
     },
     {
      "lp": 4,
-     "male_minus": 809,
-     "male_plus": 858,
-     "mecze": 10,
+     "male_minus": 909,
+     "male_plus": 963,
+     "mecze": 11,
      "nasz": false,
      "nazwa": "SMS Ostrów Łaskovia Łask",
-     "pkt": 18,
-     "sety_minus": 16,
-     "sety_plus": 21,
-     "zwyciestwa": 6
+     "pkt": 20,
+     "sety_minus": 18,
+     "sety_plus": 24,
+     "zwyciestwa": 7
     },
     {
      "lp": 5,
-     "male_minus": 951,
-     "male_plus": 956,
-     "mecze": 10,
+     "male_minus": 1023,
+     "male_plus": 1051,
+     "mecze": 11,
      "nasz": false,
      "nazwa": "AZS AWF Varsovia",
-     "pkt": 16,
-     "sety_minus": 21,
-     "sety_plus": 24,
-     "zwyciestwa": 5
+     "pkt": 19,
+     "sety_minus": 22,
+     "sety_plus": 27,
+     "zwyciestwa": 6
     },
     {
      "lp": 6,
-     "male_minus": 771,
-     "male_plus": 802,
-     "mecze": 10,
+     "male_minus": 871,
+     "male_plus": 850,
+     "mecze": 11,
      "nasz": false,
-     "nazwa": "MAPEI BARYCZ Janków Przygodzki",
+     "nazwa": "ŁKS AZS UMED Łódź",
      "pkt": 15,
-     "sety_minus": 18,
-     "sety_plus": 19,
+     "sety_minus": 21,
+     "sety_plus": 20,
      "zwyciestwa": 5
     },
     {
      "lp": 7,
+     "male_minus": 846,
+     "male_plus": 863,
+     "mecze": 11,
+     "nasz": false,
+     "nazwa": "MAPEI BARYCZ Janków Przygodzki",
+     "pkt": 15,
+     "sety_minus": 21,
+     "sety_plus": 19,
+     "zwyciestwa": 5
+    },
+    {
+     "lp": 8,
      "male_minus": 810,
      "male_plus": 795,
      "mecze": 10,
@@ -338,18 +350,6 @@
      "sety_minus": 19,
      "sety_plus": 17,
      "zwyciestwa": 5
-    },
-    {
-     "lp": 8,
-     "male_minus": 819,
-     "male_plus": 775,
-     "mecze": 10,
-     "nasz": false,
-     "nazwa": "ŁKS AZS UMED Łódź",
-     "pkt": 12,
-     "sety_minus": 21,
-     "sety_plus": 17,
-     "zwyciestwa": 4
     },
     {
      "lp": 9,
@@ -365,38 +365,38 @@
     },
     {
      "lp": 10,
-     "male_minus": 863,
-     "male_plus": 845,
-     "mecze": 10,
+     "male_minus": 968,
+     "male_plus": 945,
+     "mecze": 11,
      "nasz": false,
      "nazwa": "MOS Wola AZS Warszawa",
-     "pkt": 11,
-     "sety_minus": 24,
-     "sety_plus": 17,
+     "pkt": 12,
+     "sety_minus": 27,
+     "sety_plus": 19,
      "zwyciestwa": 4
     },
     {
      "lp": 11,
-     "male_minus": 826,
-     "male_plus": 727,
-     "mecze": 10,
+     "male_minus": 901,
+     "male_plus": 779,
+     "mecze": 11,
      "nasz": false,
      "nazwa": "MUKS Krótka",
      "pkt": 9,
-     "sety_minus": 24,
+     "sety_minus": 27,
      "sety_plus": 12,
      "zwyciestwa": 2
     },
     {
      "lp": 12,
-     "male_minus": 809,
-     "male_plus": 573,
-     "mecze": 10,
+     "male_minus": 904,
+     "male_plus": 645,
+     "mecze": 11,
      "nasz": false,
      "nazwa": "MKS Kalisz II",
      "pkt": 0,
-     "sety_minus": 30,
-     "sety_plus": 3,
+     "sety_minus": 33,
+     "sety_plus": 4,
      "zwyciestwa": 0
     }
    ],
@@ -760,6 +760,36 @@
      "gosc": "MKS Kalisz II",
      "gospodarz": "ŁKS AZS UMED Łódź",
      "wynik": "3:0"
+    },
+    {
+     "data": "2026-11-28",
+     "gosc": "AZS AWF Varsovia",
+     "gospodarz": "MKS Kalisz II",
+     "wynik": "1:3"
+    },
+    {
+     "data": "2026-11-28",
+     "gosc": "ŁKS AZS UMED Łódź",
+     "gospodarz": "MUKS Krótka",
+     "wynik": "0:3"
+    },
+    {
+     "data": "2026-11-28",
+     "gosc": "TPS Bielsk Podlaski",
+     "gospodarz": "MAPEI BARYCZ Janków Przygodzki",
+     "wynik": "0:3"
+    },
+    {
+     "data": "2026-11-28",
+     "gosc": "MOS Wola AZS Warszawa",
+     "gospodarz": "SMS Ostrów Łaskovia Łask",
+     "wynik": "3:2"
+    },
+    {
+     "data": "2026-11-28",
+     "gosc": "EASY WRAP Volley Kobyłka",
+     "gospodarz": "GKS Orlęta Raszyn",
+     "wynik": "3:1"
     }
    ],
    "wyniki": {
@@ -856,6 +886,16 @@
       "25:14",
       "25:13",
       "25:14"
+     ],
+     "wynik": "3:1"
+    },
+    "/system/mecz/198/": {
+     "data": "2026-11-28",
+     "sety": [
+      "25:22",
+      "16:25",
+      "25:18",
+      "25:21"
      ],
      "wynik": "3:1"
     }
