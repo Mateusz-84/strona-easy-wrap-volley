@@ -2078,6 +2078,8 @@ class Budowa:
   <h2 class="sekcja__tytul">Zostań <span>sponsorem</span></h2>
   <p>{e(C.SPONSORZY_TEKST)}</p>
   <a class="btn btn--zolty" href="mailto:{e(C.KLUB['email'])}?subject={quote('Współpraca sponsorska')}">Napisz do nas →</a>
+  <p class="cta__mail">Albo napisz z dowolnej poczty na adres: <strong class="cta__adres">{e(C.KLUB['email'])}</strong>
+    <button type="button" class="cta__kopiuj" data-kopiuj-mail="{_koduj_mail(C.KLUB['email'])}" data-kopiuj-etykieta="Adres e-mail:">Skopiuj adres</button></p>
 </div></section>"""
         self.strona("sponsorzy.html", "Sponsorzy", "Sponsorzy i partnerzy klubu Easy Wrap Volley Kobyłka – zasięgi klubu i formy współpracy dla firm.", tresc)
 

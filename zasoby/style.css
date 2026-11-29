@@ -1556,3 +1556,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .formy-wspolpracy{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .formy-wspolpracy li{border:2px solid rgba(0,47,108,.15);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .formy-wspolpracy strong{font-size:18px}
+.cta__mail{margin:16px 0 0;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.cta__adres{font-size:19px;user-select:all;word-break:break-all}
+.cta__kopiuj{font:inherit;font-size:15px;font-weight:700;padding:8px 14px;min-height:44px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.cta__kopiuj:hover,.cta__kopiuj:focus-visible{background:var(--granat,#002F6C);color:#fff;border-color:var(--granat,#002F6C)}

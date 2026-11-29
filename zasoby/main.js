@@ -559,6 +559,10 @@ window.vkLicznik = (function () {
       el.textContent = adres;
     }
   });
+  document.querySelectorAll('[data-kopiuj-mail]').forEach(function (el) {
+    var adres = dekoduj(el.getAttribute('data-kopiuj-mail'));
+    if (adres) el.setAttribute('data-kopiuj', adres);
+  });
 })();
 
 /* Statystyki odwiedzin (bez ciasteczek, nic nie zapisujemy w przeglądarce):
@@ -676,8 +680,9 @@ window.vkLicznik = (function () {
     b.addEventListener('click', function () {
       var t = b.getAttribute('data-kopiuj'), stary = b.textContent;
       function ok() { b.textContent = 'Skopiowano ✓'; setTimeout(function () { b.textContent = stary; }, 2000); }
-      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { prompt('Adres kalendarza:', t); });
-      else prompt('Adres kalendarza:', t);
+      var etyk = b.getAttribute('data-kopiuj-etykieta') || 'Adres kalendarza:';
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { prompt(etyk, t); });
+      else prompt(etyk, t);
     });
   });
 })();
