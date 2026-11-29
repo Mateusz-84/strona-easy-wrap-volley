@@ -47,9 +47,9 @@ składach, bo wtedy każda zawodniczka często dotyka piłki. Więcej o tym prze
     },
     {
         "adres": "minisiatkowka-dwojki-trojki-czworki",
-        "tytul": "Minisiatkówka: dwójki, trójki i czwórki – jak grają najmłodsze siatkarki",
-        "opis": "Czym jest minisiatkówka i czym różnią się dwójki, trójki i czwórki? Poradnik dla rodziców dziewczynek, "
-                "które zaczynają treningi siatkówki.",
+        "tytul": "Minisiatkówka dla dzieci – zasady: dwójki, trójki, czwórki",
+        "opis": "Zasady minisiatkówki prosto: ile dzieci gra w dwójkach, trójkach i czwórkach, jak duże jest boisko "
+                "i gdzie dziewczynki grają pierwsze turnieje. Poradnik dla rodziców.",
         "zajawka": "Czym różnią się dwójki, trójki i czwórki i dlaczego dzieci grają w małych składach.",
         "data": "2026-11-15",
         "tresc": """
@@ -92,7 +92,7 @@ przechodzą do gry w większych drużynach. Pełny plan treningów znajdziesz na
     },
     {
         "adres": "jakie-buty-do-siatkowki-dla-dziecka",
-        "tytul": "Jakie buty do siatkówki dla dziecka? Poradnik przed pierwszym treningiem",
+        "tytul": "Buty do siatkówki dla dziewczynki – jakie wybrać?",
         "opis": "Jakie buty kupić córce na treningi siatkówki? Buty halowe czy do biegania, jaki rozmiar i czy potrzebne są "
                 "nakolanniki. Praktyczny poradnik dla rodziców.",
         "zajawka": "Buty halowe czy biegowe, jaki rozmiar i czy potrzebne są nakolanniki.",
@@ -125,6 +125,25 @@ można kupić później, gdy córka będzie trenować regularnie i zechce zosta�
 <h2>Nakolanniki – warto?</h2>
 <p>Na początku nauki dziewczynki często lądują na kolanach przy odbiorze niskich piłek. Miękkie nakolanniki chronią kolana
 przed otarciami i dodają pewności. Nie są obowiązkowe, ale wiele dzieci czuje się w nich swobodniej.</p>
+
+<h2>Buty siatkarskie a zwykłe halowe – czym się różnią?</h2>
+<p>Buty siatkarskie to odmiana butów halowych zaprojektowana pod skoki i szybkie zmiany kierunku. Zwykle mają lepszą
+amortyzację pod piętą i przodostopiem, mocniej trzymają piętę i mają gumę o bardzo dobrej przyczepności do parkietu.
+Dla dziewczynki, która dopiero zaczyna, zwykłe buty halowe w zupełności wystarczą. Buty typowo siatkarskie warto rozważyć,
+gdy córka trenuje regularnie dwa razy w tygodniu i dużo skacze.</p>
+
+<h2>Na co zwrócić uwagę w sklepie – krótka lista</h2>
+<ul>
+  <li>podeszwa płaska, gumowa, jasna lub oznaczona jako „non-marking”,</li>
+  <li>but nie wygina się łatwo na boki, gdy chwycisz go za piętę i czubek,</li>
+  <li>pięta jest stabilna i nie wysuwa się przy podskokach,</li>
+  <li>przed palcami zostaje około 1 cm zapasu,</li>
+  <li>sznurowanie pozwala dobrze dociągnąć but na całej długości stopy.</li>
+</ul>
+
+<h2>Kiedy wymienić buty?</h2>
+<p>Stopy dzieci szybko rosną, dlatego co kilka miesięcy warto sprawdzić, czy przed palcami nadal jest zapas. Buty trzeba też
+wymienić, gdy podeszwa się wyślizgała i przestała trzymać parkiet albo gdy but przestał stabilizować piętę.</p>
 
 <h2>Co jeszcze spakować na trening?</h2>
 <ul>
@@ -189,5 +208,107 @@ aktywności fizycznej dziennie. Dwa 90-minutowe treningi w tygodniu to solidna c
             ("Bull F.C. i in., World Health Organization 2020 guidelines on physical activity and sedentary behaviour, "
              "British Journal of Sports Medicine, 2020", "https://doi.org/10.1136/bjsports-2020-102955"),
         ],
+    },
+    {
+        "adres": "pierwszy-trening-siatkowki",
+        "tytul": "Pierwszy trening siatkówki – jak wygląda? Poradnik",
+        "opis": "Pierwszy trening siatkówki w Akademii Siatkówki Volley w Kobyłce: jak się zapisać, co zabrać, jak wygląda "
+                "90 minut zajęć i co dzieje się po treningu próbnym.",
+        "zajawka": "Zapis, co spakować, jak wyglądają zajęcia i co dalej po bezpłatnym treningu próbnym.",
+        "data": "2026-11-29",
+        "tresc": """
+<p class="lead">Pierwszy trening to dla dziewczynki przede wszystkim okazja, żeby sprawdzić, czy siatkówka jej się podoba.
+Nie trzeba umieć grać ani mieć specjalistycznego sprzętu. W Akademii Siatkówki Volley pierwszy trening jest bezpłatny,
+trzeba tylko wcześniej zapisać córkę.</p>
+
+<h2>Krok 1: zapis</h2>
+<p>Wypełnij krótki formularz na <a href="../akademia.html#zapisy">stronie Akademii</a> albo zadzwoń do koordynatora.
+Oddzwonimy lub odpiszemy w ciągu 24 godzin i zaproponujemy termin. Treningi odbywają się we wtorki i czwartki
+o 16:15 w hali przy PSP nr 3 w Kobyłce, ul. ks. Marcina Załuskiego 57.</p>
+
+<h2>Krok 2: co spakować</h2>
+<ul>
+  <li>strój sportowy: koszulka i spodenki lub legginsy,</li>
+  <li>buty halowe z jasną podeszwą – więcej w poradniku <a href="jakie-buty-do-siatkowki-dla-dziecka.html">Buty do siatkówki dla dziewczynki</a>,</li>
+  <li>butelkę wody,</li>
+  <li>gumkę do związania włosów,</li>
+  <li>bluzę na powrót do domu.</li>
+</ul>
+<p>Warto przyjechać kilka minut wcześniej, żeby córka spokojnie się przebrała i poznała trenerkę.</p>
+
+<h2>Krok 3: 90 minut zajęć</h2>
+<p>Trening trwa 90 minut i ma stały rytm:</p>
+<ul>
+  <li><strong>rozgrzewka</strong> – zabawy ruchowe, bieganie, przygotowanie stawów do wysiłku,</li>
+  <li><strong>ćwiczenia z piłką</strong> – nauka odbić, poruszania się po boisku i ustawiania pod piłkę,</li>
+  <li><strong>gra</strong> – każdy trening kończy się grą w małych składach, czyli minisiatkówką.</li>
+</ul>
+<p>Nowa zawodniczka nie musi niczego umieć. Trenerka dobiera ćwiczenia tak, żeby każda dziewczynka miała dużo kontaktu z piłką
+i od razu poczuła się częścią drużyny. Jak grają dzieci w małych składach, opisujemy w poradniku
+<a href="minisiatkowka-dwojki-trojki-czworki.html">Minisiatkówka dla dzieci</a>.</p>
+
+<h2>Kto prowadzi zajęcia?</h2>
+<p>Treningi prowadzi Natalia Bielińska, rozgrywająca drużyny Easy Wrap Volley Kobyłka, która gra w 2. lidze kobiet.
+Klub stosuje Standardy Ochrony Małoletnich.</p>
+
+<h2>Krok 4: po treningu</h2>
+<p>Po treningu próbnym nie masz żadnych zobowiązań. Porozmawiaj z córką, jak się czuła. Umowę podpisujemy dopiero wtedy,
+gdy córka będzie chciała trenować siatkówkę. Ile kosztują regularne treningi, opisujemy w poradniku
+<a href="ile-kosztuje-siatkowka-dla-dziecka.html">Ile kosztuje siatkówka dla dziecka</a>.</p>
+
+<h2>Najczęstsze obawy rodziców</h2>
+<ul>
+  <li><strong>„Córka jest nieśmiała.”</strong> W drużynie dzieci szybko się poznają, a gra w małych składach sprzyja współpracy.</li>
+  <li><strong>„Nigdy nie grała.”</strong> To nie problem – uczymy od zera.</li>
+  <li><strong>„Nie jest wysoka.”</strong> Na początku liczą się chęci i koordynacja, a nie wzrost.</li>
+</ul>
+""",
+        "zrodla": [],
+    },    {
+        "adres": "ile-kosztuje-siatkowka-dla-dziecka",
+        "tytul": "Ile kosztuje siatkówka dla dziecka? Treningi i sprzęt",
+        "opis": "Ile kosztuje siatkówka dla dziewczynki w Kobyłce: opłata miesięczna w Akademii Siatkówki Volley, koszt jednego "
+                "treningu, sprzęt na start i to, za co nie trzeba płacić.",
+        "zajawka": "Opłata miesięczna, koszt jednego treningu, sprzęt na start i bezpłatny trening próbny.",
+        "data": "2026-11-29",
+        "tresc": """
+<p class="lead">Na start siatkówka nie wymaga drogiego sprzętu: na pierwsze treningi wystarczą buty halowe
+i zwykły strój sportowy. Poniżej zbieramy koszty w Akademii Siatkówki Volley w Kobyłce.</p>
+
+<h2>Opłata za treningi</h2>
+<ul>
+  <li><strong>2 treningi w tygodniu</strong> – 180 zł miesięcznie,</li>
+  <li><strong>1 trening w tygodniu</strong> – 130 zł miesięcznie.</li>
+</ul>
+<p>Każdy trening trwa 90 minut. Przy dwóch treningach w tygodniu córka ma w miesiącu 8–10 zajęć, czyli jeden
+90-minutowy trening kosztuje około 18–23 zł. Przy jednym treningu w tygodniu (4–5 zajęć) to około 26–33 zł za trening.
+Cennik jest taki sam dla dziewczynek z Kobyłki i z innych miejscowości.</p>
+
+<h2>Co jest bezpłatne?</h2>
+<ul>
+  <li>pierwszy trening próbny – trzeba tylko wcześniej zapisać córkę,</li>
+  <li>wstęp na mecze drużyny Easy Wrap Volley Kobyłka w Kobyłce – to dobry sposób, żeby córka zobaczyła siatkówkę na żywo.</li>
+</ul>
+
+<h2>Sprzęt na start</h2>
+<ul>
+  <li><strong>buty halowe</strong> z jasną podeszwą – jedyny zakup, którego nie warto pomijać
+      (zobacz poradnik <a href="jakie-buty-do-siatkowki-dla-dziecka.html">Buty do siatkówki dla dziewczynki</a>),</li>
+  <li><strong>strój sportowy</strong> – wystarczy taki, który córka już ma,</li>
+  <li><strong>nakolanniki</strong> – nieobowiązkowe, ale wiele dziewczynek czuje się w nich pewniej.</li>
+</ul>
+<p>Na start nie trzeba kupować specjalistycznych butów siatkarskich – można je rozważyć później,
+gdy córka będzie trenować regularnie.</p>
+
+<h2>Pytania o koszty</h2>
+<p>O formę płatności i szczegóły w trakcie sezonu zapytaj koordynatora Akademii – telefonicznie lub mailowo
+na akademia@volleykobylka.pl.</p>
+
+<h2>Jak zacząć bez ryzyka?</h2>
+<p>Zapisz córkę na <a href="../akademia.html#zapisy">bezpłatny trening próbny</a>. Umowę podpisujemy dopiero wtedy,
+gdy córka będzie chciała trenować. Jak wygląda pierwsze spotkanie, opisujemy w poradniku
+<a href="pierwszy-trening-siatkowki.html">Jak wygląda pierwszy trening siatkówki</a>.</p>
+""",
+        "zrodla": [],
     },
 ]

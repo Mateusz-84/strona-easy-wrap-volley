@@ -416,7 +416,7 @@ def uklad(tytul, opis, tresc, aktywna, p, belka_html, wersja, pelny=None):
 <body class="strefa-druzyna">
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
 <div class="belka belka--przejscie"><div class="kontener">
-  <a class="belka__wroc" href="{p}index.html">← volleykobylka.pl</a>
+  <a class="belka__wroc" href="{p or './'}">← volleykobylka.pl</a>
   <a class="belka__druga" href="{p}akademia.html">Akademia Siatkówki Volley<span class="belka__dopisek"> – siatkówka w Kobyłce dla dzieci</span> ↗</a>
 </div></div>
 {belka_html}
@@ -446,7 +446,7 @@ def uklad(tytul, opis, tresc, aktywna, p, belka_html, wersja, pelny=None):
         <li><a href="{p}akademia.html#ochrona">Ochrona małoletnich</a></li></ul></div>
     </div>
     {APLIKACJA_HTML}{przyjaciele_html()}<p class="stopka__lokalnie">{TEKST_LOKALNY}</p>
-    <div class="stopka__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])} · <a href="{p}index.html">volleykobylka.pl</a></span>
+    <div class="stopka__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])} · <a href="{p or './'}">volleykobylka.pl</a></span>
       {licznik_html()}
       <a href="{p}polityka-prywatnosci.html">Polityka prywatności i cookies</a></div>
   </div>
@@ -479,7 +479,7 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
 <body class="strefa-akademia">
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
 <div class="belka belka--akademia"><div class="kontener">
-  <a class="belka__wroc" href="{p}index.html">← volleykobylka.pl</a>
+  <a class="belka__wroc" href="{p or './'}">← volleykobylka.pl</a>
   <a class="belka__druga" href="{p}{START_DRUZYNY}">Easy Wrap Volley Kobyłka – 2. liga ↗</a>
 </div></div>
 <header class="naglowek naglowek--akademia">
@@ -509,7 +509,7 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
         <li><a href="{p}{START_DRUZYNY}">Easy Wrap Volley Kobyłka →</a></li></ul></div>
     </div>
     {APLIKACJA_HTML}{przyjaciele_html()}<p class="stopka__lokalnie">{TEKST_LOKALNY}</p>
-    <div class="stopka__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])} · <a href="{p}index.html">volleykobylka.pl</a></span>
+    <div class="stopka__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])} · <a href="{p or './'}">volleykobylka.pl</a></span>
       {licznik_html()}
       <a href="{p}polityka-prywatnosci.html">Polityka prywatności i cookies</a></div>
   </div>

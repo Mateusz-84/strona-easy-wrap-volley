@@ -2421,7 +2421,7 @@ Krótka wersja dla dzieci jest na stronie <a href="{p}akademia.html#ochrona">Aka
         def tresc(p):
             return f"""
 {S.plakat_podstrony(p, 'Aut!', 'Błąd 404 – nie ma takiej strony', '404')}
-<section class="sekcja"><div class="kontener"><a class="btn btn--zolty" href="{p}index.html">Wróć na stronę główną →</a></div></section>"""
+<section class="sekcja"><div class="kontener"><a class="btn btn--zolty" href="{p or './'}">Wróć na stronę główną →</a></div></section>"""
         # Strona 404 pokazuje się pod dowolnym błędnym adresem, więc linki muszą być pełne
         adres = (C.KLUB.get("adres_strony") or "").rstrip("/")
         self.strona("404.html", "Nie znaleziono strony", "Nie ma takiej strony.", tresc, aktywna="",
