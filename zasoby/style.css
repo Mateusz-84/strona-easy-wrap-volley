@@ -1560,3 +1560,13 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .cta__adres{font-size:19px;user-select:all;word-break:break-all}
 .cta__kopiuj{font:inherit;font-size:15px;font-weight:700;padding:8px 14px;min-height:44px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .cta__kopiuj:hover,.cta__kopiuj:focus-visible{background:var(--granat,#002F6C);color:#fff;border-color:var(--granat,#002F6C)}
+/* Strony miast Akademii: plan, cennik, trenerka */
+.ak-lokalna__tabela{width:100%;max-width:520px;border-collapse:collapse;margin:0 0 18px;font-size:17px}
+.ak-lokalna__tabela caption{text-align:left;font-weight:700;padding:0 0 6px}
+.ak-lokalna__tabela td{padding:10px 12px;border-bottom:1px solid rgba(0,47,108,.15)}
+.ak-lokalna__tabela td:last-child{text-align:right;font-weight:700}
+.ak-lokalna__trener{display:flex;gap:18px;align-items:flex-start}
+.ak-lokalna__foto{width:120px;height:auto;border-radius:12px;flex:none;background:#e8f0fb}
+@media (max-width:480px){.ak-lokalna__trener{flex-direction:column}}
+.ak-ramka__miasta{margin:14px 0 0;font-size:15px}
+.ak-dojazd__wstep{margin:0 0 10px}

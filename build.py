@@ -73,7 +73,7 @@ def przygotuj_mecz(m, druzyna):
         a, b = (int(x) for x in m["wynik"].split(":"))
         wygrana = (a > b) if u_siebie else (b > a)
     d = date.fromisoformat(m["data"])
-    hala = m.get("hala")
+    hala = (m.get("hala") or "").strip(" ;,") or None
     if not hala and u_siebie and druzyna == GLOWNA:
         hala = C.HALA_DOMOWA["nazwa"]
     return {
@@ -839,13 +839,13 @@ class Budowa:
                         + (f" (sety {', '.join(m.get('sety') or [])})" if m.get("sety") else "")
                         + (f". MVP: {m['mvp']}" if m.get("mvp") else "") + f". {d.strftime('%d.%m.%Y')}"
                         + (f", {hala}" if hala else "") + ".")
-                pelny = f"{gosp['krotko']} – {gosc['krotko']} {m['wynik']} – wynik meczu {d.strftime('%d.%m.%Y')} | Volley Kobyłka"
+                pelny = f"{gosp['krotko']} – {gosc['krotko']} {m['wynik']} – wynik meczu {d.strftime('%d.%m.%Y')}"
             else:
                 tytul = f"{gosp['krotko']} – {gosc['krotko']}"
                 opis = (f"Zapowiedź meczu {liga}: {gosp['nazwa']} – {gosc['nazwa']}, {S.data_pl(d)}"
                         + (f", godz. {m['godzina']}" if m.get("godzina") else "") + (f", {hala}" if hala else "")
                         + (". Wstęp wolny" if m["u_siebie"] and C.KLUB.get("wstep_wolny") else "") + ".")
-                pelny = f"{gosp['krotko']} – {gosc['krotko']}, {d.strftime('%d.%m.%Y')} – zapowiedź meczu | Volley Kobyłka"
+                pelny = f"{gosp['krotko']} – {gosc['krotko']}, {d.strftime('%d.%m.%Y')} – zapowiedź"
             obraz = None
             if rozegrany and m.get("grafika_wyniku") and S.jest_plik(m["grafika_wyniku"]):
                 obraz = "img/" + m["grafika_wyniku"]
@@ -1357,10 +1357,9 @@ class Budowa:
                      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zadzwoń</a>'
                      if tel else '<a class="ak-pasek__plan" href="#plan">Plan treningów</a>')
                   + '</nav>')
-        html = S.uklad_akademii("Siatkówka w Kobyłce dla dzieci – Akademia Siatkówki Volley (dziewczęta, klasy 3–6)",
-                                "Siatkówka w Kobyłce dla dzieci (blisko Wołomina, Marek i Zielonki) – Akademia Siatkówki Volley: "
-                                "treningi dla dziewcząt z klas 3–6 SP, wtorki i czwartki 16:15–17:45. "
-                                "Pierwszy trening za darmo, zapisy online.",
+        html = S.uklad_akademii("Siatkówka w Kobyłce dla dzieci – Akademia Siatkówki Volley",
+                                "Treningi siatkówki dla dziewcząt z klas 3–6 w Kobyłce, blisko Wołomina, Marek i Radzymina: "
+                                "wt. i czw. 16:15–17:45. Pierwszy trening gratis – zapisz córkę.",
                                 tresc, p, self.wersja, aktualnosci=bool(na))
         zapisz("akademia.html", html)
         self.ak_strony_lokalne()
@@ -1581,6 +1580,25 @@ class Budowa:
         bezpiecznie = ("<ul><li>Klub stosuje Standardy Ochrony Małoletnich.</li>"
                        "<li>Zajęcia prowadzi Natalia Bielińska, zawodniczka 2. ligi kobiet.</li>"
                        f"<li>Cennik bez niespodzianek: {e(ceny)}.</li></ul>")
+        trener = (A.get("trenerzy") or [{}])[0]
+        def wspolne_bloki(d):
+            plan = "".join(f'<tr><td>{e(t["dzien"].capitalize())}</td><td>{e(t["od"])}–{e(t["do"])}</td></tr>'
+                           for t in A.get("harmonogram") or [])
+            ceny_html = "".join(f'<tr><td>{e(c["co"])}</td><td>{e(c["cena"])}</td></tr>' for c in cennik)
+            foto = (f'<img class="ak-lokalna__foto" src="{S.src_img("", trener["zdjecie"])}" alt="{e(trener["imie"])} {e(trener["nazwisko"])} – trenerka Akademii Siatkówki Volley" width="160" height="195" loading="lazy">'
+                    if trener.get("zdjecie") and S.jest_plik(trener["zdjecie"]) else "")
+            poradniki = "".join(f'<li><a href="akademia-poradnik/{y["adres"]}.html">{e(y["tytul"])}</a></li>'
+                                for y in PR.PORADNIKI if y["adres"] in ("pierwszy-trening-siatkowki", "ile-kosztuje-siatkowka-dla-dziecka",
+                                                                         "od-ilu-lat-siatkowka-dla-dziewczynki", "jakie-buty-do-siatkowki-dla-dziecka"))
+            return (f'<div class="ak-lokalna__blok"><h2>Plan treningów i cennik</h2>'
+                    f'<table class="ak-lokalna__tabela"><caption>Treningi dla dziewcząt z klas 3–6, hala przy PSP nr 3 w Kobyłce</caption>'
+                    f'<tbody>{plan}</tbody></table>'
+                    f'<table class="ak-lokalna__tabela"><caption>Opłata miesięczna – taka sama bez względu na miejscowość</caption>'
+                    f'<tbody>{ceny_html}</tbody></table></div>'
+                    + (f'<div class="ak-lokalna__blok ak-lokalna__trener">{foto}<div><h2>Kto prowadzi treningi</h2>'
+                       f'<p><strong>{e(trener["imie"])} {e(trener["nazwisko"])}</strong> – {e((trener.get("opis") or "")[:1].lower() + (trener.get("opis") or "")[1:])}</p></div></div>'
+                       if trener.get("imie") else "")
+                    + (f'<div class="ak-lokalna__blok"><h2>Poradnik dla rodziców</h2><ul>{poradniki}</ul></div>' if poradniki else ""))
         strony = {
             "kobylka": dict(
                 miasto="Kobyłka", miejscownik="Kobyłce",
@@ -1602,25 +1620,32 @@ class Budowa:
                      ("Czy córka musi chodzić do PSP nr 3?", "Nie. Zapraszamy dziewczynki ze wszystkich szkół.")]),
             "wolomin": dict(
                 miasto="Wołomin", miejscownik="Wołominie",
-                title="Siatkówka dla dzieci Wołomin i okolice – Akademia Volley",
-                opis="Treningi siatkówki dla dziewczynek z klas 3–6 – blisko Wołomina, w Kobyłce. Wtorki i czwartki 16:15–17:45. "
-                     "Pierwszy trening za darmo.",
-                h1="Siatkówka dla dziewczynek z Wołomina",
-                wstep="Mieszkasz w Wołominie i szukasz zajęć, na których córka się wybiega i znajdzie przyjaciółki? "
-                      f"Akademia Siatkówki Volley trenuje dziewczynki z klas 3–6 w sąsiedniej Kobyłce – w {hala}.",
-                sekcje=[("Z Wołomina do hali w Kobyłce",
-                         "<p>Kobyłka sąsiaduje z Wołominem, a trening zaczyna się o 16:15 – zdążycie dojechać po lekcjach.</p>"
-                         + trasa("Wołomin", "Wołomina")),
-                        ("Dlaczego warto dojechać do Kobyłki",
-                         "<ul><li>Grupa tylko dla dziewcząt w podobnym wieku.</li>"
-                         "<li>Trenerka gra w 2. lidze kobiet w Easy Wrap Volley Kobyłka.</li>"
-                         f"<li>Jasny cennik: {e(ceny)}.</li>"
-                         "<li>Klub stosuje Standardy Ochrony Małoletnich.</li></ul>"),
+                title="Siatkówka dla dzieci Wołomin – Akademia Siatkówki Volley",
+                opis="Siatkówka dla dzieci z Wołomina: treningi dla dziewczynek z klas 3–6 tuż obok, w Kobyłce. "
+                     "Wt. i czw. 16:15–17:45, trenerka z 2. ligi. Pierwszy trening gratis.",
+                h1="Siatkówka dla dzieci z Wołomina – treningi tuż obok, w Kobyłce",
+                wstep="Szukasz siatkówki dla dziecka w Wołominie? Akademia Siatkówki Volley trenuje dziewczynki z klas 3–6 "
+                      f"w sąsiedniej Kobyłce – w {hala}. Zajęcia są we wtorki i czwartki o 16:15, więc zdążycie dojechać po lekcjach.",
+                sekcje=[("Z Wołomina na trening do Kobyłki",
+                         "<p>Kobyłka graniczy z Wołominem, a treningi odbywają się w hali przy PSP nr 3, ul. ks. Marcina Załuskiego 57. "
+                         "Trening zaczyna się o 16:15 i kończy o 17:45, więc córka może przyjechać prosto po lekcjach.</p>" + trasa("Wołomin", "Wołomina")),
+                        ("Dla dziewczynek z całej gminy Wołomin",
+                         "<p>Zapraszamy dziewczynki z Wołomina i okolicznych miejscowości, m.in. z Ossowa, Majdanu, Duczek i Czarnej. "
+                         "Nie trzeba chodzić do szkoły w Kobyłce ani mieszkać w Kobyłce – cennik i zasady są takie same dla wszystkich.</p>"),
+                        ("Dlaczego rodzice z Wołomina wybierają Akademię Volley",
+                         "<ul><li><strong>Grupa tylko dla dziewcząt</strong> z klas 3–6 – córka trenuje z rówieśniczkami.</li>"
+                         "<li><strong>Trenerka z 2. ligi</strong> – zajęcia prowadzi Natalia Bielińska, rozgrywająca Easy Wrap Volley Kobyłka.</li>"
+                         "<li><strong>Prawdziwa drużyna na wyciągnięcie ręki</strong> – na mecze 2. ligi w Kobyłce wstęp jest wolny.</li>"
+                         "<li><strong>Bez ryzyka</strong> – pierwszy trening jest bezpłatny, a umowę podpisujemy dopiero, gdy córka chce trenować.</li>"
+                         "<li><strong>Bezpieczeństwo</strong> – klub stosuje Standardy Ochrony Małoletnich.</li></ul>"),
                         ("Jak zacząć", kroki)],
                 faq=[("Czy przyjmujecie dziewczynki z wołomińskich szkół?",
-                      "Tak. W Akademii trenują dziewczynki z różnych szkół i miejscowości."),
+                      "Tak. W Akademii trenują dziewczynki z różnych szkół i miejscowości, także z Wołomina."),
+                     ("Gdzie odbywają się treningi?", "W hali przy PSP nr 3 w Kobyłce, ul. ks. Marcina Załuskiego 57. Kobyłka graniczy z Wołominem."),
                      ("Czy opłata jest wyższa dla osób spoza Kobyłki?", "Nie. Cennik jest taki sam dla wszystkich."),
-                     ("Ile trwa trening?", "90 minut, dwa razy w tygodniu – we wtorki i czwartki.")]),
+                     ("Ile trwa trening?", "90 minut, we wtorki i czwartki od 16:15 do 17:45."),
+                     ("Czy córka musi umieć grać w siatkówkę?", "Nie. Uczymy od podstaw – wystarczą chęci i strój sportowy."),
+                     ("Czy pierwszy trening jest płatny?", "Nie. Pierwszy trening jest bezpłatny i bez zobowiązań – trzeba tylko wcześniej zapisać córkę.")]),
             "marki": dict(
                 miasto="Marki", miejscownik="Markach",
                 title="Siatkówka dla dziewczynek – Marki i okolice | Akademia Volley",
@@ -1661,21 +1686,37 @@ class Budowa:
                      ("Czy pierwszy trening jest płatny?", "Nie. Pierwszy trening jest bezpłatny i bez zobowiązań – trzeba tylko wcześniej zapisać córkę.")]),
             "radzymin": dict(
                 miasto="Radzymin", miejscownik="Radzyminie",
-                title="Siatkówka dla dzieci – Radzymin i okolice | Akademia Volley",
-                opis="Treningi siatkówki dla dziewczynek z klas 3–6 z Radzymina i okolic – w Kobyłce, wtorki i czwartki "
-                     "16:15–17:45. Zapisz córkę na darmowy trening próbny.",
-                h1="Siatkówka dla dziewczynek z Radzymina",
-                wstep="Szukasz zajęć sportowych dla córki w okolicach Radzymina? Akademia Siatkówki Volley trenuje dziewczynki "
-                      f"z klas 3–6 w Kobyłce, w tym samym powiecie wołomińskim – w {hala}.",
-                sekcje=[("Z Radzymina do hali w Kobyłce",
-                         "<p>Trening zaczyna się o 16:15 i trwa 90 minut. Sprawdź dojazd:</p>" + trasa("Radzymin", "Radzymina")),
-                        ("Trenerka z drużyny lidera 2. ligi",
-                         "<p>Zajęcia prowadzi Natalia Bielińska, rozgrywająca Easy Wrap Volley Kobyłka. Dziewczynki uczą się "
-                         "od zawodniczki, którą mogą potem oglądać na meczach – wstęp na mecze w Kobyłce jest wolny.</p>"),
+                title="Siatkówka dla dzieci Radzymin – Akademia Siatkówki Volley",
+                opis="Siatkówka dla dzieci z Radzymina: treningi dla dziewczynek z klas 3–6 w Kobyłce. "
+                     "Wt. i czw. 16:15–17:45, trenerka z 2. ligi. Pierwszy trening gratis.",
+                h1="Siatkówka dla dzieci z Radzymina – treningi dla dziewczynek w Kobyłce",
+                wstep="Szukasz siatkówki dla dziecka w okolicach Radzymina? Akademia Siatkówki Volley trenuje dziewczynki z klas 3–6 "
+                      f"w Kobyłce, w tym samym powiecie wołomińskim – w {hala}. Treningi są we wtorki i czwartki od 16:15 do 17:45.",
+                sekcje=[("Z Radzymina na trening do Kobyłki",
+                         "<p>Radzymin i Kobyłka leżą w powiecie wołomińskim. Trening zaczyna się o 16:15, więc po lekcjach jest czas "
+                         "na spokojny dojazd. Sprawdź trasę z Radzymina do hali przy ul. ks. Marcina Załuskiego 57:</p>"
+                         + trasa("Radzymin", "Radzymina")),
+                        ("Dla dziewczynek z gminy Radzymin",
+                         "<p>Zapraszamy dziewczynki z Radzymina i okolicznych miejscowości, m.in. ze Słupna, Nadmy i Ciemnego. "
+                         "Grupa jest dla uczennic klas 3–6 szkoły podstawowej, a cennik jest taki sam dla wszystkich.</p>"),
+                        ("Trenerka z drużyny 2. ligi",
+                         "<p>Zajęcia prowadzi Natalia Bielińska, rozgrywająca Easy Wrap Volley Kobyłka w 2. lidze kobiet. "
+                         "Wcześniej grała m.in. w AZS UMCS Lublin, Nike Węgrów i WTS KDBS Włocławek. Dziewczynki uczą się od zawodniczki, "
+                         "którą mogą potem oglądać na meczach – wstęp na mecze w Kobyłce jest wolny.</p>"),
+                        ("Co córka zyska na treningach",
+                         "<ul><li>ruch dwa razy w tygodniu pod okiem trenerki,</li>"
+                         "<li>naukę odbić i gry w minisiatkówkę od podstaw,</li>"
+                         "<li>drużynę rówieśniczek i nowe koleżanki,</li>"
+                         "<li>pewność siebie, która rośnie z każdym treningiem.</li></ul>"),
                         ("Jak zacząć", kroki)],
                 faq=[("Czy przyjmujecie dziewczynki spoza Kobyłki?",
                       "Tak. W Akademii trenują dziewczynki z różnych szkół i miejscowości powiatu wołomińskiego."),
+                     ("Gdzie odbywają się treningi?", "W hali przy PSP nr 3 w Kobyłce, ul. ks. Marcina Załuskiego 57."),
                      ("Czy opłata jest wyższa dla osób spoza Kobyłki?", "Nie. Cennik jest taki sam dla wszystkich."),
+                     ("Czy można chodzić tylko raz w tygodniu?",
+                      next((f'Tak. Jeden trening w tygodniu kosztuje {e(c["cena"].replace(" / mies.", ""))} miesięcznie.'
+                            for c in cennik if c["co"].startswith("1 ")), "Tak.")),
+                     ("Czy córka musi umieć grać w siatkówkę?", "Nie. Uczymy od podstaw – wystarczą chęci."),
                      ("Czy pierwszy trening jest płatny?", "Nie. Pierwszy trening jest bezpłatny i bez zobowiązań – trzeba tylko wcześniej zapisać córkę.")]),
         }
         for klucz in A["strony_lokalne"]:
@@ -1684,8 +1725,9 @@ class Budowa:
                 continue
             sciezka = f"siatkowka-dla-dzieci-{klucz}.html"
             sekcje = "".join(f'<div class="ak-lokalna__blok"><h2>{e(t)}</h2>{h}</div>' for t, h in d["sekcje"])
+            sekcje += wspolne_bloki(d)
             formularz = self.ak_formularz(A, f"strona lokalna: {d['miasto']}") if A.get("zapis_email") else ""
-            inne = " · ".join(f'<a href="siatkowka-dla-dzieci-{k}.html">{e(strony[k]["miasto"])}</a>'
+            inne = " · ".join(f'<a href="siatkowka-dla-dzieci-{k}.html">siatkówka dla dzieci {e(strony[k]["miasto"])}</a>'
                               for k in A["strony_lokalne"] if k != klucz and k in strony)
             tresc = f"""
 <section class="ak-hero ak-hero--lokalna" aria-labelledby="ak-tytul">
@@ -1783,12 +1825,14 @@ class Budowa:
         cel = quote("ul. ks. Marcina Załuskiego 57, 05-230 Kobyłka")
         miasta = [("Wołomin", "Wołomina"), ("Zielonka", "Zielonki"), ("Marki", "Marek"), ("Radzymin", "Radzymina"),
                   ("Warszawa Targówek", "Warszawy (Targówek)")]
-        lokalne = {"Wołomin": "wolomin", "Zielonka": "zielonka", "Marki": "marki"}
+        lokalne = {"Wołomin": "wolomin", "Zielonka": "zielonka", "Marki": "marki", "Radzymin": "radzymin"}
         linki = "".join(
-            (f'<li><a href="siatkowka-dla-dzieci-{lokalne[m]}.html">z {e(d)} →</a></li>' if m in lokalne else
+            (f'<li><a href="siatkowka-dla-dzieci-{lokalne[m]}.html">Siatkówka dla dzieci {e(m)} →</a></li>' if m in lokalne else
              f'<li><a href="https://www.google.com/maps/dir/?api=1&amp;origin={quote(m)}&amp;destination={cel}" '
              f'rel="noopener" target="_blank">z {e(d)} →</a></li>') for m, d in miasta)
-        return f'<h3 class="ak-dojazd__tytul">Dojazd z okolicy</h3><ul class="ak-dojazd">{linki}</ul>'
+        return (f'<h3 class="ak-dojazd__tytul">Trenują u nas dziewczynki z całej okolicy</h3>'
+                f'<p class="ak-dojazd__wstep">Na treningi w Kobyłce przyjeżdżają dziewczynki z sąsiednich miast. Sprawdź informacje i dojazd dla swojej miejscowości:</p>'
+                f'<ul class="ak-dojazd">{linki}</ul>')
 
     def ak_poradnik_sekcja(self, p=""):
         karty = "".join(
@@ -1818,7 +1862,12 @@ class Budowa:
             przyciski += f'<a class="btn btn--obrys" href="tel:{S.tel_link(tel)}">Zadzwoń: {e(tel)}</a>'
         return (f'<aside class="ak-ramka"><p class="ak-ramka__nad">Akademia Siatkówki Volley · Kobyłka</p>'
                 f'<h2>Zapisz córkę na siatkówkę</h2><p>{fakty}. Hala przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Pierwszy trening jest bezpłatny.</p>'
-                f'<div class="ak-przyciski">{przyciski}</div></aside>')
+                f'<div class="ak-przyciski">{przyciski}</div>'
+                + (f'<p class="ak-ramka__miasta">Trenują u nas dziewczynki z okolicy: ' + ", ".join(
+                    f'<a href="{p}siatkowka-dla-dzieci-{k}.html">{n}</a>' for k, n in
+                    [("kobylka", "Kobyłka"), ("wolomin", "Wołomin"), ("marki", "Marki"), ("zielonka", "Zielonka"), ("radzymin", "Radzymin")]
+                    if k in (A.get("strony_lokalne") or [])) + '</p>' if A.get("strony_lokalne") else "")
+                + '</aside>')
 
     def ak_artykul_ld(self, sciezka, tytul, opis, data_iso, obraz, autor=None, zrodla=()):
         baza = C.KLUB["adres_strony"].rstrip("/") + "/"

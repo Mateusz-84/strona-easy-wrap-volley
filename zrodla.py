@@ -676,7 +676,7 @@ def aktualnosci_fb(czesc, konfig, bez_internetu=False):
         strona = (konfig.get(czesc) or {}).get("strona")
         return kopia["posty"], None, f"aktualności FB ({czesc}): w META_TOKEN brak tokenu strony „{strona}” – pokazuję zapisane posty"
     try:
-        nowe = posty_strony_fb(token, konfig.get("ile", 12))
+        nowe = posty_strony_fb(token, konfig.get("pobierz", konfig.get("ile", 12)))
     except Exception as blad:
         return kopia["posty"], None, f"aktualności FB ({czesc}): nie udało się odczytać ({blad_meta(blad)}) – pokazuję zapisane posty"
 
@@ -694,6 +694,11 @@ def aktualnosci_fb(czesc, konfig, bez_internetu=False):
             zdjecie = (stare.get(n["id"]) or {}).get("zdjecie")
         posty.append({"id": n["id"], "opis": n["opis"], "czas": n["czas"], "link": n["link"], "zdjecie": zdjecie})
 
+    # Archiwum: starsze posty, których API już nie zwraca, zostają na stronie (stare adresy dalej działają)
+    if konfig.get("archiwum", True):
+        nowe_id = {p["id"] for p in posty}
+        posty += [p for p in kopia["posty"] if p["id"] not in nowe_id]
+        posty.sort(key=lambda p: p.get("czas") or "", reverse=True)
     posprzataj_zdjecia_fb(czesc, posty)
     os.makedirs(os.path.dirname(plik), exist_ok=True)
     with open(plik, "w", encoding="utf-8") as f:

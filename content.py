@@ -96,7 +96,9 @@ META = {
 POSTY_FB = {
     "wlaczone": True,
     "godziny": [2, 4, 7, 9, 12, 14, 16, 18, 22],  # o której sprawdzać nowe posty (czas polski)
-    "ile": 12,                          # ile ostatnich postów pokazywać
+    "ile": 12,                          # ile ostatnich postów pokazywać (gdy brak "pobierz")
+    "pobierz": 50,                      # ile ostatnich postów pobierać przy każdym sprawdzeniu
+    "archiwum": True,                   # starsze posty zostają na stronie – ich adresy nie znikają z Google
     "usun_hashtagi": True,              # hashtagi na końcu opisu nie trafiają na stronę
     # Posty z FB, których NIE pokazywać na stronie (numer posta = koniec linku do posta na FB)
     "ukryj": [
