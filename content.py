@@ -410,6 +410,27 @@ SPONSORZY = {
 # Wynik każdego miesiąca trafia do dziennika: dane/licznik.json i dane/dziennik-wejsc.csv (zakładka „Statystyki”).
 LICZNIK = {"wlaczony": True, "przestrzen": "volleykobylka-pl", "klucz": "wejscia"}
 
+# Zasięgi klubu do strony „Sponsorzy” – dane z Meta Business Suite (aktualizować co kwartał)
+ZASIEGI = {
+    "okres": "grudzień 2025 – listopad 2026",
+    "zrodlo": "Meta Business Suite",
+    "liczby": [
+        ("546 tys.", "wyświetleń treści na Facebooku w 12 miesięcy"),
+        ("322 tys.", "wyświetleń treści na Instagramie w 12 miesięcy"),
+        ("2 400+", "obserwujących na Facebooku i Instagramie"),
+        ("23 tys.", "wyświetleń najpopularniejszego posta sezonu"),
+    ],
+    "przyklad": ("Nagroda fortisGO MVP meczu: 14 publikacji, ponad 37 tys. wyświetleń. "
+                 "Logo i nazwa partnera są na grafice, w opisie posta i przy wręczeniu statuetki na hali."),
+    "formy": [
+        ("Sponsor meczu", "Nazwa partnera w zapowiedzi i relacji, plansza na telebimie, wręczenie nagrody na hali."),
+        ("Nagroda MVP meczu", "Statuetka z nazwą partnera po każdym meczu domowym i post z bohaterką meczu."),
+        ("Partner Akademii", "Logo na koszulkach treningowych dzieci i w komunikacji do rodziców."),
+        ("Partner klubu", "Logo na strojach, banerach i grafikach meczowych przez cały sezon."),
+        ("Sponsor strategiczny", "Najwyższa ranga, wydarzenia dla pracowników i raport ekspozycji po sezonie."),
+    ],
+}
+
 SPONSORZY_TEKST = ("Wspierasz lokalny sport? Pokaż swoją markę na meczach 2. ligi, "
                    "w mediach klubu i na koszulkach Akademii. Napisz do nas.")
 
@@ -455,7 +476,7 @@ AKADEMIA = {
     "zapis_email": "akademia@volleykobylka.pl",
     "cta": "Zapisz dziecko na darmowy trening próbny",      # jeden napis na wszystkich przyciskach zapisu
     # Strony lokalne (SEO): siatkowka-dla-dzieci-<adres>.html – teksty w build.py (ak_strony_lokalne)
-    "strony_lokalne": ["kobylka", "wolomin", "marki", "zielonka"],
+    "strony_lokalne": ["kobylka", "wolomin", "marki", "zielonka", "radzymin"],
     "zdjecie": None,            # zdjęcie do nagłówka, np. "akademia/hero.webp"
     # Grupy – DO UZUPEŁNIENIA. Pusta lista = sekcja się nie pokazuje.
     #   Wzór: {"nazwa": "Mini Volley", "wiek": "7–10 lat", "opis": "Zabawa z piłką i pierwsze odbicia."},

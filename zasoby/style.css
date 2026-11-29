@@ -1536,3 +1536,23 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .ak-lokalna__blok h2{font-size:32px;line-height:1.05;color:var(--ak-ciemny,#0E3C8C);margin:0 0 8px}
 .ak-lokalna__blok p,.ak-lokalna__blok li{font-size:17px;line-height:1.55}
 .ak-lokalna__blok .ak-kroki li{padding:12px 12px 12px 64px}
+
+/* Baner Akademii na stronach drużyny */
+.ak-baner{background:radial-gradient(70% 90% at 90% 10%,rgba(255,214,90,.28) 0,transparent 60%),linear-gradient(135deg,#0E3C8C,#1C6FD1);color:#fff;padding:40px 0}
+.ak-baner__wnetrze{display:grid;gap:20px;align-items:center}
+.ak-baner__nad{margin:0 0 6px;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#FFD65A}
+.ak-baner__tytul{font-family:var(--font-naglowki);font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;color:#fff}
+.ak-baner__tekst{font-size:17px;line-height:1.5;max-width:62ch;margin:0}
+.ak-baner__akcje{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ak-baner__link{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:900px){.ak-baner__wnetrze{grid-template-columns:1fr auto;gap:40px}}
+/* Sponsorzy: klub w liczbach i formy współpracy */
+.zasiegi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.zasiegi__pole{background:var(--tlo-granat,#0B2550);color:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.zasiegi__pole strong{font-family:var(--font-naglowki);font-size:clamp(36px,6vw,52px);line-height:1;color:#FFD65A}
+.zasiegi__pole span{font-size:15px;line-height:1.35}
+.zasiegi__zrodlo{font-size:13px;opacity:.7;margin:10px 0 0}
+.zasiegi__przyklad{margin:16px 0 0;max-width:70ch}
+.formy-wspolpracy{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.formy-wspolpracy li{border:2px solid rgba(0,47,108,.15);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.formy-wspolpracy strong{font-size:18px}

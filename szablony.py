@@ -504,7 +504,7 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
         <li><a href="{k_}#zapisy">Zapisy na trening próbny</a></li>
         <li><a href="{k_}#ochrona">Standardy ochrony małoletnich</a></li>
         {"".join(f'<li><a href="{p}siatkowka-dla-dzieci-{k}.html">Siatkówka dla dzieci – {n}</a></li>' for k, n in
-                 [("kobylka", "Kobyłka"), ("wolomin", "Wołomin"), ("marki", "Marki"), ("zielonka", "Zielonka")]
+                 [("kobylka", "Kobyłka"), ("wolomin", "Wołomin"), ("marki", "Marki"), ("zielonka", "Zielonka"), ("radzymin", "Radzymin")]
                  if k in (A.get("strony_lokalne") or []))}
         <li><a href="{p}{START_DRUZYNY}">Easy Wrap Volley Kobyłka →</a></li></ul></div>
     </div>
@@ -1053,6 +1053,33 @@ def faq_ld(pytania):
             "mainEntity": [{"@type": "Question", "name": q,
                             "acceptedAnswer": {"@type": "Answer", "text": _re.sub(r"<[^>]+>", "", a).strip()}}
                            for q, a in pytania]}
+
+
+def baner_akademii(p, plik=""):
+    """Baner Akademii na stronach drużyny seniorek: od emocji meczowych do zapisu córki."""
+    A = C.AKADEMIA
+    trenerka = "natalia-bielinska" in plik
+    tytul = ("Natalia prowadzi zajęcia Akademii" if trenerka
+             else "Każda z nich zaczynała od pierwszego treningu")
+    tekst = ("Na co dzień rozgrywa w naszej drużynie, a w Akademii Siatkówki Volley uczy siatkówki dziewczynki z klas 3–6. "
+             if trenerka else
+             "Akademia Siatkówki Volley uczy siatkówki dziewczynki z klas 3–6. Zajęcia prowadzi Natalia Bielińska, "
+             "rozgrywająca Easy Wrap Volley Kobyłka. ")
+    tekst += "Treningi we wtorki i czwartki o 16:15 w hali przy PSP nr 3 w Kobyłce."
+    return f"""
+<section class="ak-baner" aria-labelledby="ak-baner-tytul">
+  <div class="kontener ak-baner__wnetrze">
+    <div>
+      <p class="ak-baner__nad">Akademia Siatkówki Volley</p>
+      <h2 class="ak-baner__tytul" id="ak-baner-tytul">{e(tytul)}</h2>
+      <p class="ak-baner__tekst">{e(tekst)}</p>
+    </div>
+    <div class="ak-baner__akcje">
+      <a class="btn btn--zolty" href="{p}akademia.html#zapisy">Trening próbny gratis – zapisz córkę →</a>
+      <a class="ak-baner__link" href="{p}akademia.html">Cennik i plan treningów</a>
+    </div>
+  </div>
+</section>"""
 
 
 TEKST_LOKALNY = ("Siatkówka kobiet i treningi siatkówki dla dzieci w Kobyłce (powiat wołomiński) – "

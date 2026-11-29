@@ -191,6 +191,9 @@ def linkuj_hale(html):
 
 # ---- SEO: adres kanoniczny, podgląd przy udostępnianiu, dane strukturalne, mapa strony ----
 STRONY_HTML = []          # wszystkie zapisane strony – z nich powstaje sitemap.xml
+# Strony drużyny, na których pokazujemy baner Akademii (od kibica do zapisu córki)
+STRONY_Z_BANEREM_AKADEMII = {"easy-wrap-volley.html", "terminarz.html", "druzyny.html", "aktualnosci.html", "galeria.html", "o-klubie.html"}
+
 DODATKI_SEO = {}          # sciezka → {"obraz", "typ", "ld": [...], "data", "obrazy"} ustawiane przez budowę strony
 GEO_HALI = {"@type": "GeoCoordinates", "latitude": 52.342153, "longitude": 21.213106}
 
@@ -649,7 +652,10 @@ class Budowa:
         if seo:
             pelny, opis = seo[0], seo[1] or opis
         kandydaci = self.rozegrane[-1:] + self.nadchodzace[:4]
-        html = S.uklad(tytul, opis, tresc(p), aktywna or plik, p, S.belka(p, kandydaci), self.wersja, pelny)
+        tresc_html = tresc(p)
+        if plik in STRONY_Z_BANEREM_AKADEMII or plik.split("/")[0] in ("mecze", "aktualnosci", "zawodniczki"):
+            tresc_html += S.baner_akademii(p, plik)
+        html = S.uklad(tytul, opis, tresc_html, aktywna or plik, p, S.belka(p, kandydaci), self.wersja, pelny)
         zapisz(plik, html)
 
     def tabela(self, druzyna=GLOWNA):
@@ -1653,6 +1659,24 @@ class Budowa:
                 faq=[("Co zabrać na trening?", "Strój sportowy, buty halowe z jasną podeszwą, wodę i gumkę do włosów."),
                      ("Jak szybko odpowiadacie?", "Oddzwonimy lub odpiszemy w ciągu 24 godzin."),
                      ("Czy pierwszy trening jest płatny?", "Nie. Pierwszy trening jest bezpłatny i bez zobowiązań – trzeba tylko wcześniej zapisać córkę.")]),
+            "radzymin": dict(
+                miasto="Radzymin", miejscownik="Radzyminie",
+                title="Siatkówka dla dzieci – Radzymin i okolice | Akademia Volley",
+                opis="Treningi siatkówki dla dziewczynek z klas 3–6 z Radzymina i okolic – w Kobyłce, wtorki i czwartki "
+                     "16:15–17:45. Zapisz córkę na darmowy trening próbny.",
+                h1="Siatkówka dla dziewczynek z Radzymina",
+                wstep="Szukasz zajęć sportowych dla córki w okolicach Radzymina? Akademia Siatkówki Volley trenuje dziewczynki "
+                      f"z klas 3–6 w Kobyłce, w tym samym powiecie wołomińskim – w {hala}.",
+                sekcje=[("Z Radzymina do hali w Kobyłce",
+                         "<p>Trening zaczyna się o 16:15 i trwa 90 minut. Sprawdź dojazd:</p>" + trasa("Radzymin", "Radzymina")),
+                        ("Trenerka z drużyny lidera 2. ligi",
+                         "<p>Zajęcia prowadzi Natalia Bielińska, rozgrywająca Easy Wrap Volley Kobyłka. Dziewczynki uczą się "
+                         "od zawodniczki, którą mogą potem oglądać na meczach – wstęp na mecze w Kobyłce jest wolny.</p>"),
+                        ("Jak zacząć", kroki)],
+                faq=[("Czy przyjmujecie dziewczynki spoza Kobyłki?",
+                      "Tak. W Akademii trenują dziewczynki z różnych szkół i miejscowości powiatu wołomińskiego."),
+                     ("Czy opłata jest wyższa dla osób spoza Kobyłki?", "Nie. Cennik jest taki sam dla wszystkich."),
+                     ("Czy pierwszy trening jest płatny?", "Nie. Pierwszy trening jest bezpłatny i bez zobowiązań – trzeba tylko wcześniej zapisać córkę.")]),
         }
         for klucz in A["strony_lokalne"]:
             d = strony.get(klucz)
@@ -2027,16 +2051,35 @@ class Budowa:
 
     # --- SPONSORZY ---------------------------------------------------------
     def sponsorzy(self):
+        Z = getattr(C, "ZASIEGI", None)
+        def zasiegi_html():
+            if not Z:
+                return ""
+            liczby = "".join(f'<li class="zasiegi__pole"><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b in Z["liczby"])
+            formy = "".join(f'<li><strong>{e(t)}</strong><span>{e(o)}</span></li>' for t, o in Z["formy"])
+            return f"""
+<section class="sekcja sekcja--biala" aria-labelledby="zasiegi-tytul"><div class="kontener">
+  {S.naglowek_sekcji('Klub', 'w liczbach', id_='zasiegi-tytul')}
+  <ul class="zasiegi">{liczby}</ul>
+  <p class="zasiegi__zrodlo">Źródło: {e(Z['zrodlo'])}, {e(Z['okres'])}.</p>
+  <p class="zasiegi__przyklad"><strong>Przykład współpracy:</strong> {e(Z['przyklad'])}</p>
+</div></section>
+<section class="sekcja" aria-labelledby="formy-tytul"><div class="kontener">
+  {S.naglowek_sekcji('Formy', 'współpracy', id_='formy-tytul')}
+  <ul class="formy-wspolpracy">{formy}</ul>
+  <p>Zakres i budżet dopasujemy do Twojej firmy. Zaczynamy od krótkiej rozmowy i zaproszenia na mecz.</p>
+</div></section>"""
         def tresc(p):
             return f"""
 {S.plakat_podstrony(p, 'Sponsorzy', 'Dziękujemy, że gracie z nami', 'sponsorzy')}
 {self.sponsorzy_html(p, pelna=True)}
+{zasiegi_html()}
 <section class="sekcja"><div class="kontener cta">
   <h2 class="sekcja__tytul">Zostań <span>sponsorem</span></h2>
   <p>{e(C.SPONSORZY_TEKST)}</p>
   <a class="btn btn--zolty" href="mailto:{e(C.KLUB['email'])}?subject={quote('Współpraca sponsorska')}">Napisz do nas →</a>
 </div></section>"""
-        self.strona("sponsorzy.html", "Sponsorzy", "Sponsorzy i partnerzy klubu Easy Wrap Volley Kobyłka.", tresc)
+        self.strona("sponsorzy.html", "Sponsorzy", "Sponsorzy i partnerzy klubu Easy Wrap Volley Kobyłka – zasięgi klubu i formy współpracy dla firm.", tresc)
 
     # --- O KLUBIE ----------------------------------------------------------
     def o_klubie(self):
