@@ -523,6 +523,25 @@ window.vkLicznik = (function () {
     });
   });
 
+  /* Dla sponsorów: przycisk „Zapytaj o pakiet …” od razu wybiera pakiet w formularzu */
+  document.querySelectorAll('[data-pakiet]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lista = document.querySelector('select[data-pakiety]');
+      if (!lista) return;
+      var szukane = 'Pakiet ' + b.dataset.pakiet;
+      Array.prototype.forEach.call(lista.options, function (o) { if (o.text === szukane) lista.value = o.value; });
+    });
+  });
+
+  /* Akademia: pasek „Zadzwoń / Zapisz” na telefonie chowa się, gdy formularz zapisu jest na ekranie */
+  var pasekAk = document.querySelector('[data-ak-pasek]');
+  var zapisy = document.getElementById('zapisy');
+  if (pasekAk && zapisy && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (w) {
+      pasekAk.classList.toggle('ukryty', w[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(zapisy);
+  }
+
   /* ---------------------------------------------------------------
      POJAWIANIE SIĘ SEKCJI PRZY PRZEWIJANIU
      --------------------------------------------------------------- */

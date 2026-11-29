@@ -552,9 +552,9 @@ SEO_PODSTRON = {
     "o-klubie.html": ("O klubie – KS Volley Kobyłka: siatkówka kobiet i dzieci",
                       "Klub Sportowy Volley z Kobyłki: drużyna kobiet Easy Wrap Volley w II lidze i Akademia Siatkówki "
                       "Volley dla dzieci (dziewczęta, klasy 3–6). Historia, wartości i dane klubu."),
-    "sponsorzy.html": ("Sponsorzy i partnerzy – Easy Wrap Volley Kobyłka",
-                       "Firmy, które wspierają siatkówkę kobiet w Kobyłce – sponsorzy i partnerzy Easy Wrap Volley "
-                       "Kobyłka. Sprawdź, jak zostać sponsorem klubu."),
+    "sponsorzy.html": ("Sponsoring siatkówki w Kobyłce – pakiety dla firm | Easy Wrap Volley",
+                       "Zostań sponsorem Easy Wrap Volley Kobyłka (2. liga kobiet) i Akademii Siatkówki: pakiety dla firm, "
+                       "zasięgi klubu, logo na meczach, telebimie i strojach. Zostaw kontakt."),
     "kontakt.html": ("Kontakt – Volley Kobyłka | Easy Wrap Volley i Akademia",
                      None),
     "galeria.html": ("Galeria – zdjęcia Easy Wrap Volley Kobyłka",
@@ -963,7 +963,8 @@ class Budowa:
                 loga += f'<{tag} class="logo-sp">{wnetrze}</{tag.split()[0]}>'
             bloki += (f'<div class="poziom"><div class="poziom__nazwa">{nazwa}</div>'
                       f'<div class="loga loga--{klucz}">{loga}</div></div>')
-        naglowek = "" if pelna else S.naglowek_sekcji("Sponsorzy", "", p + "sponsorzy.html", "Zostań sponsorem", id_="sp-tytul")
+        naglowek = (S.naglowek_sekcji("Grają", "z nami", id_="sp-tytul") if pelna
+                    else S.naglowek_sekcji("Sponsorzy", "", p + "sponsorzy.html", "Zostań sponsorem", id_="sp-tytul"))
         return f'<section class="sponsorzy" aria-label="Sponsorzy"><div class="kontener">{naglowek}{bloki}</div></section>'
 
     # --- TERMINARZ I WYNIKI ---------------------------------------------
@@ -1221,6 +1222,23 @@ class Budowa:
             "Wtorki i czwartki, 16:15–17:45", "Hala przy PSP nr 3, ul. Załuskiego 57",
             "Prowadzi zawodniczka 2. ligi kobiet" if tr0.get("imie") else None] if x)
         pytania_ak = self.faq_akademii()
+        G = getattr(C, "OPINIE_GOOGLE", None) or {}
+        ak_zaufanie = "".join(f"<li>{x}</li>" for x in [
+            (f'<a href="{e(G["link"])}" target="_blank" rel="noopener">★ {e(G["ocena"])} w Google</a>' if G.get("link") else None),
+            "Standardy Ochrony Małoletnich", "Pierwszy trening bezpłatny"] if x)
+        ak_zaufanie = f'<ul class="ak-zaufanie" aria-label="Dlaczego rodzice nam ufają">{ak_zaufanie}</ul>'
+        sekcja_opinii = (f"""<section class="sekcja ak-sekcja ak-sekcja--biala" id="opinie" aria-labelledby="opinie-tytul">
+  <div class="kontener ak-opinie">
+    <div class="ak-opinie__ocena"><span class="ak-opinie__gwiazdki" aria-hidden="true">★★★★★</span>
+      <strong>{e(G["ocena"])}</strong><span>ocena klubu w Google</span></div>
+    <div>
+      <h2 class="ak-h2" id="opinie-tytul">Co mówią rodzice</h2>
+      <p class="ak-wstep">Najlepiej o Akademii opowiedzą rodzice dziewczynek, które już u nas trenują. Przeczytaj ich opinie w Google.</p>
+      <div class="ak-przyciski"><a class="btn btn--ak" href="{e(G["link"])}" target="_blank" rel="noopener">Przeczytaj opinie w Google ↗</a>
+      {f'<a class="btn btn--obrys" href="{e(G["dodaj"])}" target="_blank" rel="noopener">Twoja córka już trenuje? Wystaw opinię</a>' if G.get("dodaj") else ''}</div>
+    </div>
+  </div>
+</section>""" if G.get("link") else "")
         sekcja_zapisow = f"""<section class="sekcja ak-sekcja ak-sekcja--zapis" id="zapisy" aria-labelledby="zapisy-tytul">
   <div class="kontener ak-zapis">
     <div>
@@ -1258,6 +1276,7 @@ class Budowa:
       <div class="ak-przyciski"><a class="btn btn--ak" href="#zapisy">{e(cta)}</a></div>
       {f'<p class="ak-hero__tel">Wolisz porozmawiać? <a href="tel:{S.tel_link(k["telefon"])}">Zadzwoń: {e(k["telefon"])}</a></p>' if k.get("telefon") else ''}
       <p class="ak-hero__male">Na trening wystarczy strój sportowy, buty halowe i butelka wody.</p>
+      {ak_zaufanie}
     </div>
     {logo}
   </div>
@@ -1267,6 +1286,7 @@ class Budowa:
 {self.ak_korzysci()}
 {self.ak_cta(1)}
 {self.ak_dlaczego(A)}
+{sekcja_opinii}
 {sekcja_zapisow}
 {self.ak_wybor_klasy(A)}
 <section class="sekcja ak-sekcja" id="cennik" aria-labelledby="cennik-tytul">
@@ -1542,6 +1562,11 @@ class Budowa:
       <input type="tel" name="Telefon rodzica" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="np. 600 123 456" data-blad="Sprawdź numer – powinien mieć 9 cyfr."></label>
     <label class="ak-form__pole"><span>Twój e-mail *</span>
       <input type="email" name="email" required maxlength="80" autocomplete="email" placeholder="np. anna@poczta.pl" data-blad="Sprawdź adres e-mail."></label>
+    <label class="ak-form__pole"><span>Skąd wiesz o Akademii?</span>
+      <select name="Skąd wie o Akademii"><option value="">– wybierz –</option><option>Facebook</option><option>Instagram</option>
+        <option>Google</option><option>Szkoła</option><option>Znajomi lub rodzina</option><option>Mecz drużyny</option><option>Plakat lub ulotka</option><option>Inne</option></select></label>
+    <label class="ak-form__pole"><span>Kiedy chcecie zacząć?</span>
+      <select name="Kiedy start"><option>Jak najszybciej</option><option>Po feriach lub świętach</option><option>Od września – proszę o przypomnienie przed naborem</option></select></label>
     <label class="ak-form__pole ak-form__pole--szer"><span>Co chcesz nam przekazać? (opcjonalnie)</span>
       <textarea name="Dodatkowe informacje" rows="3" maxlength="800" placeholder="np. preferowany dzień, doświadczenie, zdrowie"></textarea></label>
   </div>
@@ -2118,19 +2143,106 @@ class Budowa:
   <ul class="formy-wspolpracy">{formy}</ul>
   <p>Zakres i budżet dopasujemy do Twojej firmy. Zaczynamy od krótkiej rozmowy i zaproszenia na mecz.</p>
 </div></section>"""
+        def ekspozycja_html():
+            E = getattr(C, "EKSPOZYCJA", None)
+            if not E:
+                return ""
+            pola = "".join(f'<li><strong>{e(t)}</strong><span>{e(o)}</span></li>' for t, o in E)
+            return f"""
+<section class="sekcja sekcja--biala" aria-labelledby="ekspozycja-tytul"><div class="kontener">
+  {S.naglowek_sekcji('Gdzie pojawi się', 'Twoja firma', id_='ekspozycja-tytul')}
+  <ul class="formy-wspolpracy">{pola}</ul>
+</div></section>"""
+        def pakiety_html():
+            P = getattr(C, "PAKIETY_SPONSORSKIE", None)
+            if not P:
+                return ""
+            karty = ""
+            for k in P:
+                lista = "".join(f"<li>{e(x)}</li>" for x in k["zawiera"])
+                klasa = " pakiet--wyrozniony" if k.get("wyroznij") else ""
+                karty += (f'<article class="pakiet{klasa}"><h3 class="pakiet__nazwa">Pakiet {e(k["nazwa"])}</h3>'
+                          f'<p class="pakiet__dla">{e(k["dla"])}</p><ul class="pakiet__lista">{lista}</ul>'
+                          f'<p class="pakiet__cena">{e(k.get("cena") or "Wycena indywidualna")}</p>'
+                          f'<a class="btn btn--zolty pakiet__btn" href="#kontakt-sponsor" data-pakiet="{e(k["nazwa"])}">Zapytaj o pakiet {e(k["nazwa"])}</a></article>')
+            return f"""
+<section class="sekcja" id="pakiety" aria-labelledby="pakiety-tytul"><div class="kontener">
+  {S.naglowek_sekcji('Pakiety', 'sponsorskie', id_='pakiety-tytul')}
+  <div class="pakiety">{karty}</div>
+  <p class="pakiety__przypis">Każdy pakiet dopasujemy do budżetu i branży. Możesz też zacząć od jednego meczu i sprawdzić efekt.</p>
+</div></section>"""
+        def formularz_sponsora():
+            cel = C.KLUB["email"]
+            baza = C.KLUB["adres_strony"].rstrip("/") + "/"
+            pakiety = "".join(f'<option>Pakiet {e(k["nazwa"])}</option>' for k in getattr(C, "PAKIETY_SPONSORSKIE", []))
+            return f"""
+<form class="ak-form sp-form" action="https://formsubmit.co/{e(cel)}" method="POST" data-zapis
+      data-endpoint="https://formsubmit.co/ajax/{e(cel)}" novalidate>
+  <input type="hidden" name="_subject" value="Współpraca sponsorska – nowe zgłoszenie ze strony">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="{baza}sponsorzy.html?zgloszenie=wyslane#kontakt-sponsor">
+  <input type="text" name="_honey" class="ukryte" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <h3 class="ak-form__tytul">Porozmawiajmy o współpracy</h3>
+  <p class="ak-form__wstep">Zostaw kontakt – oddzwonimy, przedstawimy ofertę i zaprosimy na mecz. Bez zobowiązań.</p>
+  <div class="ak-form__pola">
+    <label class="ak-form__pole"><span>Nazwa firmy *</span>
+      <input type="text" name="Firma" required maxlength="80" autocomplete="organization" data-blad="Wpisz nazwę firmy."></label>
+    <label class="ak-form__pole"><span>Imię i nazwisko *</span>
+      <input type="text" name="Osoba kontaktowa" required maxlength="60" autocomplete="name" data-blad="Wpisz imię i nazwisko."></label>
+    <label class="ak-form__pole"><span>Telefon *</span>
+      <input type="tel" name="Telefon" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="np. 600 123 456" data-blad="Sprawdź numer – powinien mieć 9 cyfr."></label>
+    <label class="ak-form__pole"><span>E-mail</span>
+      <input type="email" name="email" maxlength="80" autocomplete="email" data-blad="Sprawdź adres e-mail."></label>
+    <label class="ak-form__pole ak-form__pole--szer"><span>Co Cię interesuje?</span>
+      <select name="Zainteresowanie" data-pakiety><option>Jeszcze nie wiem – proszę o propozycję</option>{pakiety}
+        <option>Sponsor jednego meczu</option><option>Nagroda MVP meczu</option><option>Wsparcie Akademii (dzieci)</option><option>Barter (produkty lub usługi)</option></select></label>
+    <label class="ak-form__pole ak-form__pole--szer"><span>Wiadomość (opcjonalnie)</span>
+      <textarea name="Wiadomość" rows="3" maxlength="800" placeholder="np. branża, preferowany termin rozmowy"></textarea></label>
+  </div>
+  <label class="ak-form__zgoda"><input type="checkbox" name="Zgoda na kontakt" value="tak" required data-blad="Zaznacz zgodę na kontakt.">
+    <span>Zgadzam się na kontakt w sprawie współpracy. Administratorem danych jest {e(C.KLUB['nazwa_prawna'])}, {e(C.KLUB['adres'])}.
+    <a href="polityka-prywatnosci.html">Więcej o danych</a></span></label>
+  <button class="btn btn--zolty ak-form__wyslij" type="submit">Wyślij – oddzwonimy</button>
+  <p class="ak-form__status" role="status" aria-live="polite"></p>
+</form>
+<div class="ak-form-dziekujemy" hidden tabindex="-1">
+  <h3>Dziękujemy! Wiadomość dotarła.</h3>
+  <p>Odezwiemy się najszybciej, jak to możliwe, i zaproponujemy termin krótkiej rozmowy.</p>
+</div>"""
         def tresc(p):
             return f"""
-{S.plakat_podstrony(p, 'Sponsorzy', 'Dziękujemy, że gracie z nami', 'sponsorzy')}
-{self.sponsorzy_html(p, pelna=True)}
+{S.plakat_podstrony(p, 'Dla sponsorów', 'Twoja firma na meczach 2. ligi i w Akademii Siatkówki', 'sponsorzy')}
+<section class="sekcja"><div class="kontener sp-wstep">
+  <p class="sp-wstep__tekst">Easy Wrap Volley Kobyłka gra w 2. lidze kobiet, a Akademia Siatkówki Volley uczy siatkówki dziewczynki
+  z Kobyłki i okolic. Docieramy do kibiców i rodzin z Kobyłki, Wołomina, Marek, Zielonki i Radzymina – na hali i w mediach społecznościowych.</p>
+  <div class="sp-wstep__przyciski"><a class="btn btn--zolty" href="#kontakt-sponsor">Porozmawiajmy o współpracy</a>
+    <a class="btn btn--obrys" href="#pakiety">Zobacz pakiety</a></div>
+</div></section>
 {zasiegi_html()}
-<section class="sekcja"><div class="kontener cta">
-  <h2 class="sekcja__tytul">Zostań <span>sponsorem</span></h2>
-  <p>{e(C.SPONSORZY_TEKST)}</p>
-  <a class="btn btn--zolty" href="mailto:{e(C.KLUB['email'])}?subject={quote('Współpraca sponsorska')}">Napisz do nas →</a>
-  <p class="cta__mail">Albo napisz z dowolnej poczty na adres: <strong class="cta__adres">{e(C.KLUB['email'])}</strong>
-    <button type="button" class="cta__kopiuj" data-kopiuj-mail="{_koduj_mail(C.KLUB['email'])}" data-kopiuj-etykieta="Adres e-mail:">Skopiuj adres</button></p>
+{ekspozycja_html()}
+{pakiety_html()}
+<section class="sekcja sekcja--biala" aria-labelledby="start-tytul"><div class="kontener">
+  {S.naglowek_sekcji('Jak', 'zaczynamy', id_='start-tytul')}
+  <ol class="ak-kroki sp-kroki">
+    <li><strong>Zostaw kontakt</strong><span>Formularz poniżej, e-mail albo telefon – jak Ci wygodniej.</span></li>
+    <li><strong>15 minut rozmowy</strong><span>Poznamy Twoją firmę i zaproponujemy pakiet dopasowany do budżetu.</span></li>
+    <li><strong>Zaproszenie na mecz</strong><span>Zobaczysz halę, kibiców i miejsca, w których pojawi się Twoje logo.</span></li>
+  </ol>
+</div></section>
+{self.sponsorzy_html(p, pelna=True)}
+<section class="sekcja" id="kontakt-sponsor"><div class="kontener sp-kontakt">
+  <div class="cta">
+    <h2 class="sekcja__tytul">Zostań <span>sponsorem</span></h2>
+    <p>{e(C.SPONSORZY_TEKST)}</p>
+    <a class="btn btn--obrys" href="mailto:{e(C.KLUB['email'])}?subject={quote('Współpraca sponsorska')}">Napisz e-mail →</a>
+    <p class="cta__mail">Albo napisz z dowolnej poczty na adres: <strong class="cta__adres">{e(C.KLUB['email'])}</strong>
+      <button type="button" class="cta__kopiuj" data-kopiuj-mail="{_koduj_mail(C.KLUB['email'])}" data-kopiuj-etykieta="Adres e-mail:">Skopiuj adres</button></p>
+  </div>
+  <div>{formularz_sponsora()}</div>
 </div></section>"""
-        self.strona("sponsorzy.html", "Sponsorzy", "Sponsorzy i partnerzy klubu Easy Wrap Volley Kobyłka – zasięgi klubu i formy współpracy dla firm.", tresc)
+        self.strona("sponsorzy.html", "Dla sponsorów",
+                    "Sponsoring siatkówki w Kobyłce: pakiety dla firm, zasięgi klubu, ekspozycja logo na meczach 2. ligi i w Akademii. Zostaw kontakt.",
+                    tresc)
 
     # --- O KLUBIE ----------------------------------------------------------
     def o_klubie(self):

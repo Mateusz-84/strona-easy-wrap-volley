@@ -45,7 +45,7 @@ MENU = [
     ("terminarz.html", "Terminarz", True),
     ("galeria.html", "Galeria", False),
     ("sklep.html", "Sklep", False),
-    ("sponsorzy.html", "Sponsorzy", True),
+    ("sponsorzy.html", "Dla sponsorów", True),
     ("o-klubie.html", "O klubie", False),
     ("kontakt.html", "Kontakt", True),
 ]
@@ -494,6 +494,7 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
 <main id="tresc">
 {tresc}
 </main>
+{f'<div class="ak-pasek" data-ak-pasek><a class="ak-pasek__tel" href="tel:{tel_link(k["telefon"])}">Zadzwoń</a><a class="ak-pasek__zapis" href="{k_}#zapisy">Zapisz na trening próbny</a></div>' if k.get("telefon") else ""}
 <footer class="stopka stopka--akademia">
   <div class="kontener">
     <div class="stopka__kolumny">
@@ -527,12 +528,23 @@ def strona_wyboru(p, wersja):
     logo_dr = (f'<img class="wybor__logo" src="{p}img/{e(C.KLUB["herb"])}" alt="" height="220">'
                if jest_plik(C.KLUB["herb"]) else herb_nasz_svg("wybor__logo"))
     rok = date.today().year
+    k = A.get("koordynator") or {}
+    tel_ak = (f'<a class="btn btn--obrys-jasny" href="tel:{tel_link(k["telefon"])}">Zadzwoń: {e(k["telefon"])}</a>'
+              if k.get("telefon") else "")
+    G = getattr(C, "OPINIE_GOOGLE", None) or {}
+    zaufanie = "".join(f"<li>{x}</li>" for x in [
+        (f'<a href="{e(G["link"])}" target="_blank" rel="noopener">★ {e(G["ocena"])} w Google</a>' if G.get("link") else None),
+        "Standardy Ochrony Małoletnich", "Drużyna seniorek w 2. lidze"] if x)
+    nazwy = {"kobylka": "Kobyłka", "wolomin": "Wołomin", "marki": "Marki", "zielonka": "Zielonka", "radzymin": "Radzymin"}
+    miasta = ", ".join(f'<a href="{p}siatkowka-dla-dzieci-{k_}.html">{n}</a>' for k_, n in nazwy.items()
+                       if k_ in (A.get("strony_lokalne") or [])) or "Kobyłka, Wołomin, Marki, Zielonka, Radzymin"
     return f"""{glowa("Volley Kobyłka – siatkówka kobiet i dzieci w Kobyłce",
                  "Klub Sportowy Volley z Kobyłki: drużyna Easy Wrap Volley Kobyłka w 2. lidze kobiet – mecze, wyniki "
                  "i tabela – oraz Akademia Siatkówki Volley, czyli treningi siatkówki dla dzieci (dziewczęta, klasy 3–6).",
                  p, wersja)}
 <body class="strefa-wybor">
-<main class="wybor" id="tresc">
+<main id="tresc">
+<div class="wybor">
   <h1 class="ukryte">Volley Kobyłka – Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki Volley</h1>
   <a class="wybor__pole wybor__pole--druzyna" href="{p}{START_DRUZYNY}">
     {logo_dr}
@@ -546,10 +558,42 @@ def strona_wyboru(p, wersja):
     <span class="wybor__opis">Siatkówka w Kobyłce dla dzieci</span>
     <span class="wybor__strzalka" aria-hidden="true">→</span>
   </a>
-  <p class="wybor__seo">Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze
-    oraz Akademia Siatkówki Volley – treningi siatkówki dla dzieci (dziewczęta z klas 3–6). Mecze i treningi odbywają się w hali
-    przy PSP nr 3 w Kobyłce, ul. Załuskiego 57 (blisko Wołomina, Marek i Zielonki).</p>
-  <p class="wybor__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}<a href="{p}polityka-prywatnosci.html">Polityka prywatności</a></p>
+</div>
+<section class="wybor-info wybor-info--akademia" aria-labelledby="wi-ak">
+  <div class="wybor-info__kontener">
+    <p class="wybor-info__nad">Akademia Siatkówki Volley</p>
+    <h2 id="wi-ak">Siatkówka dla dziewczynek z klas 3–6 – pierwszy trening gratis</h2>
+    <ul class="wybor-info__fakty">
+      <li>Wtorki i czwartki, 16:15–17:45</li><li>Hala przy PSP nr 3, ul. Załuskiego 57, Kobyłka</li>
+      <li>Od 130 zł miesięcznie</li><li>Prowadzi zawodniczka 2. ligi kobiet</li>
+    </ul>
+    <ol class="wybor-info__kroki">
+      <li><strong>Zapisz córkę</strong> – formularz zajmie 30 sekund</li>
+      <li><strong>Oddzwonimy w 24 godziny</strong> i zaproponujemy termin</li>
+      <li><strong>Przyjdźcie na trening próbny</strong> – bez zobowiązań</li>
+    </ol>
+    <div class="wybor-info__przyciski">
+      <a class="btn btn--ak" href="{p}akademia.html#zapisy">Zapisz córkę na trening próbny</a>
+      {tel_ak}
+    </div>
+    <ul class="wybor-info__zaufanie">{zaufanie}</ul>
+    <p class="wybor-info__miasta">Trenują u nas dziewczynki z okolicy: {miasta}</p>
+  </div>
+</section>
+<section class="wybor-info wybor-info--firmy" aria-labelledby="wi-firmy">
+  <div class="wybor-info__kontener wybor-info__uklad">
+    <div>
+      <p class="wybor-info__nad">Dla firm</p>
+      <h2 id="wi-firmy">Wspieraj sport w Kobyłce i docieraj do rodzin z całego powiatu</h2>
+      <p>Twoje logo na meczach 2. ligi, telebimie, strojach i w mediach klubu – ponad 500 tys. wyświetleń treści rocznie.</p>
+    </div>
+    <a class="btn btn--zolty" href="{p}sponsorzy.html">Zobacz pakiety sponsorskie</a>
+  </div>
+</section>
+<p class="wybor__seo">Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze
+  oraz Akademia Siatkówki Volley – treningi siatkówki dla dzieci (dziewczęta z klas 3–6). Mecze i treningi odbywają się w hali
+  przy PSP nr 3 w Kobyłce, ul. Załuskiego 57 (blisko Wołomina, Marek, Zielonki i Radzymina).</p>
+<p class="wybor__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}<a href="{p}polityka-prywatnosci.html">Polityka prywatności</a></p>
 </main>
 </body>
 </html>

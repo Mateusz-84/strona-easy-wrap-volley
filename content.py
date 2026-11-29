@@ -433,8 +433,41 @@ ZASIEGI = {
     ],
 }
 
+# Opinie o klubie w Google (Profil Firmy) – zaktualizuj liczbę i ocenę, gdy przybędzie opinii
+OPINIE_GOOGLE = {
+    "ocena": "5,0",
+    "liczba": 5,
+    "link": "https://www.google.com/maps?cid=16948559004742983537",   # wizytówka z opiniami
+    "dodaj": "https://g.page/r/CXEfdBSeYDXrEBM/review",               # link „wystaw opinię”
+}
+
+# Gdzie partner pojawia się w klubie (strona „Dla sponsorów”)
+EKSPOZYCJA = [
+    ("Stroje meczowe", "Logo na koszulkach drużyny w każdym meczu 2. ligi i na zdjęciach z meczów."),
+    ("Hala w dniu meczu", "Banery przy boisku i komunikaty spikera podczas meczów domowych w Kobyłce."),
+    ("Telebim", "Plansza partnera przed meczem i w przerwach między setami."),
+    ("Grafiki meczowe", "Logo na zapowiedziach, wynikach i grafice MVP meczu na Facebooku i Instagramie."),
+    ("Strona klubu", "Logo z linkiem do Twojej firmy na volleykobylka.pl."),
+    ("Akademia Siatkówki", "Logo na koszulkach treningowych dzieci i w informacjach do rodziców."),
+]
+
+# Pakiety sponsorskie – zakres do zatwierdzenia przez zarząd.
+# "cena": None → na stronie „wycena indywidualna”; wpisz np. "od 2 000 zł / sezon", gdy zarząd zatwierdzi ceny.
+PAKIETY_SPONSORSKIE = [
+    {"nazwa": "Brązowy", "dla": "Mała firma, sklep, usługi lokalne", "cena": None,
+     "zawiera": ["Logo z linkiem na stronie klubu", "Podziękowanie w poście na Facebooku i Instagramie",
+                 "Certyfikat partnera klubu do pokazania klientom"]},
+    {"nazwa": "Srebrny", "dla": "Firma, która chce być widoczna na meczach", "cena": None, "wyroznij": True,
+     "zawiera": ["Wszystko z pakietu Brązowego", "Sponsor wybranego meczu domowego: zapowiedź, relacja, komunikat spikera",
+                 "Plansza na telebimie w dniu meczu", "Nagroda MVP meczu z nazwą firmy"]},
+    {"nazwa": "Złoty", "dla": "Firma, która chce być z klubem cały sezon", "cena": None,
+     "zawiera": ["Wszystko z pakietu Srebrnego", "Logo na strojach meczowych lub koszulkach Akademii",
+                 "Baner w hali na wszystkich meczach domowych", "Logo na grafikach meczowych przez cały sezon",
+                 "Raport ekspozycji po sezonie"]},
+]
+
 SPONSORZY_TEKST = ("Wspierasz lokalny sport? Pokaż swoją markę na meczach 2. ligi, "
-                   "w mediach klubu i na koszulkach Akademii. Napisz do nas.")
+                   "w mediach klubu i na koszulkach Akademii. Zostaw kontakt – oddzwonimy i umówimy krótką rozmowę.")
 
 
 # ---------------------------------------------------------------------
