@@ -52,7 +52,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-11-28T21:51",
+  "pobrano": "2026-11-29T02:57",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -317,6 +317,18 @@
     },
     {
      "lp": 6,
+     "male_minus": 919,
+     "male_plus": 895,
+     "mecze": 11,
+     "nasz": false,
+     "nazwa": "Libero VIP Gwarant Aleksandrów Łódzki",
+     "pkt": 17,
+     "sety_minus": 21,
+     "sety_plus": 20,
+     "zwyciestwa": 6
+    },
+    {
+     "lp": 7,
      "male_minus": 871,
      "male_plus": 850,
      "mecze": 11,
@@ -328,7 +340,7 @@
      "zwyciestwa": 5
     },
     {
-     "lp": 7,
+     "lp": 8,
      "male_minus": 846,
      "male_plus": 863,
      "mecze": 11,
@@ -340,27 +352,15 @@
      "zwyciestwa": 5
     },
     {
-     "lp": 8,
-     "male_minus": 810,
-     "male_plus": 795,
-     "mecze": 10,
-     "nasz": false,
-     "nazwa": "Libero VIP Gwarant Aleksandrów Łódzki",
-     "pkt": 15,
-     "sety_minus": 19,
-     "sety_plus": 17,
-     "zwyciestwa": 5
-    },
-    {
      "lp": 9,
-     "male_minus": 863,
-     "male_plus": 803,
-     "mecze": 10,
+     "male_minus": 963,
+     "male_plus": 912,
+     "mecze": 11,
      "nasz": false,
      "nazwa": "PGE LTS Legionovia Legionowo II",
-     "pkt": 12,
-     "sety_minus": 22,
-     "sety_plus": 16,
+     "pkt": 13,
+     "sety_minus": 25,
+     "sety_plus": 18,
      "zwyciestwa": 4
     },
     {
@@ -784,6 +784,12 @@
      "gosc": "MOS Wola AZS Warszawa",
      "gospodarz": "SMS Ostrów Łaskovia Łask",
      "wynik": "3:2"
+    },
+    {
+     "data": "2026-11-28",
+     "gosc": "Libero VIP Gwarant Aleksandrów Łódzki",
+     "gospodarz": "PGE LTS Legionovia Legionowo 2",
+     "wynik": "2:3"
     },
     {
      "data": "2026-11-28",
