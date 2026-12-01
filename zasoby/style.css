@@ -1667,7 +1667,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 @media (max-width:420px){.sg-naglowek__logo span{display:none}.sg-naglowek__cta{padding:10px 14px}}
 
 .sg-hero{display:flex;flex-direction:column}
-.sg-kafel{min-height:calc(50vh - 32px);min-height:calc(50svh - 32px)}
+.sg-kafel{min-height:calc(50vh - 22px);min-height:calc(50svh - 22px)}
 .sg-kafel{position:relative;flex:1 1 0;overflow:hidden;display:flex;align-items:flex-end;color:#fff;text-decoration:none;
   isolation:isolate;transition:flex-grow .45s ease}
 .sg-kafel--akademia{background:radial-gradient(80% 90% at 80% 15%,rgba(255,255,255,.28) 0,transparent 60%),linear-gradient(155deg,#36A3F0 0%,#1C6FD1 45%,#0F4C96 100%)}
@@ -1692,7 +1692,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
   .sg-kafel__cta{font-size:14px;padding:10px 16px}
 }
 @media (min-width:900px){
-  .sg-hero{flex-direction:row;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px}
+  .sg-hero{flex-direction:row;height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:560px}
   .sg-kafel{min-height:0}
   .sg-kafel__tresc{padding:48px 44px 56px}
   .sg-kafel:hover,.sg-kafel:focus-visible{flex-grow:1.22}
@@ -1722,7 +1722,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .sg-partnerzy{background:var(--tlo)}
 .sg-partnerzy__cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:48px}
 .sg-partnerzy__cta p{margin:0;font-size:18px;max-width:48ch}
-.strefa-wybor .wybor__dol{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:18px 16px 26px;margin:0;
+.strefa-wybor .wybor__dol{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;min-height:44px;padding:8px 16px;margin:0;box-sizing:border-box;
   background:var(--granat-ciemny);color:var(--jasny-na-granacie);font-size:14px}
 .strefa-wybor .wybor__dol a{color:inherit}
 .strefa-wybor .wybor__seo{background:var(--granat-ciemny);color:var(--jasny-na-granacie);margin:0;padding:22px 16px 0;text-align:center;font-size:13px}
