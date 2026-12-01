@@ -214,7 +214,7 @@ window.vkLicznik = (function () {
     var nazwyM = ['styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu',
                   'październiku', 'listopadzie', 'grudniu'];
     var zapas = wysw.dataset.zapasMies === miesL ? (+wysw.dataset.zapas || 0) : 0;
-    if (wysw.dataset.zapasMies !== miesL) wysw.hidden = true;   // nowy miesiąc – stara liczba nieaktualna
+    if (wysw.dataset.zapasMies !== miesL || 'cichy' in wysw.dataset) wysw.hidden = true;   // nowy miesiąc – stara liczba nieaktualna
     var opisM = wysw.querySelector('[data-wyswietlenia-mies]');
     if (opisM) opisM.textContent = ' wejść w ' + nazwyM[dzis.getMonth()];
     // Jedno wejście = jedna wizyta: liczymy tylko pierwszą stronę w danej karcie przeglądarki.
@@ -233,7 +233,7 @@ window.vkLicznik = (function () {
       if (!(n >= 1)) return;
       try { localStorage.setItem(kluczMax, String(n)); } catch (e) {}
       wysw.querySelector('[data-wyswietlenia-liczba]').textContent = n.toLocaleString('pl-PL');
-      wysw.hidden = false;
+      if (!('cichy' in wysw.dataset)) wysw.hidden = false;   // licznik ukryty – liczy tylko do statystyk
     };
     pokazLiczbe(Math.max(zapas, pamiec));
     window.vkLicznik((wewnetrzne ? 'get/' : 'hit/') + wysw.dataset.wyswietlenia + '-' + miesL)
@@ -528,9 +528,17 @@ window.vkLicznik = (function () {
     b.addEventListener('click', function () {
       var lista = document.querySelector('select[data-pakiety]');
       if (!lista) return;
-      var szukane = 'Pakiet ' + b.dataset.pakiet;
+      var szukane = b.dataset.pakiet;
       Array.prototype.forEach.call(lista.options, function (o) { if (o.text === szukane) lista.value = o.value; });
     });
+  });
+
+  /* Biznes: najechanie na opis strefy podświetla jej numer na rysunku koszulki i hali */
+  document.querySelectorAll('.bz-strefa[data-strefa]').forEach(function (k) {
+    var znaki = document.querySelectorAll('.bz-znak[data-strefa="' + k.dataset.strefa + '"]');
+    var wl = function (on) { k.classList.toggle('aktywny', on); znaki.forEach(function (z) { z.classList.toggle('aktywny', on); }); };
+    k.addEventListener('mouseenter', function () { wl(true); });
+    k.addEventListener('mouseleave', function () { wl(false); });
   });
 
   /* Akademia: pasek „Zadzwoń / Zapisz” na telefonie chowa się, gdy formularz zapisu jest na ekranie */

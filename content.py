@@ -454,17 +454,44 @@ EKSPOZYCJA = [
 # Pakiety sponsorskie – zakres do zatwierdzenia przez zarząd.
 # "cena": None → na stronie „wycena indywidualna”; wpisz np. "od 2 000 zł / sezon", gdy zarząd zatwierdzi ceny.
 PAKIETY_SPONSORSKIE = [
-    {"nazwa": "Brązowy", "dla": "Mała firma, sklep, usługi lokalne", "cena": None,
-     "zawiera": ["Logo z linkiem na stronie klubu", "Podziękowanie w poście na Facebooku i Instagramie",
-                 "Certyfikat partnera klubu do pokazania klientom"]},
-    {"nazwa": "Srebrny", "dla": "Firma, która chce być widoczna na meczach", "cena": None, "wyroznij": True,
-     "zawiera": ["Wszystko z pakietu Brązowego", "Sponsor wybranego meczu domowego: zapowiedź, relacja, komunikat spikera",
-                 "Plansza na telebimie w dniu meczu", "Nagroda MVP meczu z nazwą firmy"]},
-    {"nazwa": "Złoty", "dla": "Firma, która chce być z klubem cały sezon", "cena": None,
-     "zawiera": ["Wszystko z pakietu Srebrnego", "Logo na strojach meczowych lub koszulkach Akademii",
-                 "Baner w hali na wszystkich meczach domowych", "Logo na grafikach meczowych przez cały sezon",
-                 "Raport ekspozycji po sezonie"]},
+    {"nazwa": "Przyjaciel Akademii", "dla": "Firma, która chce wspierać szkolenie dzieci", "cena": None,
+     "zawiera": ["Wsparcie treningów dziewczynek z Akademii Siatkówki", "Logo z linkiem na stronie klubu",
+                 "Podziękowanie w mediach społecznościowych", "Certyfikat partnera Akademii"]},
+    {"nazwa": "Partner Klubu", "dla": "Firma, która chce być widoczna na meczach 2. ligi", "cena": None,
+     "zawiera": ["Baner w hali podczas meczów domowych 2. ligi", "Logo na grafikach meczowych",
+                 "Obecność w rolkach wideo z meczów", "Plansza na telebimie w dniu meczu"]},
+    {"nazwa": "Sponsor Główny", "dla": "Firma, która chce być z drużyną przez cały sezon", "cena": None, "wyroznij": True,
+     "zawiera": ["Logo na strojach meczowych (rękaw lub plecy)", "Bandy reklamowe przy boisku",
+                 "Zapowiedzi spikera na każdym meczu domowym", "Posty dedykowane firmie", "Bilety VIP i spotkanie z drużyną"]},
+    {"nazwa": "Sponsor Strategiczny", "dla": "Najwyższy poziom współpracy – liczba miejsc ograniczona", "cena": None,
+     "zawiera": ["Główne miejsce na froncie koszulek lub w nazwie zespołu", "Maksymalna ekspozycja w hali i w mediach klubu",
+                 "Wydarzenie dla pracowników lub klientów", "Raport ekspozycji co kwartał"]},
 ]
+
+# Strefy ekspozycji na stronie biznes.html (rysunek koszulki i hali – numery odpowiadają punktom na rysunku)
+STREFY_EKSPOZYCJI = [
+    ("Przód koszulki", "Klatka piersiowa – miejsce sponsora tytularnego lub strategicznego. Widoczne na każdym zdjęciu i nagraniu z meczu."),
+    ("Rękawki, łopatki i plecy", "Logo nad numerem lub na rękawie – w każdej akcji, przy zagrywce i na zdjęciach z drużyną."),
+    ("Spodenki meczowe", "Dodatkowe miejsce na logo partnera, widoczne przy akcjach w obronie i na zdjęciach całej sylwetki."),
+    ("Bandy i ścianka do wywiadów", "Bandy wokół boiska w hali w Kobyłce i ścianka, przy której nagrywamy wywiady po meczach."),
+    ("Rolki i grafiki meczowe", "Logo na zapowiedziach, wynikach, grafice MVP i w rolkach wideo na Facebooku i Instagramie."),
+]
+
+# Ramka o uldze sponsoringowej (CSR) na biznes.html
+ULGA_SPONSORINGOWA = {
+    "tytul": "Ulga sponsoringowa: rozlicz 150% kosztu",
+    "tekst": ("Przedsiębiorca, który finansuje klub sportowy, może zaliczyć wydatek do kosztów uzyskania przychodu (100%) "
+              "i dodatkowo odliczyć 50% tej kwoty od podstawy opodatkowania w ramach ulgi sponsoringowej (art. 26ha ustawy o PIT, "
+              "art. 18ee ustawy o CIT). Łącznie to 150% poniesionego kosztu."),
+    "zastrzezenie": "Warunki skorzystania z ulgi potwierdź ze swoim księgowym lub doradcą podatkowym.",
+}
+
+# Zdjęcia w kaflach strony głównej (ścieżki w img/). None = kafel z kolorem i logo zamiast zdjęcia.
+# Zdjęcie Akademii dodaj dopiero po zebraniu zgód rodziców na publikację wizerunku dzieci.
+STRONA_GLOWNA = {
+    "foto_akademia": None,
+    "foto_druzyna": "strona-glowna/druzyna.webp",
+}
 
 SPONSORZY_TEKST = ("Wspierasz lokalny sport? Pokaż swoją markę na meczach 2. ligi, "
                    "w mediach klubu i na koszulkach Akademii. Zostaw kontakt – oddzwonimy i umówimy krótką rozmowę.")
@@ -490,7 +517,7 @@ AKADEMIA = {
     # Koordynator projektu – kontakt w sekcji „Kontakt”. Puste pola się nie pokazują.
     "koordynator": {"imie": None, "rola": "Koordynator Akademii", "telefon": "501 458 966",
                     "email": "akademia@volleykobylka.pl"},
-    "haslo": "Siatkówka w Kobyłce dla dzieci",
+    "haslo": "Treningi siatkówki dla dzieci w Kobyłce",
     "opis": "Treningi siatkówki dla dzieci – dziewcząt z klas 3–6 szkoły podstawowej – we wtorki i czwartki, 16:15–17:45, "
             "w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57.",
     # Cennik i najważniejsze zasady – pokazują się w pierwszym ekranie strony Akademii

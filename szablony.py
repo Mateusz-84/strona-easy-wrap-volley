@@ -45,7 +45,7 @@ MENU = [
     ("terminarz.html", "Terminarz", True),
     ("galeria.html", "Galeria", False),
     ("sklep.html", "Sklep", False),
-    ("sponsorzy.html", "Dla sponsorów", True),
+    ("biznes.html", "2. Liga & Sponsoring", True),
     ("o-klubie.html", "O klubie", False),
     ("kontakt.html", "Kontakt", True),
 ]
@@ -195,8 +195,8 @@ def licznik_html():
     if mies:
         nazwa = ["styczniu", "lutym", "marcu", "kwietniu", "maju", "czerwcu", "lipcu", "sierpniu", "wrześniu",
                  "październiku", "listopadzie", "grudniu"][int(mies[4:]) - 1]
-    return (f'<span class="licznik-wysw" data-wyswietlenia="{e(L["przestrzen"])}/{e(L["klucz"])}" data-zapas-mies="{e(mies)}"'
-            f'{f" data-zapas={zapas}" if zapas else " hidden"} title="Wejścia na stronę w tym miesiącu">'
+    return (f'<span class="licznik-wysw" data-cichy data-wyswietlenia="{e(L["przestrzen"])}/{e(L["klucz"])}" data-zapas-mies="{e(mies)}"'
+            f'{f" data-zapas={zapas}" if zapas else ""} hidden title="Wejścia na stronę w tym miesiącu">'
             f'<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" '
             f'd="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>'
             f'<span data-wyswietlenia-liczba>{f"{zapas:,}".replace(",", " ") if zapas else ""}</span>'
@@ -441,7 +441,7 @@ def uklad(tytul, opis, tresc, aktywna, p, belka_html, wersja, pelny=None):
       <div><h2>Obserwuj</h2><ul class="stopka__social">{social_linki("stopka", True)}</ul></div>
       <div><h2>Na skróty</h2><ul>
         {skroty}
-        <li><a href="{p}sponsorzy.html">Zostań sponsorem</a></li>
+        <li><a href="{p}biznes.html">Zostań sponsorem</a></li>
         <li><a href="{p}akademia.html">Akademia Siatkówki Volley →</a></li>
         <li><a href="{p}akademia.html#ochrona">Ochrona małoletnich</a></li></ul></div>
     </div>
@@ -520,13 +520,48 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
 """
 
 
-def strona_wyboru(p, wersja):
-    """volleykobylka.pl – tylko wybór: drużyna albo Akademia. Bez innych informacji."""
+def karta_meczu_domowego(p, m):
+    """Strona główna: karta najbliższego meczu domowego (data, rywal, godzina, hala)."""
+    if not m:
+        return f"""<div class="sg-mecz sg-mecz--brak"><p class="sg-mecz__nad">Najbliższy mecz domowy</p>
+      <p class="sg-mecz__brak">Terminy kolejnych meczów domowych pojawią się wkrótce.</p>
+      <a class="btn btn--zolty" href="{p}terminarz.html">Terminarz i wyniki →</a></div>"""
+    gosp, gosc = m["strony"]
+    d = m["data"]
+    godz = f'godz. <strong>{e(m["godzina"])}</strong>' if m.get("godzina") else "godzina wkrótce"
+    adres = adres_meczu(m)
+    link = f'{p}{adres}' if adres else f"{p}terminarz.html"
+    return f"""<article class="sg-mecz">
+      <p class="sg-mecz__nad">Najbliższy mecz domowy · {e(C.DRUZYNY['seniorki']['liga'])}</p>
+      <div class="sg-mecz__druzyny">
+        <span class="sg-mecz__druzyna">{herb(p, gosp, "sg-mecz__herb")}<strong>{e(gosp["nazwa"])}</strong></span>
+        <span class="sg-mecz__vs">vs</span>
+        <span class="sg-mecz__druzyna">{herb(p, gosc, "sg-mecz__herb")}<strong>{e(gosc["nazwa"])}</strong></span>
+      </div>
+      <ul class="sg-mecz__fakty">
+        <li><strong>{DNI[d.weekday()]}, {data_pl(d)}</strong></li><li>{godz}</li>
+        <li>Hala Publicznej Szkoły Podstawowej nr 3 w Kobyłce, ul. ks. Marcina Załuskiego 57</li>
+      </ul>
+      <div class="sg-mecz__przyciski"><a class="btn btn--zolty" href="{link}">Szczegóły meczu →</a>
+        <a class="btn btn--obrys-jasny" href="{p}terminarz.html">Cały terminarz</a></div>
+    </article>"""
+
+
+def strona_wyboru(p, wersja, mecz_domowy=None, partnerzy=""):
+    """volleykobylka.pl – nagłówek, dwa kafle (Akademia | 2. liga i biznes), pod nimi liczby, mecz, Akademia, partnerzy."""
     A = C.AKADEMIA
-    logo_ak = (f'<img class="wybor__logo wybor__logo--okragle" src="{p}img/{e(A["logo"])}" alt="" width="220" height="220">'
+    G_ = getattr(C, "STRONA_GLOWNA", None) or {}
+    logo_ak = (f'<img class="sg-kafel__logo" src="{p}img/{e(A["logo"])}" alt="Logo Akademii Siatkówki Volley z Kobyłki" width="260" height="260">'
                if jest_plik(A.get("logo")) else "")
-    logo_dr = (f'<img class="wybor__logo" src="{p}img/{e(C.KLUB["herb"])}" alt="" height="220">'
-               if jest_plik(C.KLUB["herb"]) else herb_nasz_svg("wybor__logo"))
+    herb_klubu = (f'<img src="{p}img/{e(C.KLUB["herb"])}" alt="Herb klubu Volley Kobyłka" height="44">'
+                  if jest_plik(C.KLUB["herb"]) else herb_nasz_svg())
+    def tlo(klucz, alt):
+        f = G_.get(klucz)
+        if f and jest_plik(f):
+            return f'<img class="sg-kafel__tlo" src="{p}img/{e(f)}" alt="{e(alt)}" fetchpriority="high">'
+        return ""
+    tlo_ak = tlo("foto_akademia", "Trening siatkówki dziewczynek z Akademii Siatkówki Volley w hali w Kobyłce")
+    tlo_dr = tlo("foto_druzyna", "Drużyna Easy Wrap Volley Kobyłka po meczu 2. ligi kobiet w hali")
     rok = date.today().year
     k = A.get("koordynator") or {}
     tel_ak = (f'<a class="btn btn--obrys-jasny" href="tel:{tel_link(k["telefon"])}">Zadzwoń: {e(k["telefon"])}</a>'
@@ -534,31 +569,59 @@ def strona_wyboru(p, wersja):
     G = getattr(C, "OPINIE_GOOGLE", None) or {}
     zaufanie = "".join(f"<li>{x}</li>" for x in [
         (f'<a href="{e(G["link"])}" target="_blank" rel="noopener">★ {e(G["ocena"])} w Google</a>' if G.get("link") else None),
-        "Standardy Ochrony Małoletnich", "Drużyna seniorek w 2. lidze"] if x)
+        "Standardy Ochrony Małoletnich", "Pierwszy trening bezpłatny"] if x)
     nazwy = {"kobylka": "Kobyłka", "wolomin": "Wołomin", "marki": "Marki", "zielonka": "Zielonka", "radzymin": "Radzymin"}
     miasta = ", ".join(f'<a href="{p}siatkowka-dla-dzieci-{k_}.html">{n}</a>' for k_, n in nazwy.items()
                        if k_ in (A.get("strony_lokalne") or [])) or "Kobyłka, Wołomin, Marki, Zielonka, Radzymin"
-    return f"""{glowa("Volley Kobyłka – siatkówka kobiet i dzieci w Kobyłce",
-                 "Klub Sportowy Volley z Kobyłki: drużyna Easy Wrap Volley Kobyłka w 2. lidze kobiet – mecze, wyniki "
-                 "i tabela – oraz Akademia Siatkówki Volley, czyli treningi siatkówki dla dzieci (dziewczęta, klasy 3–6).",
+    menu = [("", "Strona główna"), ("akademia.html", "Akademia Siatkówki"), ("biznes.html", "2. Liga &amp; Sponsoring"),
+            ("terminarz.html", "Terminarz"), ("kontakt.html", "Kontakt")]
+    linki = "".join(f'<li><a href="{p}{h or ""}"{" aria-current=\"page\"" if not h else ""}>{t}</a></li>' for h, t in menu)
+    return f"""{glowa("Volley Kobyłka – siatkówka dla dzieci i 2. liga kobiet w Kobyłce",
+                 "Volley Kobyłka: Akademia Siatkówki dla dziewczynek z klas 3–6 (bezpłatny trening próbny) i drużyna "
+                 "Easy Wrap Volley Kobyłka w 2. lidze kobiet. Mecze, terminarz i oferta dla sponsorów.",
                  p, wersja)}
 <body class="strefa-wybor">
+<a class="przeskocz" href="#tresc">Przejdź do treści</a>
+<header class="sg-naglowek">
+  <div class="sg-naglowek__kontener">
+    <a class="sg-naglowek__logo" href="{p or './'}" aria-label="Volley Kobyłka – strona główna">{herb_klubu}<span>Volley<small>Kobyłka</small></span></a>
+    <nav class="sg-nav" aria-label="Menu główne"><ul>{linki}</ul></nav>
+    <a class="btn btn--zolty sg-naglowek__cta" href="{p}akademia.html#zapisy">Zapisz dziecko</a>
+    <details class="sg-menu"><summary aria-label="Otwórz menu"><span></span><span></span><span></span></summary>
+      <ul>{linki}</ul></details>
+  </div>
+</header>
 <main id="tresc">
-<div class="wybor">
-  <h1 class="ukryte">Volley Kobyłka – Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki Volley</h1>
-  <a class="wybor__pole wybor__pole--druzyna" href="{p}{START_DRUZYNY}">
-    {logo_dr}
-    <span class="wybor__nazwa">Easy Wrap Volley<small>Kobyłka</small></span>
-    <span class="wybor__opis">2. liga siatkówki kobiet</span>
-    <span class="wybor__strzalka" aria-hidden="true">→</span>
+<h1 class="ukryte">Volley Kobyłka – Akademia Siatkówki dla dzieci i Easy Wrap Volley w 2. lidze kobiet</h1>
+<div class="sg-hero">
+  <a class="sg-kafel sg-kafel--akademia{' sg-kafel--foto' if tlo_ak else ''}" href="{p}akademia.html">
+    {tlo_ak}{'' if tlo_ak else logo_ak}
+    <span class="sg-kafel__tresc">
+      <span class="sg-kafel__nad">Dla dziewczynek z klas 3–6 · Kobyłka</span>
+      <span class="sg-kafel__tytul">Akademia Siatkówki Volley</span>
+      <span class="sg-kafel__opis">Treningi siatkówki w Kobyłce prowadzone przez zawodniczkę 2. ligi. Ruch, przyjaźnie, pewność siebie i ścieżka aż do 2. ligi.</span>
+      <span class="btn btn--zolty sg-kafel__cta">Zapisz córkę na bezpłatny trening →</span>
+    </span>
   </a>
-  <a class="wybor__pole wybor__pole--akademia" href="{p}akademia.html">
-    {logo_ak}
-    <span class="wybor__nazwa">Akademia Siatkówki<small>Volley</small></span>
-    <span class="wybor__opis">Siatkówka w Kobyłce dla dzieci</span>
-    <span class="wybor__strzalka" aria-hidden="true">→</span>
+  <a class="sg-kafel sg-kafel--druzyna{' sg-kafel--foto' if tlo_dr else ''}" href="{p}biznes.html">
+    {tlo_dr}
+    <span class="sg-kafel__tresc">
+      <span class="sg-kafel__nad">2. liga kobiet PZPS · współpraca dla firm</span>
+      <span class="sg-kafel__tytul">Volley &amp; Biznes</span>
+      <span class="sg-kafel__opis">Emocje na szczeblu centralnym i skuteczna reklama Twojej firmy na koszulkach, w hali i w mediach społecznościowych.</span>
+      <span class="btn btn--bialy sg-kafel__cta">Poznaj drużynę i ofertę dla firm →</span>
+    </span>
   </a>
 </div>
+<ul class="sg-liczby" aria-label="Klub w skrócie">
+  <li><strong>2. liga</strong><span>kobiet PZPS</span></li>
+  <li><strong>PSP nr 3</strong><span>treningi i mecze w Kobyłce</span></li>
+  <li><strong>Akademia</strong><span>dla dziewczynek z klas 3–6</span></li>
+  <li><strong>Powiat wołomiński</strong><span>Kobyłka, Wołomin, Zielonka, Marki, Radzymin</span></li>
+</ul>
+<section class="sg-sekcja sg-sekcja--mecz" aria-label="Najbliższy mecz domowy">
+  <div class="wybor-info__kontener">{karta_meczu_domowego(p, mecz_domowy)}</div>
+</section>
 <section class="wybor-info wybor-info--akademia" aria-labelledby="wi-ak">
   <div class="wybor-info__kontener">
     <p class="wybor-info__nad">Akademia Siatkówki Volley</p>
@@ -580,20 +643,15 @@ def strona_wyboru(p, wersja):
     <p class="wybor-info__miasta">Trenują u nas dziewczynki z okolicy: {miasta}</p>
   </div>
 </section>
-<section class="wybor-info wybor-info--firmy" aria-labelledby="wi-firmy">
-  <div class="wybor-info__kontener wybor-info__uklad">
-    <div>
-      <p class="wybor-info__nad">Dla firm</p>
-      <h2 id="wi-firmy">Wspieraj sport w Kobyłce i docieraj do rodzin z całego powiatu</h2>
-      <p>Twoje logo na meczach 2. ligi, telebimie, strojach i w mediach klubu – ponad 500 tys. wyświetleń treści rocznie.</p>
-    </div>
-    <a class="btn btn--zolty" href="{p}sponsorzy.html">Zobacz pakiety sponsorskie</a>
-  </div>
-</section>
+<div class="sg-partnerzy">
+{partnerzy}
+  <div class="kontener sg-partnerzy__cta"><p>Twoja firma też może grać z nami – na koszulkach, w hali i w mediach klubu.</p>
+    <a class="btn btn--zolty" href="{p}biznes.html#kontakt-sponsor">Dołącz do grona sponsorów</a></div>
+</div>
 <p class="wybor__seo">Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze
   oraz Akademia Siatkówki Volley – treningi siatkówki dla dzieci (dziewczęta z klas 3–6). Mecze i treningi odbywają się w hali
   przy PSP nr 3 w Kobyłce, ul. Załuskiego 57 (blisko Wołomina, Marek, Zielonki i Radzymina).</p>
-<p class="wybor__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}<a href="{p}polityka-prywatnosci.html">Polityka prywatności</a></p>
+<p class="wybor__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}<a href="{p}kontakt.html">Kontakt</a><a href="{p}polityka-prywatnosci.html">Polityka prywatności</a></p>
 </main>
 </body>
 </html>
