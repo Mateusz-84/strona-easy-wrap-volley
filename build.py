@@ -1542,7 +1542,7 @@ class Budowa:
 </section>"""
 
     def ak_formularz(self, A, zrodlo, p=""):
-        """Formularz zapisu na trening próbny (3 pola + zgoda). Wysyłka przez FormSubmit; zgłoszenie przychodzi e-mailem."""
+        """Formularz zapisu na trening próbny (5 pól). Wysyłka przez FormSubmit; zgłoszenie przychodzi e-mailem."""
         cel = A["zapis_email"]
         baza = C.KLUB["adres_strony"].rstrip("/") + "/"
         cta = A.get("cta") or "Zapisz córkę"
@@ -1558,23 +1558,32 @@ class Budowa:
   <h3 class="ak-form__tytul">Zapisz córkę na darmowy trening próbny</h3>
   <p class="ak-form__wstep">Zostaw kontakt – zaproponujemy termin i odpowiemy na Twoje pytania. Wypełnienie zajmie 30 sekund.</p>
   <div class="ak-form__pola">
-    <label class="ak-form__pole ak-form__pole--szer"><span>Imię i nazwisko córki *</span>
-      <input type="text" name="Imię i nazwisko dziecka" required maxlength="60" autocomplete="off" placeholder="np. Zosia Kowalska" data-blad="Wpisz imię i nazwisko córki."></label>
-    <label class="ak-form__pole"><span>Rok urodzenia *</span>
+    <label class="ak-form__pole"><span>Imię córki *</span>
+      <input type="text" name="Imię dziecka" required maxlength="40" autocomplete="off" placeholder="np. Zosia" data-blad="Wpisz imię córki."></label>
+    <label class="ak-form__pole"><span>Rok urodzenia córki *</span>
       <input type="text" name="Rok urodzenia" required maxlength="4" inputmode="numeric" autocomplete="off" placeholder="np. 2016" data-rok data-blad="Wpisz rok urodzenia córki, np. 2016."></label>
-    <label class="ak-form__pole"><span>Telefon rodzica *</span>
+    <label class="ak-form__pole"><span>Twój telefon *</span>
       <input type="tel" name="Telefon rodzica" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="np. 600 123 456" data-blad="Sprawdź numer – powinien mieć 9 cyfr."></label>
+    <label class="ak-form__pole"><span>Twój e-mail *</span>
+      <input type="email" name="email" required maxlength="80" autocomplete="email" placeholder="np. anna@poczta.pl" data-blad="Sprawdź adres e-mail."></label>
+    <label class="ak-form__pole"><span>Skąd wiesz o Akademii?</span>
+      <select name="Skąd wie o Akademii"><option value="">– wybierz –</option><option>Facebook</option><option>Instagram</option>
+        <option>Google</option><option>Szkoła</option><option>Znajomi lub rodzina</option><option>Mecz drużyny</option><option>Plakat lub ulotka</option><option>Inne</option></select></label>
+    <label class="ak-form__pole"><span>Kiedy chcecie zacząć?</span>
+      <select name="Kiedy start"><option>Jak najszybciej</option><option>Po feriach lub świętach</option><option>Od września – proszę o przypomnienie przed naborem</option></select></label>
+    <label class="ak-form__pole ak-form__pole--szer"><span>Co chcesz nam przekazać? (opcjonalnie)</span>
+      <textarea name="Dodatkowe informacje" rows="3" maxlength="800" placeholder="np. preferowany dzień, doświadczenie, zdrowie"></textarea></label>
   </div>
   <label class="ak-form__zgoda"><input type="checkbox" name="Zgoda na kontakt" value="tak" required data-blad="Zaznacz zgodę na kontakt.">
     <span>Zgadzam się na kontakt w sprawie treningu próbnego. Administratorem danych jest {e(C.KLUB['nazwa_prawna'])}, {e(C.KLUB['adres'])}.
     <a href="{polityka}">Więcej o danych</a></span></label>
-  <button class="btn btn--ak ak-form__wyslij" type="submit">Umów bezpłatny trening próbny</button>
-  <p class="ak-form__obietnica">Oddzwonimy w ciągu 24 godzin i zaproponujemy termin bezpłatnego treningu próbnego.</p>
+  <button class="btn btn--ak ak-form__wyslij" type="submit">{e(cta)}</button>
+  <p class="ak-form__obietnica">Oddzwonimy lub odpiszemy w ciągu 24 godzin i zaproponujemy termin bezpłatnego treningu próbnego.</p>
   <p class="ak-form__status" role="status" aria-live="polite"></p>
 </form>
 <div class="ak-form-dziekujemy" hidden tabindex="-1">
   <h3>Dziękujemy! Zgłoszenie dotarło.</h3>
-  <p>Oddzwonimy w ciągu 24 godzin i zaproponujemy termin bezpłatnego treningu próbnego.</p>
+  <p>Oddzwonimy lub odpiszemy w ciągu 24 godzin i zaproponujemy termin bezpłatnego treningu próbnego.</p>
   <p>Na trening weźcie: strój sportowy, buty halowe z jasną podeszwą, butelkę wody i gumkę do włosów.</p>
 </div>"""
 
