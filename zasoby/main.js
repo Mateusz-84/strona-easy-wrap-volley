@@ -510,7 +510,11 @@ window.vkLicznik = (function () {
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (w) {
           clearTimeout(limit);
-          if (w.ok && String(w.j.success) !== 'false') { status.textContent = ''; pokazDziekujemy(form); return; }
+          if (w.ok && String(w.j.success) !== 'false') {
+            status.textContent = ''; pokazDziekujemy(form);
+            zdarzenie(form.classList.contains('sp-form') ? 'formularz_sponsor' : 'formularz_akademia', { strona: location.pathname });
+            return;
+          }
           throw new Error('wysylka');
         })
         .catch(function () {
@@ -522,6 +526,65 @@ window.vkLicznik = (function () {
         });
     });
   });
+
+  /* ---------------------------------------------------------------
+     ANALITYKA – zdarzenia konwersji (dataLayer zawsze; GA4 i Meta Pixel tylko po zgodzie)
+     Identyfikatory wpisuje się w content.py → ANALITYKA. Bez nich nic się nie ładuje i baner się nie pokazuje.
+     --------------------------------------------------------------- */
+  window.dataLayer = window.dataLayer || [];
+  function zdarzenie(nazwa, param) {
+    param = param || {};
+    window.dataLayer.push(Object.assign({ event: nazwa }, param));
+    if (typeof window.gtag === 'function') window.gtag('event', nazwa, param);
+    if (typeof window.fbq === 'function') {
+      if (nazwa === 'formularz_akademia' || nazwa === 'formularz_sponsor') window.fbq('track', 'Lead', { content_name: nazwa });
+      else if (nazwa === 'klik_telefon' || nazwa === 'klik_email') window.fbq('track', 'Contact', { content_name: nazwa });
+    }
+  }
+  window.zdarzenieKlubu = zdarzenie;
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    var tel = a.getAttribute('href').indexOf('tel:') === 0;
+    zdarzenie(tel ? 'klik_telefon' : 'klik_email', { strona: location.pathname, cel: a.getAttribute('href').replace(/^(tel|mailto):/, '').split('?')[0] });
+  });
+
+  (function analityka() {
+    var A = window.ANALITYKA;
+    if (!A || (!A.ga4 && !A.pixel)) return;
+    function laduj() {
+      if (A.ga4 && !window.gtag) {
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(A.ga4); document.head.appendChild(s);
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date()); window.gtag('config', A.ga4, { anonymize_ip: true });
+      }
+      if (A.pixel && !window.fbq) {
+        !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', A.pixel); window.fbq('track', 'PageView');
+      }
+    }
+    var zgoda = null;
+    try { zgoda = localStorage.getItem('zgoda-analityka'); } catch (e) {}
+    if (zgoda === 'tak') { laduj(); return; }
+    if (zgoda === 'nie') return;
+    var baner = document.createElement('div');
+    baner.className = 'zgoda'; baner.setAttribute('role', 'dialog'); baner.setAttribute('aria-label', 'Zgoda na pliki cookie');
+    baner.innerHTML = '<p>Używamy plików cookie do statystyk odwiedzin i mierzenia skuteczności reklam. ' +
+      '<a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>' +
+      '<div class="zgoda__przyciski"><button type="button" class="btn btn--zolty" data-zgoda="tak">Akceptuję</button>' +
+      '<button type="button" class="btn btn--obrys" data-zgoda="nie">Tylko niezbędne</button></div>';
+    document.body.appendChild(baner);
+    baner.addEventListener('click', function (ev) {
+      var w = ev.target.getAttribute && ev.target.getAttribute('data-zgoda');
+      if (!w) return;
+      try { localStorage.setItem('zgoda-analityka', w); } catch (e) {}
+      baner.remove();
+      if (w === 'tak') laduj();
+    });
+  })();
 
   /* Dla sponsorów: przycisk „Zapytaj o pakiet …” od razu wybiera pakiet w formularzu */
   document.querySelectorAll('[data-pakiet]').forEach(function (b) {
@@ -706,6 +769,7 @@ window.vkLicznik = (function () {
   document.querySelectorAll('[data-kopiuj]').forEach(function (b) {
     b.addEventListener('click', function () {
       var t = b.getAttribute('data-kopiuj'), stary = b.textContent;
+      if (window.zdarzenieKlubu && t.indexOf('@') > 0) window.zdarzenieKlubu('klik_email', { strona: location.pathname, cel: 'kopiuj-adres' });
       function ok() { b.textContent = 'Skopiowano ✓'; setTimeout(function () { b.textContent = stary; }, 2000); }
       var etyk = b.getAttribute('data-kopiuj-etykieta') || 'Adres kalendarza:';
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { prompt(etyk, t); });

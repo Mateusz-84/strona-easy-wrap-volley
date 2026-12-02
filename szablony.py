@@ -1,3 +1,4 @@
+import json
 # =====================================================================
 #  SZABLONY.PY – WYGLĄD ELEMENTÓW STRONY (HTML)
 # ---------------------------------------------------------------------
@@ -39,7 +40,7 @@ MIESIACE_DOP = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca",
 # Część drużyny zaczyna się od START_DRUZYNY, Akademia ma własną stronę akademia.html.
 START_DRUZYNY = "easy-wrap-volley.html"
 MENU = [
-    (START_DRUZYNY, "Start", False),
+    (START_DRUZYNY, "Strona drużyny", False),
     ("aktualnosci.html", "Aktualności", True),
     ("druzyny.html", "Drużyny", True),
     ("terminarz.html", "Terminarz", True),
@@ -350,6 +351,15 @@ def czcionki_css(p):
     return _CZCIONKI.replace("url(fonty/", f"url({p}zasoby/fonty/")
 
 
+def analityka_konfig():
+    """GA4 / Meta Pixel – tylko gdy w content.py wpisano identyfikator. Same skrypty ładuje main.js po zgodzie odwiedzającego."""
+    A = getattr(C, "ANALITYKA", None) or {}
+    if not (A.get("ga4") or A.get("meta_pixel")):
+        return ""
+    dane = json.dumps({"ga4": A.get("ga4"), "pixel": A.get("meta_pixel")})
+    return f"<script>window.ANALITYKA={dane}</script>\n"
+
+
 def glowa(pelny_tytul, opis, p, wersja, kolor="#002F6C", ikona=None):
     return f"""<!doctype html>
 <html lang="pl">
@@ -376,7 +386,7 @@ def glowa(pelny_tytul, opis, p, wersja, kolor="#002F6C", ikona=None):
 <style>{czcionki_css(p)}</style>
 <link rel="stylesheet" href="{p}zasoby/style.css?v={wersja}">
 <script>document.documentElement.classList.add('js');try{{var w=+localStorage.getItem('wizyta')||0,t=Date.now();if(t-w<432e5)document.documentElement.classList.add('szybko');localStorage.setItem('wizyta',t)}}catch(e){{}}try{{var c=localStorage.getItem('czcionka');if(c==='1'||c==='2')document.documentElement.setAttribute('data-czcionka',c)}}catch(e){{}}</script>
-<script src="{p}zasoby/main.js?v={wersja}" defer></script>
+{analityka_konfig()}<script src="{p}zasoby/main.js?v={wersja}" defer></script>
 </head>"""
 
 

@@ -477,6 +477,48 @@ STREFY_EKSPOZYCJI = [
     ("Rolki i grafiki meczowe", "Logo na zapowiedziach, wynikach, grafice MVP i w rolkach wideo na Facebooku i Instagramie."),
 ]
 
+# biznes.html – „Korzyści dla partnerów”
+KORZYSCI_PARTNEROW = [
+    ("Rozpoznawalność w okolicy", "Logo na strojach, banerach i telebimie widzą kibice i rodziny z Kobyłki, Wołomina, Marek, Zielonki i Radzymina."),
+    ("Ruch do Twojej firmy", "Kod rabatowy lub oferta dla kibiców i rodziców w poście meczowym albo zapowiedzi."),
+    ("Wizerunek firmy odpowiedzialnej (CSR)", "Wspierasz sport kobiet i szkolenie dziewczynek z Akademii – i możesz o tym mówić klientom."),
+    ("Relacje z klientami", "Zaproszenia na mecze i spotkanie z drużyną dla Twoich klientów i kontrahentów."),
+    ("Zespół i employer branding", "Wydarzenie dla pracowników, wspólny trening z drużyną albo kibicowanie w sektorze partnera."),
+    ("Treści do Twoich kanałów", "Zdjęcia i rolki z Twoim logo, które możesz publikować na swoich profilach."),
+]
+
+# biznes.html – „Jak promujemy sponsorów”. "foto": ścieżka w img/ (None = ikona zamiast zdjęcia)
+PROMOCJA_SPONSOROW = [
+    {"tytul": "Koszulki meczowe", "foto": "promocja/koszulki.webp",
+     "alt": "Siatkarki Easy Wrap Volley Kobyłka w koszulkach meczowych z logo sponsorów",
+     "opis": "Logo na strojach widać w każdym meczu 2. ligi, na zdjęciach z hali i w każdej publikacji z drużyną."},
+    {"tytul": "Grafiki meczowe", "foto": "promocja/grafika-meczowa.webp",
+     "alt": "Grafika zapowiedzi meczu 2. ligi kobiet przygotowana przez Volley Kobyłka",
+     "opis": "Zapowiedzi, wyniki i podsumowania meczów w spójnym stylu klubu – z miejscem na logo partnerów."},
+    {"tytul": "MVP meczu", "foto": "promocja/mvp-meczu.webp",
+     "alt": "Wręczenie nagrody MVP meczu zawodniczce Easy Wrap Volley Kobyłka",
+     "opis": "Nagroda dla najlepszej zawodniczki meczu z nazwą partnera – wręczenie w hali, zdjęcie i post po każdym meczu."},
+    {"tytul": "Social media", "foto": None, "ikona": "📱",
+     "opis": "Facebook i Instagram klubu: posty, relacje i rolki wideo. Oznaczamy profile partnerów w publikacjach."},
+    {"tytul": "Relacje z meczów", "foto": None, "ikona": "🎥",
+     "opis": "Relacje z meczów w mediach klubu (posty, relacje, rolki) i nagrania akcji, w których widać stroje i banery partnerów."},
+    {"tytul": "Banery i bandy", "foto": None, "ikona": "🏷️",
+     "opis": "Banery partnerów przy boisku podczas meczów domowych w hali w Kobyłce."},
+    {"tytul": "Hala i telebim", "foto": None, "ikona": "🏐",
+     "opis": "Komunikaty spikera i plansza partnera na telebimie przed meczem i w przerwach między setami."},
+]
+
+# biznes.html – opinie partnerów. Sekcja pojawi się dopiero, gdy wpiszesz co najmniej jedną opinię z "zgoda": True.
+#   Wzór: {"cytat": "…", "osoba": "Jan Kowalski", "rola": "właściciel", "firma": "Nazwa firmy", "zgoda": True},
+OPINIE_PARTNEROW = [
+]
+
+# Analityka (GA4, Meta Pixel). None = wyłączone. Skrypty ładują się dopiero po zgodzie odwiedzającego (baner cookies).
+ANALITYKA = {
+    "ga4": None,          # np. "G-XXXXXXXXXX"
+    "meta_pixel": None,   # np. "123456789012345"
+}
+
 # Ramka o uldze sponsoringowej (CSR) na biznes.html
 ULGA_SPONSORINGOWA = {
     "tytul": "Ulga sponsoringowa: rozlicz 150% kosztu",

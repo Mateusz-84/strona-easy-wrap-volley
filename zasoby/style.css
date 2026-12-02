@@ -1312,7 +1312,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .faq__poz[open] summary::after{content:"–"}
 .faq__odp{padding:0 0 16px;font-size:17px;line-height:1.55;color:var(--tekst)}
 .faq__odp a{color:var(--blekit-tekst);font-weight:600}
-.stopka__lokalnie{font-size:13px;opacity:.75;margin:18px 0 0;max-width:760px}
+.stopka__lokalnie{font-size:13px;opacity:.92;margin:18px 0 0;max-width:760px}
 .mstr__fakty{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .mstr__fakty dd{font-size:21px;line-height:1.15}
 @media (min-width:900px){.mstr__plakat .mstr__wynik{margin-left:0}}
@@ -1371,7 +1371,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 }
 @media print{.ak-pasek{display:none!important}}
 /* Drużyna: górny pasek z przejściem do strony wyboru i do Akademii (jak w Akademii, w drugą stronę) */
-.belka--przejscie{background:#1C6FD1}
+.belka--przejscie{background:#0F4C96}
 .belka--przejscie .kontener{min-height:36px}
 .belka--przejscie a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;min-height:36px;display:inline-flex;align-items:center}
 .belka--przejscie a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -1416,7 +1416,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .ak-poradnik{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .ak-poradnik__karta a{display:flex;flex-direction:column;height:100%;background:#EAF2FE;border-radius:20px;padding:22px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .ak-poradnik__karta a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(14,60,140,.14)}
-.ak-poradnik__nad{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#1C6FD1}
+.ak-poradnik__nad{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#1559B0}
 .ak-poradnik__karta h3{font-size:26px;line-height:1.02;color:var(--ak-ciemny,#0E3C8C);margin:8px 0}
 .ak-poradnik__karta p{margin:0 0 12px;font-size:16px;line-height:1.45;flex:1}
 .ak-poradnik__czytaj{font-weight:700;color:#1C6FD1}
@@ -1447,7 +1447,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .aplikacja svg{flex:none;color:var(--zolty)}
 .aplikacja div{flex:1 1 220px;display:flex;flex-direction:column;gap:2px}
 .aplikacja strong{font-size:18px}
-.aplikacja span{font-size:15px;opacity:.85}
+.aplikacja span{font-size:15px;color:#E3EDF9}
 .aplikacja__btn{flex:none;border:0;border-radius:999px;background:var(--zolty);color:#0B2E5E;font:inherit;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px;cursor:pointer}
 .aplikacja__btn:hover{filter:brightness(1.05)}
 .aplikacja-pasek{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;
@@ -1785,3 +1785,33 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .bz-kontakt__dane{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;font-size:17px}
 
 .bz-druzyna{margin-bottom:18px}
+
+/* =====================================================================
+   BIZNES v2 – Dlaczego / Nasze liczby / Korzyści / Jak promujemy / Opinie partnerów
+   ===================================================================== */
+.bz-liczby{margin-bottom:10px}
+.bz-korzysci{margin-bottom:24px}
+.bz-korzysci li{border-top:4px solid var(--zolty)}
+.bz-promocja{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.bz-promo{background:#fff;border:1px solid var(--linia);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease}
+.bz-promo:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,26,63,.12)}
+.bz-promo__foto{width:100%;height:200px;object-fit:cover;object-position:center 30%;display:block}
+.bz-promo__ikona{display:grid;place-items:center;height:200px;font-size:54px;background:var(--tlo-granat);background-color:var(--granat)}
+.bz-promo__tresc{padding:16px 18px 20px}
+.bz-promo h3{font-family:var(--font-naglowki);font-weight:400;font-size:26px;line-height:1;margin:0 0 8px;color:var(--granat)}
+.bz-promo p{margin:0;line-height:1.5;color:var(--tekst-szary)}
+@media (prefers-reduced-motion:reduce){.bz-promo{transition:none}.bz-promo:hover{transform:none}}
+.bz-opinie{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.bz-opinia{margin:0;background:var(--tlo);border-radius:var(--r-m);padding:24px;border-left:5px solid var(--zolty);display:flex;flex-direction:column;gap:14px}
+.bz-opinia blockquote{margin:0;font-size:18px;line-height:1.5;color:var(--granat-ciemny)}
+.bz-opinia figcaption{display:flex;flex-direction:column;font-size:15px;color:var(--tekst-szary)}
+.bz-opinia figcaption strong{color:var(--granat);font-size:16px}
+.bz-opinie__cta{margin:20px 0 0}
+/* Baner zgody na cookies (tylko gdy włączono GA4 lub Meta Pixel) */
+.zgoda{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:560px;margin:0 auto;background:#fff;color:var(--granat-ciemny);
+  border-radius:16px;box-shadow:0 18px 40px rgba(0,26,63,.25);padding:18px 18px 16px;font-size:15px;line-height:1.45}
+.zgoda p{margin:0 0 12px}
+.zgoda__przyciski{display:flex;flex-wrap:wrap;gap:10px}
+.zgoda .btn{min-height:44px}
+body.strefa-akademia .zgoda{bottom:84px}
