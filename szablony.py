@@ -46,7 +46,7 @@ MENU = [
     ("terminarz.html", "Terminarz", True),
     ("galeria.html", "Galeria", False),
     ("sklep.html", "Sklep", False),
-    ("biznes.html", "2. Liga & Sponsoring", True),
+    ("biznes.html", "Dla firm", True),
     ("o-klubie.html", "O klubie", False),
     ("kontakt.html", "Kontakt", True),
 ]
@@ -451,7 +451,7 @@ def uklad(tytul, opis, tresc, aktywna, p, belka_html, wersja, pelny=None):
       <div><h2>Obserwuj</h2><ul class="stopka__social">{social_linki("stopka", True)}</ul></div>
       <div><h2>Na skróty</h2><ul>
         {skroty}
-        <li><a href="{p}biznes.html">Zostań sponsorem</a></li>
+        <li><a href="{p}biznes.html">Dla firm</a></li>
         <li><a href="{p}akademia.html">Akademia Siatkówki Volley →</a></li>
         <li><a href="{p}akademia.html#ochrona">Ochrona małoletnich</a></li></ul></div>
     </div>
@@ -624,6 +624,401 @@ def strona_wyboru(p, wersja, mecz_domowy=None, partnerzy=""):
 """
 
 
+def _mecz_pl(n):
+    return "meczu" if n == 1 else "meczach"
+
+
+def _sg_naglowek(p, menu, cta_href, cta_tekst):
+    """Nagłówek strony głównej i strony dla firm: logo, menu (skróty do sekcji), jeden przycisk akcji, menu na telefonie."""
+    herb = (f'<img src="{p}img/{e(C.KLUB["herb"])}" alt="" height="44">' if jest_plik(C.KLUB["herb"]) else herb_nasz_svg())
+    linki = "".join(f'<li><a href="{h if h.startswith("#") else p + h}">{t}</a></li>' for h, t in menu)
+    return f"""<header class="sg-naglowek">
+  <div class="sg-naglowek__kontener">
+    <a class="sg-naglowek__logo" href="{p or './'}" aria-label="Volley Kobyłka – strona główna">{herb}<span>VOLLEY KOBYŁKA</span></a>
+    <nav class="sg-nav" aria-label="Menu główne"><ul>{linki}</ul></nav>
+    <a class="btn btn--zolty sg-naglowek__cta" href="{cta_href if cta_href.startswith('#') else p + cta_href}">{cta_tekst}</a>
+    <details class="sg-menu"><summary aria-label="Otwórz menu"><span></span><span></span><span></span></summary>
+      <ul>{linki}</ul></details>
+  </div>
+</header>"""
+
+
+def _gl_duza_liczba(Z):
+    """Duża liczba zasięgu. W HTML jest wartość końcowa; main.js (data-licznik) animuje ją od zera tylko przy pierwszym
+    wejściu w widok i tylko gdy odwiedzający nie ograniczył ruchu. Czytniki ekranu dostają zwykły tekst."""
+    if not Z.get("lacznie_liczba"):
+        return f'<p class="gl-duza">{e(Z.get("lacznie", ""))}</p>'
+    return (f'<p class="gl-duza"><span aria-hidden="true" data-licznik="{Z["lacznie_liczba"]}" '
+            f'data-jednostka="{e(Z.get("lacznie_jednostka", ""))}">{e(Z["lacznie"])}</span>'
+            f'<span class="ukryte">{e(Z["lacznie"])}</span></p>')
+
+
+def _obraz_promocji(p, x):
+    """Obraz w karcie „Jak promujemy”: zdjęcie lub grafika klubu z podpisem albo makieta strony z logotypami partnerów."""
+    if x.get("mock") == "www":
+        loga = ""
+        for k in ("easy-wrap", "miasto", "pit-radwar"):
+            s = C.SPONSORZY.get(k)
+            if s:
+                loga += img(p, s.get("logo"), "", "gl-www__logo") or ""
+        reszta = "".join('<span class="gl-www__kropka"></span>' for _ in range(5))
+        return (f'<div class="gl-www" role="img" aria-label="{e(x["alt"])}"><div class="gl-www__pasek"><span></span><span></span><span></span>'
+                f'<em>volleykobylka.pl</em></div><div class="gl-www__tresc"><b>PARTNERZY</b><div class="gl-www__loga">{loga}</div>'
+                f'<div class="gl-www__reszta">{reszta}</div></div></div>')
+    f = x.get("foto")
+    if not (f and jest_plik(f)):
+        return f'<span class="gl-karta__ikona" aria-hidden="true">{x.get("ikona", "★")}</span>'
+    poz = f' gl-karta__etykieta--{x["pozycja"]}' if x.get("pozycja") else ""
+    etykieta = f'<span class="gl-karta__etykieta{poz}">{e(x["etykieta"])}</span>' if x.get("etykieta") else ""
+    obraz = img(p, f, x["alt"], "gl-karta__foto")
+    if x.get("kadr"):
+        obraz = obraz.replace('<img class="gl-karta__foto"', f'<img class="gl-karta__foto" style="object-position:{e(x["kadr"])}"', 1)
+    return obraz + etykieta
+
+
+def _karty_promocji(p, pelne=False):
+    """Osiem kart „Jak promujemy partnerów”. pelne=True (strona dla firm): z korzyścią dla partnera."""
+    karty = ""
+    for i, x in enumerate(getattr(C, "PROMOCJA", []), 1):
+        opis = x["opis"] if pelne else x.get("krotko", x["opis"])
+        korzysc = (f'<p class="gl-karta__korzysc"><strong>Korzyść:</strong> {e(x["korzysc"])}</p>' if pelne and x.get("korzysc") else "")
+        karty += (f'<li class="gl-karta"><div class="gl-karta__obraz">{_obraz_promocji(p, x)}<span class="gl-karta__nr">{i:02d}</span></div>'
+                  f'<div class="gl-karta__tresc"><h3>{e(x["tytul"])}</h3><p>{e(opis)}</p>{korzysc}</div></li>')
+    return karty
+
+
+def _gl_stopka(p, pasek_biznes=True, cta_href="#wspolpraca", kontakt_akademii=True):
+    """Stopka strony głównej i strony dla firm. pasek_biznes: żółta ramka „VOLLEY & BIZNES” z przyciskiem."""
+    k = C.AKADEMIA.get("koordynator") or {}
+    rok = date.today().year
+    tel_firm = C.KLUB.get("telefon")
+    kontakt_firm = (f'Telefon: <a href="tel:{tel_link(tel_firm)}"><strong>{e(tel_firm)}</strong></a> · ' if tel_firm else "")
+    ak_tel = (f'Akademia: <a href="tel:{tel_link(k["telefon"])}">{e(k["telefon"])}</a><br>' if k.get("telefon") and kontakt_akademii else "")
+    ak_mail = (f'<a href="mailto:{e(k["email"])}">{e(k["email"])}</a><br>' if k.get("email") and kontakt_akademii else "")
+    biznes = (f"""<div class="gl-biznes">
+      <div><p class="gl-biznes__nazwa">VOLLEY &amp; BIZNES</p>
+        <p class="gl-biznes__kontakt">{kontakt_firm}E-mail: <a href="mailto:{e(C.KLUB["email"])}"><strong>{e(C.KLUB["email"])}</strong></a></p></div>
+      <a class="btn btn--zolty" href="{cta_href}">Porozmawiajmy o współpracy</a>
+    </div>""" if pasek_biznes else "")
+    return f"""<footer class="gl-stopka" id="kontakt">
+  <div class="kontener">
+    {biznes}
+    <div class="gl-stopka__kolumny">
+      <div><strong>{e(C.KLUB["nazwa_prawna"])}</strong><br>{e(C.KLUB["adres"])}<br>KRS {e(C.KLUB["krs"])} · NIP {e(C.KLUB["nip"])}</div>
+      <div><strong>Kontakt</strong><br>{ak_tel}{ak_mail}<a href="mailto:{e(C.KLUB["email"])}">{e(C.KLUB["email"])}</a></div>
+      <div><strong>Na skróty</strong><br><a href="{p}akademia.html">Akademia</a> · <a href="{p}{START_DRUZYNY}">2 Liga</a> · <a href="{p}terminarz.html">Terminarz</a><br>
+        <a href="{p}biznes.html">Strona dla firm</a> · <a href="{p}akademia.html#ochrona">Ochrona małoletnich</a></div>
+    </div>
+    <ul class="gl-stopka__social">{social_linki("stopka", True)}</ul>
+    <div class="gl-stopka__dol"><span>© {rok} {e(C.KLUB["nazwa_prawna"])} · <a href="{p or './'}">volleykobylka.pl</a></span>{licznik_html()}
+      <a href="{p}polityka-prywatnosci.html">Polityka prywatności i cookies</a></div>
+  </div>
+</footer>"""
+
+
+def strona_glowna_c(p, wersja, liga=None, partnerzy="", formularz="", newsy=()):
+    """volleykobylka.pl – strona główna (wariant C): hero z trzema przyciskami, liczby zasięgu, pasek Akademii,
+    „Jak promujemy partnerów”, partnerzy, formularz współpracy, 2. liga, kamienie milowe, opinie, aktualności, stopka.
+    Sekcje bez prawdziwych danych (kamienie milowe, opinie) się nie pokazują."""
+    G = getattr(C, "STRONA_GLOWNA_C", None) or {}
+    Z = getattr(C, "ZASIEGI_GLOWNA", None) or {}
+    ZZ = getattr(C, "ZASIEGI", None) or {}
+    A = C.AKADEMIA
+    k = A.get("koordynator") or {}
+    rok = date.today().year
+    herb_klubu = (f'<img src="{p}img/{e(C.KLUB["herb"])}" alt="" height="44">'
+                  if jest_plik(C.KLUB["herb"]) else herb_nasz_svg())
+    menu = [("akademia.html", "Akademia"), (START_DRUZYNY, "2 Liga"), ("#wspolpraca", "Współpraca"),
+            ("#aktualnosci", "Aktualności"), ("#kontakt", "Kontakt")]
+    foto = G.get("foto")
+    hero_foto = img(p, foto, G.get("foto_alt", ""), "gl-hero__tlo", lazy=False) if foto else ""
+
+    # --- liczby zasięgu ---
+    lista_liczb = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in Z.get("lista", []))
+    liczby = f"""<section class="gl-liczby" aria-labelledby="gl-liczby-h">
+  <div class="kontener gl-liczby__siatka">
+    <div><p class="gl-nad" id="gl-liczby-h">Zasięg mediów klubu</p>
+      {_gl_duza_liczba(ZZ)}<p class="gl-liczby__opis">{e(Z.get("opis", ""))}</p></div>
+    <div><dl class="gl-liczby__lista">{lista_liczb}</dl>
+      <p class="gl-zrodlo">Źródło: {e(ZZ.get("zrodlo", ""))}, {e(ZZ.get("okres", ""))}. To liczba wyświetleń treści, nie liczba unikalnych osób.</p></div>
+  </div>
+</section>""" if Z else ""
+
+    # --- pasek Akademii ---
+    google = getattr(C, "OPINIE_GOOGLE", None) or {}
+    ocena = (f'<a class="gl-akademia__google" href="{e(google["link"])}" target="_blank" rel="noopener">'
+             f'★ {e(google["ocena"])} w Google · {e(google["liczba"])} opinii</a>' if google.get("link") else "")
+    akademia = f"""<section class="gl-akademia" id="akademia" aria-labelledby="gl-akademia-h">
+  <div class="kontener gl-akademia__siatka">
+    <div><p class="gl-nad gl-nad--jasny">{e(G.get("akademia_nad", ""))}</p>
+      <h2 id="gl-akademia-h">{e(G.get("akademia_tytul", ""))}</h2>
+      <p class="gl-akademia__opis">{e(G.get("akademia_opis", ""))}</p>{ocena}</div>
+    <div class="gl-akademia__przyciski"><a class="btn btn--zolty" href="{p}akademia.html#zapisy">Umów bezpłatny trening próbny</a>
+      <a class="gl-akademia__link" href="{p}akademia.html">Więcej o Akademii →</a></div>
+  </div>
+</section>"""
+
+    # --- Jak promujemy partnerów (skrót; pełna wersja na stronie dla firm) ---
+    karty = _karty_promocji(p, pelne=False)
+    promocja = f"""<section class="gl-promocja" id="promocja" aria-labelledby="gl-promocja-h">
+  <div class="kontener">
+    <p class="gl-nad gl-nad--ciemny">Dla firm</p>
+    <h2 class="gl-h2" id="gl-promocja-h">Jak promujemy partnerów</h2>
+    <ul class="gl-promocja__lista" tabindex="0" aria-label="Formy promocji partnerów (przewiń w bok)">{karty}</ul>
+    <p class="gl-promocja__link"><a class="sekcja__link" href="{p}biznes.html">Zobacz stronę dla firm</a></p>
+  </div>
+</section>""" if karty else ""
+
+    # --- Partnerzy ---
+    partnerzy_html = (f'<section class="gl-partnerzy" id="partnerzy" aria-labelledby="gl-partnerzy-h"><div class="kontener">'
+                      f'<h2 class="gl-h2" id="gl-partnerzy-h">Partnerzy</h2>{partnerzy}</div></section>') if partnerzy else ""
+
+    # --- Porozmawiajmy o współpracy ---
+    punkty = "".join(f"<li>{e(x)}</li>" for x in G.get("wspolpraca_punkty", []))
+    wspolpraca = f"""<section class="gl-wspolpraca" id="wspolpraca" aria-labelledby="gl-wspolpraca-h">
+  <div class="kontener gl-wspolpraca__siatka">
+    <div><h2 id="gl-wspolpraca-h">Porozmawiajmy o współpracy</h2>
+      <p class="gl-wspolpraca__opis">Opowiemy, jak możemy promować Państwa firmę: na meczach 2 ligi, w mediach klubu i w Akademii. Formy współpracy dopasujemy do Państwa celów.</p>
+      {f'<ul class="gl-wspolpraca__punkty">{punkty}</ul>' if punkty else ''}
+      <p class="gl-wspolpraca__link"><a href="{p}biznes.html">Zobacz stronę dla firm →</a></p></div>
+    <div>{formularz}</div>
+  </div>
+</section>""" if formularz else ""
+
+    # --- 2 Liga Kobiet ---
+    staty = ""
+    if liga and liga.get("miejsce"):
+        staty += (f'<div><strong>{liga["miejsce"]}.</strong><span>miejsce w tabeli po {liga["mecze"]} {_mecz_pl(liga["mecze"])}'
+                  f'{f", {e(liga["pkt"])} pkt" if liga.get("pkt") not in (None, "") else ""}</span></div>')
+    if liga and liga.get("kadra"):
+        staty += f'<div><strong>{liga["kadra"]}</strong><span>zawodniczek w kadrze</span></div>'
+    if C.KLUB.get("wstep_wolny"):
+        staty += '<div><strong>0 zł</strong><span>wstęp na mecze domowe</span></div>'
+    stan = (f'<p class="gl-zrodlo gl-zrodlo--jasny">Tabela 2. ligi kobiet, stan na {e(liga["stan"])}.</p>'
+            if liga and liga.get("miejsce") and liga.get("stan") else "")
+    foto_liga = "promocja/mvp-meczu.webp"
+    liga_html = f"""<section class="gl-liga" id="liga" aria-labelledby="gl-liga-h">
+  <div class="kontener gl-liga__siatka">
+    <div><p class="gl-nad">Easy Wrap Volley Kobyłka</p>
+      <h2 id="gl-liga-h">2 Liga Kobiet</h2>
+      <p class="gl-liga__opis">Szczebel centralny Polskiego Związku Piłki Siatkowej. Mecze domowe w hali w Kobyłce, ze spikerem i telebimem.
+        Do tego poziomu chcemy prowadzić dziewczynki z naszej Akademii.</p>
+      {f'<div class="gl-liga__staty">{staty}</div>' if staty else ''}{stan}
+      <a class="btn btn--zolty" href="{p}{START_DRUZYNY}">Poznaj drużynę</a></div>
+    {img(p, foto_liga, "Wręczenie nagrody MVP meczu zawodniczce Easy Wrap Volley Kobyłka", "gl-liga__foto")}
+  </div>
+</section>"""
+
+    # --- Kamienie milowe (tylko potwierdzone lata, minimum 3) ---
+    mil = [x for x in getattr(C, "KAMIENIE_MILOWE", []) if x.get("rok")]
+    historia = ""
+    if len(mil) >= 3:
+        kk = "".join(
+            f'<li class="gl-mil">{img(p, x.get("foto"), "", "gl-mil__foto") if x.get("foto") and jest_plik(x.get("foto")) else ""}'
+            f'<div class="gl-mil__tresc"><p class="gl-mil__rok">{e(x["rok"])}</p><h3>{e(x["tytul"])}</h3><p>{e(x["opis"])}</p></div></li>'
+            for x in mil)
+        historia = f"""<section class="gl-historia" id="historia" aria-labelledby="gl-historia-h"><div class="kontener">
+  <h2 class="gl-h2" id="gl-historia-h">Kamienie milowe</h2><ul class="gl-historia__lista" tabindex="0" aria-label="Kamienie milowe klubu (przewiń w bok)">{kk}</ul></div></section>"""
+
+    # --- Opinie (tylko prawdziwe, ze zgodą) ---
+    op = [x for x in getattr(C, "OPINIE_GLOWNA", []) if x.get("cytat") and x.get("zgoda")][:6]
+    opinie = ""
+    if op:
+        oo = ""
+        for x in op:
+            av = (img(p, x.get("foto"), "", "gl-opinia__foto") if x.get("foto") and jest_plik(x.get("foto"))
+                  else f'<span class="gl-opinia__inicjal" aria-hidden="true">{e(inicjaly(x["kto"])[:2])}</span>')
+            oo += (f'<li><figure class="gl-opinia"><blockquote>„{e(x["cytat"])}”</blockquote>'
+                   f'<figcaption>{av}<span><strong>{e(x["kto"])}</strong>{e(x.get("info", ""))}</span></figcaption></figure></li>')
+        opinie = f"""<section class="gl-opinie" id="opinie" aria-labelledby="gl-opinie-h"><div class="kontener">
+  <h2 class="gl-h2" id="gl-opinie-h">Rodzice i zawodniczki o klubie</h2><ul class="gl-opinie__lista" tabindex="0" aria-label="Opinie (przewiń w bok)">{oo}</ul></div></section>"""
+
+    # --- Aktualności (maks. 3) ---
+    nn = ""
+    for n in list(newsy)[:3]:
+        d = date.fromisoformat(n["data"])
+        zdj = (img(p, n.get("zdjecie"), "", "gl-news__img") if n.get("zdjecie") and jest_plik(n.get("zdjecie"))
+               else f'<span class="gl-news__herb" aria-hidden="true">{herb_klubu}</span>')
+        nn += (f'<li><a class="gl-news" href="{p}aktualnosci/{e(n["adres"])}.html"><span class="gl-news__foto">{zdj}</span>'
+               f'<span class="gl-news__tresc"><span class="gl-news__kat">{e(n["kategoria"])} · <time datetime="{d.isoformat()}">{d.strftime("%d.%m.%Y")}</time></span>'
+               f'<h3>{e(n["tytul"])}</h3></span></a></li>')
+    aktualnosci = f"""<section class="gl-aktualnosci" id="aktualnosci" aria-labelledby="gl-aktualnosci-h"><div class="kontener">
+  <div class="gl-aktualnosci__glowa"><h2 id="gl-aktualnosci-h">Aktualności</h2>
+    <a class="sekcja__link" href="{p}aktualnosci.html">Wszystkie aktualności</a></div>
+  <ul class="gl-aktualnosci__lista">{nn}</ul></div></section>""" if nn else ""
+
+    stopka = _gl_stopka(p)
+
+    return f"""{glowa("Volley Kobyłka – 2. liga kobiet, Akademia Siatkówki i współpraca z firmami",
+                 "Volley Kobyłka: Easy Wrap Volley w 2. lidze kobiet, Akademia Siatkówki dla dziewczynek z klas 3–6 (bezpłatny trening próbny) "
+                 "i współpraca z firmami. Hala przy PSP nr 3, ul. Załuskiego 57.", p, wersja)}
+<body class="strefa-glowna">
+<a class="przeskocz" href="#tresc">Przejdź do treści</a>
+{_sg_naglowek(p, menu, "akademia.html#zapisy", "Trening próbny")}
+<main id="tresc">
+<section class="gl-hero" aria-labelledby="gl-hero-h">
+  {hero_foto}
+  <div class="kontener gl-hero__tresc">
+    <p class="gl-nad">{e(G.get("nad", ""))}</p>
+    <h1 id="gl-hero-h">Volley <br>Kobyłka<span class="ukryte"> – Akademia Siatkówki dla dzieci i Easy Wrap Volley w 2. lidze kobiet</span></h1>
+    <p class="gl-hero__opis">{e(G.get("opis", ""))}</p>
+    <div class="gl-hero__przyciski">
+      <a class="btn btn--zolty" href="{p}akademia.html#zapisy">Umów bezpłatny trening próbny</a>
+      <a class="btn btn--bialy" href="#wspolpraca">Porozmawiajmy o współpracy</a>
+      <a class="btn btn--obrys-jasny" href="{p}{START_DRUZYNY}">Poznaj drużynę</a>
+    </div>
+  </div>
+</section>
+{liczby}
+{akademia}
+{promocja}
+{partnerzy_html}
+{wspolpraca}
+{liga_html}
+{historia}
+{opinie}
+{aktualnosci}
+</main>
+{stopka}
+</body>
+</html>
+"""
+
+
+def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, liczba_zawodniczek=0):
+    """biznes.html – strona „Volley & Biznes” dla firm: Hero → zasięgi → jak promujemy partnerów (8 form) → partnerzy
+    (trzy piętra) → poziomy współpracy → formularz „Porozmawiajmy o współpracy”. Bez cen i pakietów; „ulga sponsoringowa” zostaje tylko jako nazwa przepisu w ramce informacyjnej.
+    Liczby, których klub jeszcze nie podał (wydarzenia, kibice), się nie pokazują."""
+    G = getattr(C, "STRONA_GLOWNA_C", None) or {}
+    Z = getattr(C, "ZASIEGI", None) or {}
+    foto = G.get("foto")
+    hero_foto = img(p, foto, G.get("foto_alt", ""), "gl-hero__tlo", lazy=False) if foto else ""
+    menu = [("akademia.html", "Akademia"), (START_DRUZYNY, "2 Liga"), ("#promocja", "Jak promujemy"),
+            ("#partnerzy", "Partnerzy"), ("#kontakt", "Kontakt")]
+    partnerow = (f'<strong>{liczba_partnerow} partnerów</strong>' if liczba_partnerow else "partnerzy")
+
+    # --- Hero ---
+    hero = f"""<section class="gl-hero gl-hero--biznes" aria-labelledby="bz-hero-h">
+  {hero_foto}
+  <div class="kontener gl-hero__tresc">
+    <p class="gl-nad">Volley &amp; Biznes</p>
+    <h1 id="bz-hero-h">Promuj firmę razem z Volley Kobyłka</h1>
+    <p class="gl-hero__opis">Easy Wrap Volley Kobyłka gra w 2 lidze kobiet, a Akademia Siatkówki prowadzi dziewczynki z <span class="bez-lamania">klas 3–6</span>.
+      Z klubem współpracuje już {partnerow}.</p>
+    <div class="gl-hero__przyciski">
+      <a class="btn btn--zolty" href="#wspolpraca" data-cel-akcji="hero">Porozmawiajmy o współpracy</a>
+      <a class="gl-hero__link" href="#promocja">Zobacz, jak promujemy <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>"""
+
+    # --- Zasięgi (duża liczba + lista sprawdzonych faktów) ---
+    fakty = []
+    if Z.get("obserwujacy"):
+        fakty.append(("Obserwujący na Facebooku i Instagramie", Z["obserwujacy"]))
+    if liczba_partnerow:
+        fakty.append(("Partnerzy klubu", str(liczba_partnerow)))
+    if liczba_zawodniczek:
+        fakty.append(("Zawodniczki w kadrze 2 ligi", str(liczba_zawodniczek)))
+    if Z.get("wydarzenia"):
+        fakty.append(("Wydarzenia w sezonie", str(Z["wydarzenia"])))
+    if Z.get("kibice_srednio"):
+        fakty.append(("Kibice na meczach (średnio)", str(Z["kibice_srednio"])))
+    lista = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in fakty)
+    zasiegi = f"""<section class="gl-liczby" id="zasiegi" aria-labelledby="bz-zasiegi-h">
+  <div class="kontener gl-liczby__siatka">
+    <div><h2 class="gl-nad" id="bz-zasiegi-h">Nasze zasięgi</h2>
+      {_gl_duza_liczba(Z)}<p class="gl-liczby__opis">{e(Z.get("lacznie_opis", ""))}</p>
+      <p class="gl-liczby__kanaly">{e(Z.get("kanaly", ""))}</p></div>
+    <div><dl class="gl-liczby__lista">{lista}</dl></div>
+    <p class="gl-zrodlo gl-liczby__zrodlo">Źródło: {e(Z.get("zrodlo", ""))}, {e(Z.get("okres", ""))}. To wyświetlenia treści (Facebook i Instagram), nie liczba unikalnych osób.</p>
+  </div>
+</section>""" if Z.get("lacznie") else ""
+
+    # --- Jak promujemy partnerów ---
+    karty = _karty_promocji(p, pelne=True)
+    n_kart = len(getattr(C, "PROMOCJA", []))
+    promocja = f"""<section class="gl-promocja gl-promocja--pelna" id="promocja" aria-labelledby="bz-promocja-h">
+  <div class="kontener">
+    <p class="gl-nad gl-nad--ciemny">Dla firm</p>
+    <h2 class="gl-h2" id="bz-promocja-h">Jak promujemy naszych partnerów</h2>
+    <ul class="gl-promocja__lista" tabindex="0" aria-label="Formy promocji partnerów (przewiń w bok)" data-karty-lista>{karty}</ul>
+    <p class="gl-promocja__wskaznik" data-karty-wskaznik data-liczba="{n_kart}" aria-live="polite"></p>
+    <div class="gl-pasek-cta">
+      <p>Dopasujemy formy promocji do celów Państwa firmy.</p>
+      <a class="btn btn--zolty" href="#wspolpraca" data-cel-akcji="po-promocji">Porozmawiajmy o współpracy</a>
+    </div>
+  </div>
+</section>""" if karty else ""
+
+    # --- Partnerzy ---
+    partnerzy_html = (f"""<section class="gl-partnerzy" id="partnerzy" aria-labelledby="bz-partnerzy-h"><div class="kontener">
+  <h2 class="gl-h2" id="bz-partnerzy-h">Partnerzy</h2>{partnerzy}</div></section>""") if partnerzy else ""
+
+    # --- Poziomy współpracy ---
+    poziomy = ""
+    for x in getattr(C, "POZIOMY_WSPOLPRACY", []):
+        kor = "".join(f"<li>{e(t)}</li>" for t in x["korzysci"])
+        dz = "".join(f"<li>{e(t)}</li>" for t in x["dzialania"])
+        poziomy += (f'<li class="bz-poziom"><h3>{e(x["nazwa"])}</h3><p class="bz-poziom__dla">{e(x["dla"])}</p>'
+                    f'<p class="bz-poziom__nad">Przykładowe korzyści</p><ul>{kor}</ul>'
+                    f'<p class="bz-poziom__nad">Przykładowe działania</p><ul>{dz}</ul></li>')
+    poziomy_html = f"""<section class="bz-poziomy" id="poziomy" aria-labelledby="bz-poziomy-h"><div class="kontener">
+  <p class="gl-nad gl-nad--ciemny">Współpraca</p>
+  <h2 class="gl-h2" id="bz-poziomy-h">Poziomy współpracy</h2>
+  <p class="bz-poziomy__wstep">Poniżej przykładowe poziomy. Zakres i warunki współpracy ustalamy w rozmowie, a wymienione korzyści i działania mają charakter przykładowy.</p>
+  <ul class="bz-poziomy__lista" tabindex="0" aria-label="Poziomy współpracy (przewiń w bok)">{poziomy}</ul>
+</div></section>""" if poziomy else ""
+
+    # --- Ulga sponsoringowa (CSR): ramka informacyjna, bez cen ---
+    U = getattr(C, "ULGA_SPONSORINGOWA", None)
+    ulga_html = (f'''<section class="bz-ulga-sekcja" id="ulga" aria-labelledby="bz-ulga-h"><div class="kontener">
+  <div class="bz-ulga"><p class="bz-ulga__nad">CSR · ulga podatkowa</p><h3 id="bz-ulga-h">{e(U["tytul"])}</h3>
+    <div class="bz-ulga__wzor"><span><strong>100%</strong>koszt uzyskania przychodu</span><b>+</b>
+      <span><strong>50%</strong>dodatkowej ulgi</span><b>=</b><span class="bz-ulga__suma"><strong>150%</strong>kosztu w rozliczeniu</span></div>
+    <p>{e(U["tekst"])}</p><p class="bz-ulga__uwaga">{e(U["zastrzezenie"])}</p></div>
+</div></section>''') if U else ""
+
+    # --- Formularz „Porozmawiajmy o współpracy” ---
+    kroki = "".join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b in getattr(C, "KROKI_WSPOLPRACY", []))
+    tel = C.KLUB.get("telefon")
+    tel_html = (f'<br>Telefon: <a href="tel:{tel_link(tel)}"><strong>{e(tel)}</strong></a>' if tel else "")
+    wspolpraca = f"""<section class="gl-wspolpraca" id="wspolpraca" aria-labelledby="bz-wspolpraca-h">
+  <div class="kontener gl-wspolpraca__siatka">
+    <div><p class="gl-nad">Współpraca</p>
+      <h2 id="bz-wspolpraca-h">Porozmawiajmy o współpracy</h2>
+      <p class="gl-wspolpraca__opis">Opowiemy, jak możemy promować Państwa firmę i które formy współpracy pasują do Waszych celów. Bez zobowiązań.</p>
+      <div class="gl-kroki"><p class="gl-kroki__tytul">Jak wygląda rozmowa</p><ol>{kroki}</ol></div>
+      <p class="gl-wspolpraca__kontakt">Wolą Państwo napisać? <a href="mailto:{e(C.KLUB["email"])}"><strong>{e(C.KLUB["email"])}</strong></a>{tel_html}</p></div>
+    <div>{formularz}</div>
+  </div>
+</section>"""
+
+    lepki = ('<a class="lepki-cta" href="#wspolpraca" data-lepki-cta data-po="bz-hero-h" data-do="wspolpraca" hidden>'
+             'Porozmawiajmy o współpracy</a>')
+
+    return f"""{glowa("Współpraca z klubem siatkarskim w Kobyłce – Volley & Biznes | Volley Kobyłka",
+                 "Sponsoring i współpraca z klubem siatkarskim w Kobyłce: promocja firmy z Easy Wrap Volley (2. liga kobiet) "
+                 "i Akademią Siatkówki. Zasięgi, formy promocji, partnerzy, formularz.", p, wersja)}
+<body class="strefa-glowna strefa-biznes">
+<a class="przeskocz" href="#tresc">Przejdź do treści</a>
+{_sg_naglowek(p, menu, "#wspolpraca", "Porozmawiajmy o współpracy")}
+<main id="tresc">
+{hero}
+{zasiegi}
+{promocja}
+{partnerzy_html}
+{poziomy_html}
+{ulga_html}
+{wspolpraca}
+{lepki}
+</main>
+{_gl_stopka(p, pasek_biznes=False, kontakt_akademii=False)}
+</body>
+</html>
+"""
+
+
 # ---------------------------------------------------------------------
 # Plakat najbliższego meczu (hero strony głównej)
 # ---------------------------------------------------------------------
@@ -717,7 +1112,7 @@ def hero(p, m):
     s = C.SPONSORZY.get(m.get("sponsor_meczu") or "")
     if s:
         logo = img(p, s.get("logo"), s["nazwa"], "logo-sponsora__img") or e(s["nazwa"])
-        sponsor = f'<div class="hero__sponsor">Sponsor meczu <span class="logo-sponsora">{logo}</span></div>'
+        sponsor = f'<div class="hero__sponsor">Partner meczu <span class="logo-sponsora">{logo}</span></div>'
 
     # Jeden główny przycisk, reszta jako lżejsze linki
     przyciski = [f'<a class="btn btn--zolty" href="{p}kalendarz/{m["plik_ics"]}" download>Dodaj do kalendarza</a>']

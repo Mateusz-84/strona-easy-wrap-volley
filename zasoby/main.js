@@ -521,8 +521,9 @@ window.vkLicznik = (function () {
           clearTimeout(limit);
           przycisk.disabled = false;
           var tel = document.querySelector('a[href^="tel:"]');
+          var awaria = form.getAttribute('data-awaria');      // formularz dla firm: zamiast telefonu Akademii podaje e-mail klubu
           status.textContent = 'Nie udało się wysłać zgłoszenia. Spróbuj jeszcze raz' +
-            (tel ? ' albo zadzwoń: ' + tel.textContent.replace(/^[^0-9+]*/, '') : '') + '.';
+            (awaria ? ' albo ' + awaria : (tel ? ' albo zadzwoń: ' + tel.textContent.replace(/^[^0-9+]*/, '') : '')) + '.';
         });
     });
   });
@@ -585,24 +586,6 @@ window.vkLicznik = (function () {
       if (w === 'tak') laduj();
     });
   })();
-
-  /* Dla sponsorów: przycisk „Zapytaj o pakiet …” od razu wybiera pakiet w formularzu */
-  document.querySelectorAll('[data-pakiet]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var lista = document.querySelector('select[data-pakiety]');
-      if (!lista) return;
-      var szukane = b.dataset.pakiet;
-      Array.prototype.forEach.call(lista.options, function (o) { if (o.text === szukane) lista.value = o.value; });
-    });
-  });
-
-  /* Biznes: najechanie na opis strefy podświetla jej numer na rysunku koszulki i hali */
-  document.querySelectorAll('.bz-strefa[data-strefa]').forEach(function (k) {
-    var znaki = document.querySelectorAll('.bz-znak[data-strefa="' + k.dataset.strefa + '"]');
-    var wl = function (on) { k.classList.toggle('aktywny', on); znaki.forEach(function (z) { z.classList.toggle('aktywny', on); }); };
-    k.addEventListener('mouseenter', function () { wl(true); });
-    k.addEventListener('mouseleave', function () { wl(false); });
-  });
 
   /* Akademia: pasek „Zadzwoń / Zapisz” na telefonie chowa się, gdy formularz zapisu jest na ekranie */
   var pasekAk = document.querySelector('[data-ak-pasek]');
@@ -1041,7 +1024,7 @@ window.vkLicznik = (function () {
   GRUPY.forEach(function (g) {
     document.querySelectorAll(g[1]).forEach(function (el) {
       if (el.classList.contains('ruch')) return;
-      if (el.closest('.hero, .ak-hero, .wybor, .belka, .naglowek, .dolny-pasek, .zapowiedz, .zawodniczka__wiecej, .sw')) return;
+      if (el.closest('.hero, .ak-hero, .wybor, .belka, .naglowek, .dolny-pasek, .zapowiedz, .zawodniczka__wiecej, .sw, .gl-pietro, .gl-liczby__siatka .gl-duza, .lepki-cta')) return;
       // nie animuj elementu, którego rodzic już jest animowany (np. akapit w karcie)
       var r = el.parentElement;
       while (r && r !== document.body) { if (r.classList.contains('ruch')) return; r = r.parentElement; }
@@ -1244,4 +1227,97 @@ window.vkLicznik = (function () {
     if (/[?&]instaluj\b/.test(location.search)) setTimeout(instaluj, 400);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* =====================================================================
+   STRONA GŁÓWNA I „VOLLEY & BIZNES”
+   1) licznik zasięgu 0 → wartość (raz, przy pierwszym wejściu w widok; bez ruchu dla „ogranicz ruch” i bez JS)
+   2) piętra partnerów wchodzą raz, kolejno
+   3) wskaźnik „1 z 8” przy kartach promocji przewijanych w bok (telefon)
+   4) przycisk „Porozmawiajmy o współpracy” przyklejony na telefonie: po Hero, znika przy formularzu
+   Zdarzenia analityczne: klik w przycisk akcji (klik_cta_wspolpraca).
+   ===================================================================== */
+(function () {
+  'use strict';
+  var bezRuchu = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var jestIO = 'IntersectionObserver' in window;
+
+  // 1) licznik
+  document.querySelectorAll('[data-licznik]').forEach(function (el) {
+    if (bezRuchu || !jestIO) return;
+    var cel = parseFloat(el.getAttribute('data-licznik'));
+    var jedn = el.getAttribute('data-jednostka') || '';
+    var koniec = el.textContent;
+    if (!isFinite(cel)) return;
+    el.textContent = '0' + jedn;
+    var obs = new IntersectionObserver(function (w) {
+      if (!w[0].isIntersecting) return;
+      obs.disconnect();
+      var start = null, czas = 1200;
+      function krok(t) {
+        if (start === null) start = t;
+        var x = Math.min(1, (t - start) / czas);
+        var ease = 1 - Math.pow(1 - x, 3);
+        el.textContent = Math.round(cel * ease) + jedn;
+        if (x < 1) requestAnimationFrame(krok); else el.textContent = koniec;
+      }
+      requestAnimationFrame(krok);
+    }, { threshold: 0.4 });
+    obs.observe(el);
+  });
+
+  // 2) piętra partnerów (bez ruchu: widać od razu – CSS włącza animację tylko przy braku ograniczenia ruchu)
+  var pietra = document.querySelectorAll('.gl-pietro[data-wejscie]');
+  if (pietra.length) {
+    if (!jestIO || bezRuchu) {
+      pietra.forEach(function (p) { p.classList.add('wszedl'); });
+    } else {
+      var po = new IntersectionObserver(function (wpisy) {
+        wpisy.forEach(function (w) { if (w.isIntersecting) { w.target.classList.add('wszedl'); po.unobserve(w.target); } });
+      }, { threshold: 0.15 });
+      pietra.forEach(function (p) { po.observe(p); });
+    }
+  }
+
+  // 3) wskaźnik kart
+  var lista = document.querySelector('[data-karty-lista]');
+  var wsk = document.querySelector('[data-karty-wskaznik]');
+  if (lista && wsk) {
+    var n = parseInt(wsk.getAttribute('data-liczba'), 10) || lista.children.length;
+    var odswiez = function () {
+      var kar = lista.children, najblizsza = 0, odl = Infinity, lewa = lista.getBoundingClientRect().left;
+      for (var i = 0; i < kar.length; i++) {
+        var d = Math.abs(kar[i].getBoundingClientRect().left - lewa);
+        if (d < odl) { odl = d; najblizsza = i; }
+      }
+      wsk.textContent = (najblizsza + 1) + ' z ' + n + ' · przesuń w bok';
+    };
+    lista.addEventListener('scroll', function () { window.requestAnimationFrame(odswiez); }, { passive: true });
+    window.addEventListener('resize', odswiez);
+    odswiez();
+  }
+
+  // 4) przycisk przyklejony
+  var lepki = document.querySelector('[data-lepki-cta]');
+  if (lepki && jestIO) {
+    var hero = document.getElementById(lepki.getAttribute('data-po'));
+    var forma = document.getElementById(lepki.getAttribute('data-do'));
+    hero = hero && (hero.closest('section') || hero);
+    if (hero && forma) {
+      var poHero = false, przyFormie = false;
+      var pokaz = function () { lepki.classList.toggle('ukryty', !(poHero && !przyFormie)); };
+      lepki.hidden = false; lepki.classList.add('ukryty');
+      new IntersectionObserver(function (w) {
+        poHero = !w[0].isIntersecting && w[0].boundingClientRect.top < 0; pokaz();
+      }, { threshold: 0 }).observe(hero);
+      new IntersectionObserver(function (w) { przyFormie = w[0].isIntersecting; pokaz(); }, { threshold: 0.1 }).observe(forma);
+    }
+  }
+
+  // analityka: kliknięcia przycisków „Porozmawiajmy o współpracy”
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-cel-akcji], a[data-lepki-cta]');
+    if (!a || !window.zdarzenieKlubu) return;
+    window.zdarzenieKlubu('klik_cta_wspolpraca', { strona: location.pathname, miejsce: a.getAttribute('data-cel-akcji') || 'przycisk-przyklejony' });
+  });
 })();

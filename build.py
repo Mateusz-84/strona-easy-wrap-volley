@@ -556,9 +556,9 @@ SEO_PODSTRON = {
     "o-klubie.html": ("O klubie – KS Volley Kobyłka: siatkówka kobiet i dzieci",
                       "Klub Sportowy Volley z Kobyłki: drużyna kobiet Easy Wrap Volley w II lidze i Akademia Siatkówki "
                       "Volley dla dzieci (dziewczęta, klasy 3–6). Historia, wartości i dane klubu."),
-    "biznes.html": ("Sponsoring siatkówki Kobyłka – 2. liga kobiet, oferta dla firm",
-                    "Zostań sponsorem Easy Wrap Volley Kobyłka (2. liga kobiet PZPS): pakiety dla firm, logo na koszulkach, "
-                    "w hali i w mediach klubu. Ulga sponsoringowa 150%. Zostaw kontakt."),
+    "biznes.html": ("Współpraca z klubem siatkarskim w Kobyłce – Volley & Biznes | Volley Kobyłka",
+                    "Sponsoring i współpraca z klubem siatkarskim w Kobyłce: promocja firmy z Easy Wrap Volley (2. liga kobiet) "
+                    "i Akademią Siatkówki. Zasięgi, formy promocji, partnerzy, formularz."),
     "kontakt.html": ("Kontakt – Volley Kobyłka | Easy Wrap Volley i Akademia",
                      None),
     "galeria.html": ("Galeria – zdjęcia Easy Wrap Volley Kobyłka",
@@ -751,7 +751,7 @@ class Budowa:
         if S.sklep_ma_produkty():
             male.append(("sklep.html", "Sklep", "Barwy klubowe", "foto-0"))
         male += [("o-klubie.html", "O klubie", "Od 2021 w Kobyłce", "foto-2"),
-                 ("biznes.html", "Sponsorzy", "Zostań partnerem", "foto-1")]
+                 ("biznes.html", "Dla firm", "Porozmawiajmy o współpracy", "foto-1")]
         postac = S.postac_do_plakatu(None)
         # Przy każdym wejściu main.js losuje inną zawodniczkę z listy (bez JS zostaje ta z dnia)
         wszystkie = [S.src_img(p, z['zdjecie']) for z in C.KADRA
@@ -952,11 +952,12 @@ class Budowa:
         return f'<div class="filtry" role="group" aria-label="Pokaż mecze drużyny">{przyciski}</div>'
 
     def sponsorzy_html(self, p, pelna=False, tytul=None):
-        poziomy = [("tytularny", "Sponsor tytularny"), ("strategiczny", "Sponsorzy strategiczni"),
-                   ("techniczny", "Partner techniczny"), ("partner", "Partnerzy")]
+        """Logotypy partnerów (trzy poziomy). Logo każdego partnera ze stroną prowadzi do niej w nowej karcie."""
+        poziomy = [(("tytularny",), "Partner Główny"), (("strategiczny",), "Partnerzy Strategiczni"),
+                   (("techniczny", "partner"), "Partnerzy Klubu")]
         bloki = ""
-        for klucz, nazwa in poziomy:
-            lista = [s for s in C.SPONSORZY.values() if s["poziom"] == klucz]
+        for klucze, nazwa in poziomy:
+            lista = [s for s in C.SPONSORZY.values() if s["poziom"] in klucze]
             if not lista:
                 continue
             loga = ""
@@ -966,10 +967,10 @@ class Budowa:
                        if s.get("www") else f'div title="{e(s["nazwa"])}"')
                 loga += f'<{tag} class="logo-sp">{wnetrze}</{tag.split()[0]}>'
             bloki += (f'<div class="poziom"><div class="poziom__nazwa">{nazwa}</div>'
-                      f'<div class="loga loga--{klucz}">{loga}</div></div>')
+                      f'<div class="loga loga--{klucze[-1]}">{loga}</div></div>')
         naglowek = (S.naglowek_sekcji(*(tytul or ("Grają", "z nami")), id_="sp-tytul") if pelna
-                    else S.naglowek_sekcji("Sponsorzy", "", p + "biznes.html", "Zostań sponsorem", id_="sp-tytul"))
-        return f'<section class="sponsorzy" aria-label="Sponsorzy"><div class="kontener">{naglowek}{bloki}</div></section>'
+                    else S.naglowek_sekcji("Partnerzy", "", p + "biznes.html", "Porozmawiajmy o współpracy", id_="sp-tytul"))
+        return f'<section class="sponsorzy" aria-label="Partnerzy"><div class="kontener">{naglowek}{bloki}</div></section>'
 
     # --- TERMINARZ I WYNIKI ---------------------------------------------
     def terminarz(self):
@@ -1946,11 +1947,86 @@ class Budowa:
                                              self.wersja, aktualnosci=True))
 
     # --- STRONA WYBORU (volleykobylka.pl) -----------------------------------
+    def partnerzy_trzy_pietra(self, p):
+        """Partnerzy: Partner Główny, Partnerzy Strategiczni, Partnerzy Klubu. Logo partnera ze stroną jest linkiem (nowa karta,
+        podpis dla czytników ekranu, „Odwiedź stronę partnera” po najechaniu); logo bez strony (VEXAR) jest bez linku."""
+        pietra = [("Partner Główny", ("tytularny",), "glowny"), ("Partnerzy Strategiczni", ("strategiczny",), "strategiczni"),
+                  ("Partnerzy Klubu", ("techniczny", "partner"), "klubu")]
+        wynik = ""
+        nr = 0
+        for nazwa, poziomy, klasa in pietra:
+            lista = [s for s in C.SPONSORZY.values() if s["poziom"] in poziomy]
+            if not lista:
+                continue
+            loga = ""
+            for s in lista:
+                wnetrze = S.img(p, s.get("logo"), s["nazwa"], "gl-logo__img") or f"<span>{e(s['nazwa'])}</span>"
+                if s.get("www"):
+                    loga += (f'<a class="gl-logo" href="{e(s["www"])}" target="_blank" rel="noopener" '
+                             f'aria-label="{e(s["nazwa"])} – strona partnera (nowa karta)" data-podpis="Odwiedź stronę partnera ↗">{wnetrze}</a>')
+                else:
+                    loga += f'<span class="gl-logo gl-logo--bez-linku" title="{e(s["nazwa"])}">{wnetrze}</span>'
+            wynik += (f'<div class="gl-pietro gl-pietro--{klasa}" data-wejscie style="--i:{nr}"><p class="gl-pietro__nazwa">{nazwa}</p>'
+                      f'<div class="gl-pietro__loga">{loga}</div></div>')
+            nr += 1
+        return wynik
+
+    def formularz_firm(self, strona):
+        """Formularz „Porozmawiajmy o współpracy” (FormSubmit, na skrzynkę klubu). strona: "glowna" albo "biznes".
+        Pola wymagane: imię i nazwisko, firma, telefon, e-mail. Wiadomość nieobowiązkowa. Bez pakietów i cen."""
+        cel = C.KLUB["email"]
+        baza = C.KLUB["adres_strony"].rstrip("/") + "/"
+        adres_po = (baza if strona == "glowna" else baza + "biznes.html") + "?zgloszenie=wyslane#wspolpraca"
+        zrodlo = "strona główna" if strona == "glowna" else "strona dla firm (Volley & Biznes)"
+        odp = (getattr(C, "STRONA_GLOWNA_C", {}) or {}).get("odpowiedz_firmom")
+        sukces = (f"Dziękujemy za kontakt. Skontaktujemy się z Państwem {e(odp)}." if odp
+                  else "Dziękujemy za kontakt. Odezwiemy się najszybciej, jak to możliwe.")
+        return f"""
+<form class="ak-form sp-form gl-form" action="https://formsubmit.co/{e(cel)}" method="POST" data-zapis
+      data-endpoint="https://formsubmit.co/ajax/{e(cel)}" data-awaria="napisz do nas: {e(cel)}" novalidate>
+  <input type="hidden" name="_subject" value="Volley & Biznes – zgłoszenie: porozmawiajmy o współpracy">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="{adres_po}">
+  <input type="hidden" name="Źródło zgłoszenia" value="{zrodlo}">
+  <input type="text" name="_honey" class="ukryte" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="ak-form__pola gl-form__pola">
+    <label class="ak-form__pole"><span>Imię i nazwisko *</span>
+      <input type="text" name="Imię i nazwisko" required maxlength="60" autocomplete="name" data-blad="Wpisz imię i nazwisko."></label>
+    <label class="ak-form__pole"><span>Firma *</span>
+      <input type="text" name="Firma" required maxlength="80" autocomplete="organization" data-blad="Wpisz nazwę firmy."></label>
+    <label class="ak-form__pole"><span>Telefon *</span>
+      <input type="tel" name="Telefon" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="np. 600 123 456" data-blad="Sprawdź numer – powinien mieć 9 cyfr."></label>
+    <label class="ak-form__pole"><span>E-mail *</span>
+      <input type="email" name="email" required maxlength="80" autocomplete="email" placeholder="np. biuro@firma.pl" data-blad="Wpisz poprawny adres e-mail, np. biuro@firma.pl."></label>
+    <label class="ak-form__pole ak-form__pole--szer"><span>Wiadomość <small>(nieobowiązkowo)</small></span>
+      <textarea name="Wiadomość" rows="3" maxlength="800" placeholder="Czym się Państwo zajmują? Jakie cele ma firma? Co Państwa interesuje?"></textarea></label>
+  </div>
+  <label class="ak-form__zgoda"><input type="checkbox" name="Zgoda na kontakt" value="tak" required data-blad="Zaznacz zgodę na kontakt.">
+    <span>Wyrażam zgodę na kontakt w sprawie współpracy. Administratorem danych jest {e(C.KLUB['nazwa_prawna'])}, {e(C.KLUB['adres'])}.
+    <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</span></label>
+  <button class="btn btn--zolty ak-form__wyslij" type="submit">Porozmawiajmy o współpracy</button>
+  <p class="ak-form__status" role="status" aria-live="polite"></p>
+</form>
+<div class="ak-form-dziekujemy" hidden tabindex="-1">
+  <h3>Wiadomość dotarła.</h3>
+  <p>{sukces}</p>
+</div>"""
+
     def wybor(self):
-        dom = next((m for m in self.mecze if m.get("u_siebie") and m.get("druzyna") == GLOWNA
-                    and not m.get("wynik") and m["data"] >= DZIS), None)
-        partnerzy = self.sponsorzy_html("", pelna=True, tytul=("Partnerzy", "i sponsorzy"))
-        zapisz("index.html", S.strona_wyboru("", self.wersja, dom, partnerzy))
+        """index.html – nowa strona główna (wariant C)."""
+        w = next((x for x in self.tabela() if x.get("nasz")), None)
+        pobrano = (self.dane.get(GLOWNA) or {}).get("pobrano")
+        stan = None
+        if pobrano:
+            try:
+                stan = S.data_pl(datetime.fromisoformat(pobrano).date())
+            except ValueError:
+                stan = None
+        liga = {"miejsce": w.get("lp") if w else None, "mecze": w.get("mecze") if w else None,
+                "pkt": w.get("pkt") if w else None, "stan": stan,
+                "kadra": sum(1 for z in C.KADRA if z["druzyna"] == GLOWNA)}
+        zapisz("index.html", S.strona_glowna_c("", self.wersja, liga, self.partnerzy_trzy_pietra(""),
+                                               self.formularz_firm("glowna"), self.newsy[:3]))
 
     # --- POZNAJ MNIE (strona każdej zawodniczki z odpowiedziami na pytania) ---------
     def ciekawostka(self, p, kadra):
@@ -2132,276 +2208,19 @@ class Budowa:
 
     # --- SPONSORZY ---------------------------------------------------------
     def sponsorzy(self):
-        Z = getattr(C, "ZASIEGI", None)
-        def zasiegi_html():
-            if not Z:
-                return ""
-            liczby = "".join(f'<li class="zasiegi__pole"><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b in Z["liczby"])
-            formy = "".join(f'<li><strong>{e(t)}</strong><span>{e(o)}</span></li>' for t, o in Z["formy"])
-            return f"""
-<section class="sekcja sekcja--biala" aria-labelledby="zasiegi-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Klub', 'w liczbach', id_='zasiegi-tytul')}
-  <ul class="zasiegi">{liczby}</ul>
-  <p class="zasiegi__zrodlo">Źródło: {e(Z['zrodlo'])}, {e(Z['okres'])}.</p>
-  <p class="zasiegi__przyklad"><strong>Przykład współpracy:</strong> {e(Z['przyklad'])}</p>
-</div></section>
-<section class="sekcja" aria-labelledby="formy-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Formy', 'współpracy', id_='formy-tytul')}
-  <ul class="formy-wspolpracy">{formy}</ul>
-  <p>Zakres i budżet dopasujemy do Twojej firmy. Zaczynamy od krótkiej rozmowy i zaproszenia na mecz.</p>
-</div></section>"""
-        def ekspozycja_html():
-            E = getattr(C, "EKSPOZYCJA", None)
-            if not E:
-                return ""
-            pola = "".join(f'<li><strong>{e(t)}</strong><span>{e(o)}</span></li>' for t, o in E)
-            return f"""
-<section class="sekcja sekcja--biala" aria-labelledby="ekspozycja-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Gdzie pojawi się', 'Twoja firma', id_='ekspozycja-tytul')}
-  <ul class="formy-wspolpracy">{pola}</ul>
-</div></section>"""
-        def pakiety_html():
-            P = getattr(C, "PAKIETY_SPONSORSKIE", None)
-            if not P:
-                return ""
-            karty = ""
-            for k in P:
-                lista = "".join(f"<li>{e(x)}</li>" for x in k["zawiera"])
-                klasa = " pakiet--wyrozniony" if k.get("wyroznij") else ""
-                karty += (f'<article class="pakiet{klasa}"><h3 class="pakiet__nazwa">{e(k["nazwa"])}</h3>'
-                          f'<p class="pakiet__dla">{e(k["dla"])}</p><ul class="pakiet__lista">{lista}</ul>'
-                          f'<p class="pakiet__cena">{e(k.get("cena") or "Wycena indywidualna")}</p>'
-                          f'<a class="btn btn--zolty pakiet__btn" href="#kontakt-sponsor" data-pakiet="{e(k["nazwa"])}" aria-label="Zapytaj o pakiet {e(k["nazwa"])}">Zapytaj o pakiet</a></article>')
-            return f"""
-<section class="sekcja" id="pakiety" aria-labelledby="pakiety-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Pakiety', 'sponsorskie', id_='pakiety-tytul')}
-  <div class="pakiety">{karty}</div>
-  <p class="pakiety__przypis">Każdy pakiet dopasujemy do budżetu i branży. Możesz też zacząć od jednego meczu i sprawdzić efekt.</p>
-</div></section>"""
-        def formularz_sponsora():
-            cel = C.KLUB["email"]
-            baza = C.KLUB["adres_strony"].rstrip("/") + "/"
-            pakiety = "".join(f'<option>{e(k["nazwa"])}</option>' for k in getattr(C, "PAKIETY_SPONSORSKIE", []))
-            return f"""
-<form class="ak-form sp-form" action="https://formsubmit.co/{e(cel)}" method="POST" data-zapis
-      data-endpoint="https://formsubmit.co/ajax/{e(cel)}" novalidate>
-  <input type="hidden" name="_subject" value="Współpraca sponsorska – nowe zgłoszenie ze strony">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_next" value="{baza}biznes.html?zgloszenie=wyslane#kontakt-sponsor">
-  <input type="text" name="_honey" class="ukryte" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <h3 class="ak-form__tytul">Porozmawiajmy o współpracy</h3>
-  <p class="ak-form__wstep">Zostaw kontakt – oddzwonimy, przedstawimy ofertę i zaprosimy na mecz. Bez zobowiązań.</p>
-  <div class="ak-form__pola">
-    <label class="ak-form__pole"><span>Imię i nazwisko *</span>
-      <input type="text" name="Imię i nazwisko" required maxlength="60" autocomplete="name" data-blad="Wpisz imię i nazwisko."></label>
-    <label class="ak-form__pole"><span>Firma *</span>
-      <input type="text" name="Firma" required maxlength="80" autocomplete="organization" data-blad="Wpisz nazwę firmy."></label>
-    <label class="ak-form__pole"><span>Telefon *</span>
-      <input type="tel" name="Telefon" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="np. 600 123 456" data-blad="Sprawdź numer – powinien mieć 9 cyfr."></label>
-    <label class="ak-form__pole"><span>E-mail *</span>
-      <input type="email" name="email" required maxlength="80" autocomplete="email" placeholder="np. biuro@firma.pl" data-blad="Wpisz poprawny adres e-mail, np. biuro@firma.pl."></label>
-    <label class="ak-form__pole ak-form__pole--szer"><span>Co Cię interesuje?</span>
-      <select name="Zainteresowanie" data-pakiety><option>Jeszcze nie wiem – proszę o propozycję</option>{pakiety}
-        <option>Sponsor jednego meczu</option><option>Nagroda MVP meczu</option><option>Wsparcie Akademii (dzieci)</option><option>Barter (produkty lub usługi)</option></select></label>
-    <label class="ak-form__pole ak-form__pole--szer"><span>Wiadomość</span>
-      <textarea name="Wiadomość" rows="3" maxlength="800" placeholder="np. branża, preferowany termin rozmowy"></textarea></label>
-  </div>
-  <label class="ak-form__zgoda"><input type="checkbox" name="Zgoda na kontakt" value="tak" required data-blad="Zaznacz zgodę na kontakt.">
-    <span>Zgadzam się na kontakt w sprawie współpracy. Administratorem danych jest {e(C.KLUB['nazwa_prawna'])}, {e(C.KLUB['adres'])}.
-    <a href="polityka-prywatnosci.html">Więcej o danych</a></span></label>
-  <button class="btn btn--zolty ak-form__wyslij" type="submit">Wyślij – oddzwonimy</button>
-  <p class="ak-form__status" role="status" aria-live="polite"></p>
-</form>
-<div class="ak-form-dziekujemy" hidden tabindex="-1">
-  <h3>Dziękujemy! Wiadomość dotarła.</h3>
-  <p>Odezwiemy się najszybciej, jak to możliwe, i zaproponujemy termin krótkiej rozmowy.</p>
-</div>"""
-        def wizualizacja_html():
-            Z_ = getattr(C, "STREFY_EKSPOZYCJI", None)
-            if not Z_:
-                return ""
-            def znak(x, y, n):
-                return (f'<g class="bz-znak" data-strefa="{n}"><circle cx="{x}" cy="{y}" r="13"/>'
-                        f'<text x="{x}" y="{y + 5}" text-anchor="middle">{n}</text></g>')
-            koszulka = "M60 22 L86 10 Q100 24 114 10 L140 22 L176 48 L160 80 L142 70 L142 196 L58 196 L58 70 L40 80 L24 48 Z"
-            spodenki = "M60 204 L140 204 L144 252 L108 252 L100 232 L92 252 L56 252 Z"
-            svg_koszulki = f"""<svg class="bz-rys" viewBox="0 0 420 270" role="img" aria-labelledby="bz-kosz-t">
-  <title id="bz-kosz-t">Koszulka meczowa Easy Wrap Volley Kobyłka – przód i tył z miejscami na logo sponsora</title>
-  <g><path class="bz-rys__strój" d="{koszulka}"/><path class="bz-rys__strój" d="{spodenki}"/>
-    <rect class="bz-rys__pole" x="70" y="62" width="60" height="34" rx="4"/><rect class="bz-rys__pole" x="74" y="214" width="22" height="14" rx="3"/>
-    <text class="bz-rys__podpis" x="100" y="268" text-anchor="middle">PRZÓD</text>
-    {znak(100, 79, 1)}{znak(85, 221, 3)}</g>
-  <g transform="translate(220 0)"><path class="bz-rys__strój" d="{koszulka}"/><path class="bz-rys__strój" d="{spodenki}"/>
-    <rect class="bz-rys__pole" x="72" y="34" width="56" height="18" rx="4"/><rect class="bz-rys__pole" x="28" y="50" width="22" height="16" rx="3" transform="rotate(-35 39 58)"/>
-    <text class="bz-rys__numer" x="100" y="150" text-anchor="middle">7</text>
-    <text class="bz-rys__podpis" x="100" y="268" text-anchor="middle">TYŁ</text>
-    {znak(100, 43, 2)}{znak(39, 58, 2)}</g>
-</svg>"""
-            svg_hali = f"""<svg class="bz-rys" viewBox="0 0 420 260" role="img" aria-labelledby="bz-hala-t">
-  <title id="bz-hala-t">Schemat hali meczowej w Kobyłce z bandami reklamowymi, ścianką do wywiadów i ekspozycją w mediach</title>
-  <rect class="bz-rys__hala" x="10" y="10" width="330" height="240" rx="10"/>
-  <rect class="bz-rys__boisko" x="70" y="70" width="210" height="120"/>
-  <line class="bz-rys__siatka" x1="175" y1="62" x2="175" y2="198"/>
-  <line class="bz-rys__linia" x1="140" y1="70" x2="140" y2="190"/><line class="bz-rys__linia" x1="210" y1="70" x2="210" y2="190"/>
-  <rect class="bz-rys__banda" x="70" y="40" width="210" height="14" rx="3"/><rect class="bz-rys__banda" x="70" y="206" width="210" height="14" rx="3"/>
-  <rect class="bz-rys__banda" x="296" y="70" width="14" height="120" rx="3"/><rect class="bz-rys__banda" x="40" y="70" width="14" height="120" rx="3"/>
-  <rect class="bz-rys__scianka" x="22" y="210" width="40" height="30" rx="3"/>
-  <text class="bz-rys__podpis" x="175" y="134" text-anchor="middle">BOISKO</text>
-  <rect class="bz-rys__tel" x="360" y="80" width="48" height="90" rx="9"/><rect class="bz-rys__ekran" x="365" y="92" width="38" height="64" rx="3"/>
-  <path class="bz-rys__play" d="M378 114 L392 124 L378 134 Z"/>
-  {znak(175, 47, 4)}{znak(42, 225, 4)}{znak(384, 70, 5)}
-</svg>"""
-            karty = "".join(f'<li class="bz-strefa" data-strefa="{i}"><span class="bz-strefa__nr">{i}</span>'
-                            f'<strong>{e(t)}</strong><span>{e(o)}</span></li>' for i, (t, o) in enumerate(Z_, 1))
-            return f"""
-<section class="sekcja sekcja--biala" id="ekspozycja" aria-labelledby="ekspozycja-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Gdzie pojawi się', 'Twoja firma', id_='ekspozycja-tytul')}
-  <div class="bz-ekspozycja">
-    <div class="bz-ekspozycja__rysunki">{svg_koszulki}{svg_hali}</div>
-    <ol class="bz-strefy">{karty}</ol>
-  </div>
-</div></section>"""
-        def dlaczego_html(p):
-            w = next((x for x in self.tabela() if x.get("nasz")), None)
-            tab = (f'<li class="zasiegi__pole"><strong>{w["lp"]}. miejsce</strong><span>w tabeli 2. ligi ({w["pkt"]} pkt po {w["mecze"]} meczach)</span></li>'
-                   if w and w.get("lp") else "")
-            return f"""
-<section class="sekcja sekcja--biala" id="dlaczego" aria-labelledby="dlaczego-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Dlaczego', 'Volley Kobyłka', id_='dlaczego-tytul')}
-  <p class="sp-wstep__tekst">Easy Wrap Volley Kobyłka gra w 2. lidze kobiet – rozgrywkach szczebla centralnego Polskiego Związku Piłki Siatkowej.
-  Klub prowadzi też Akademię Siatkówki dla dziewczynek. Mecze domowe rozgrywamy w hali Publicznej Szkoły Podstawowej nr 3 w Kobyłce, ul. ks. Marcina Załuskiego 57.</p>
-  <ul class="bz-argumenty">
-    <li><h3>Ekspozycja lokalna i ogólnopolska</h3><p>Mecze domowe w Kobyłce oglądają kibice i rodziny z Kobyłki, Wołomina, Marek, Zielonki i Radzymina.
-      Na mecze wyjazdowe drużyna jeździ w różne części Polski – z Twoim logo na strojach.</p></li>
-    <li><h3>Aktywne media społecznościowe</h3><p>Regularne rolki wideo, relacje z meczów i treningów, grafiki z wynikami i nagrodą MVP.
-      Treści klubu angażują lokalną społeczność przez cały sezon.</p></li>
-    <li><h3>Sport, dzieci i dobre emocje</h3><p>Twoja marka obok drużyny z 2. ligi i Akademii Siatkówki dla dziewczynek – w kontekście,
-      który klienci kojarzą pozytywnie.</p></li>
-  </ul>
-  <div class="sp-wstep__przyciski"><a class="btn btn--obrys" href="{p}druzyny.html">Poznaj kadrę</a>
-    <a class="btn btn--obrys" href="{p}terminarz.html">Terminarz i wyniki</a><a class="btn btn--obrys" href="{p}akademia.html">Akademia Siatkówki</a></div>
-</div></section>
-<section class="sekcja" id="liczby" aria-labelledby="liczby-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Nasze', 'liczby', id_='liczby-tytul')}
-  <ul class="zasiegi bz-liczby">{tab}
-    {"".join(f'<li class="zasiegi__pole"><strong>{e(a_)}</strong><span>{e(b_)}</span></li>' for a_, b_ in (Z or {}).get("liczby", []))}
-  </ul>
-  {f'<p class="zasiegi__zrodlo">Źródło zasięgów: {e(Z["zrodlo"])}, {e(Z["okres"])}.</p>' if Z else ''}
-</div></section>"""
-        def korzysci_html():
-            U = getattr(C, "ULGA_SPONSORINGOWA", None)
-            ulga = (f'<div class="bz-ulga"><p class="bz-ulga__nad">CSR · ulga podatkowa</p><h3>{e(U["tytul"])}</h3>'
-                    f'<div class="bz-ulga__wzor"><span><strong>100%</strong>koszt uzyskania przychodu</span><b>+</b>'
-                    f'<span><strong>50%</strong>dodatkowej ulgi</span><b>=</b><span class="bz-ulga__suma"><strong>150%</strong>kosztu w rozliczeniu</span></div>'
-                    f'<p>{e(U["tekst"])}</p><p class="bz-ulga__uwaga">{e(U["zastrzezenie"])}</p></div>') if U else ""
-            K = getattr(C, "KORZYSCI_PARTNEROW", [])
-            karty = "".join(f'<li><h3>{e(t)}</h3><p>{e(o)}</p></li>' for t, o in K)
-            return f"""
-<section class="sekcja sekcja--biala" id="korzysci" aria-labelledby="korzysci-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Korzyści', 'dla partnerów', id_='korzysci-tytul')}
-  <ul class="bz-argumenty bz-korzysci">{karty}</ul>
-  {ulga}
-</div></section>"""
-        def promocja_html(p):
-            P = getattr(C, "PROMOCJA_SPONSOROW", [])
-            if not P:
-                return ""
-            karty = ""
-            for k in P:
-                f = k.get("foto")
-                foto = (f'<img class="bz-promo__foto" src="{p}img/{e(f)}" alt="{e(k.get("alt", k["tytul"]))}" loading="lazy" decoding="async">'
-                        if f and S.jest_plik(f) else f'<span class="bz-promo__ikona" aria-hidden="true">{k.get("ikona", "★")}</span>')
-                karty += (f'<li class="bz-promo{" bz-promo--foto" if f and S.jest_plik(f) else ""}">{foto}'
-                          f'<div class="bz-promo__tresc"><h3>{e(k["tytul"])}</h3><p>{e(k["opis"])}</p></div></li>')
-            przyklad = (f'<p class="zasiegi__przyklad"><strong>Przykład współpracy:</strong> {e(Z["przyklad"])}</p>'
-                        if Z and Z.get("przyklad") else "")
-            return f"""
-<section class="sekcja" id="promocja" aria-labelledby="promocja-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Jak promujemy', 'sponsorów', id_='promocja-tytul')}
-  <ul class="bz-promocja">{karty}</ul>
-  {przyklad}
-</div></section>"""
-        def opinie_partnerow_html():
-            O = [o for o in getattr(C, "OPINIE_PARTNEROW", []) if o.get("cytat") and o.get("zgoda")]
-            if not O:
-                return ""
-            karty = "".join(
-                f'<figure class="bz-opinia"><blockquote>„{e(o["cytat"])}”</blockquote>'
-                f'<figcaption><strong>{e(o["osoba"])}</strong><span>{e(o.get("rola", ""))}{", " if o.get("rola") else ""}{e(o["firma"])}</span></figcaption></figure>'
-                for o in O[:3])
-            return f"""
-<section class="sekcja sekcja--biala" id="opinie-partnerow" aria-labelledby="opinie-partnerow-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Co mówią', 'nasi partnerzy', id_='opinie-partnerow-tytul')}
-  <div class="bz-opinie">{karty}</div>
-  <p class="bz-opinie__cta"><a class="btn btn--zolty" href="#kontakt-sponsor">Dołącz do partnerów klubu</a></p>
-</div></section>"""
-        def kontakt_b2b():
-            tel = C.KLUB.get("telefon")
-            pdf = getattr(C, "OFERTA_PDF", None)
-            if pdf and os.path.exists(os.path.join(FOLDER, pdf)):          # plik oferty z katalogu źródłowego → strona/
-                shutil.copy2(os.path.join(FOLDER, pdf), os.path.join(WYJSCIE, os.path.basename(pdf)))
-                pdf = os.path.basename(pdf)
-            pdf_btn = (f'<a class="btn btn--zolty" href="{e(pdf)}" download>Pobierz ofertę sponsorską (PDF)</a>'
-                       if pdf and os.path.exists(os.path.join(FOLDER, pdf)) else
-                       f'<a class="btn btn--zolty" href="mailto:{e(C.KLUB["email"])}?subject={quote("Prośba o ofertę sponsorską (PDF)")}">Poproś o ofertę sponsorską (PDF)</a>')
-            return f"""
-  <div class="cta bz-kontakt">
-    <h2 class="sekcja__tytul">Kontakt <span>dla firm</span></h2>
-    <p>Sprawy sponsorskie prowadzi Zarząd klubu {e(C.KLUB['nazwa_prawna'])}. Odpowiemy na pytania, przygotujemy ofertę i zaprosimy na mecz.</p>
-    <ul class="bz-kontakt__dane">
-      <li>E-mail: <strong class="cta__adres">{e(C.KLUB['email'])}</strong>
-        <button type="button" class="cta__kopiuj" data-kopiuj-mail="{_koduj_mail(C.KLUB['email'])}" data-kopiuj-etykieta="Adres e-mail:">Skopiuj adres</button></li>
-      {f'<li>Telefon: <a href="tel:{S.tel_link(tel)}"><strong>{e(tel)}</strong></a></li>' if tel else ''}
-    </ul>
-    <div class="sp-wstep__przyciski">{pdf_btn}
-      <a class="btn btn--obrys" href="mailto:{e(C.KLUB['email'])}?subject={quote('Współpraca sponsorska')}">Napisz e-mail →</a></div>
-  </div>"""
-        foto_dr = (getattr(C, "STRONA_GLOWNA", {}) or {}).get("foto_druzyna")
-        def tresc(p):
-            tlo = (f'<img class="bz-hero__tlo" src="{p}img/{e(foto_dr)}" alt="Siatkarki Easy Wrap Volley Kobyłka w hali po meczu 2. ligi" fetchpriority="high">'
-                   if foto_dr and S.jest_plik(foto_dr) else "")
-            return f"""
-<section class="bz-hero">
-  {tlo}
-  <div class="kontener bz-hero__tresc">
-    <p class="bz-hero__nad">2. liga kobiet PZPS · powiat wołomiński</p>
-    <h1 class="bz-hero__tytul">Zostań sponsorem Easy Wrap Volley Kobyłka – 2. liga kobiet</h1>
-    <p class="bz-hero__opis">Gramy na szczeblu centralnym PZPS i budujemy silną społeczność w powiecie wołomińskim: kibice na meczach w Kobyłce,
-    rodziny dzieci z Akademii i tysiące odbiorców w mediach społecznościowych. Pokaż tam swoją firmę.</p>
-    <div class="sp-wstep__przyciski"><a class="btn btn--zolty" href="#pakiety">Zobacz pakiety sponsorskie</a>
-      <a class="btn btn--obrys-jasny" href="#kontakt-sponsor">Porozmawiajmy o współpracy</a></div>
-  </div>
-</section>
-{dlaczego_html(p)}
-{korzysci_html()}
-{promocja_html(p)}
-{wizualizacja_html()}
-{pakiety_html()}
-{opinie_partnerow_html()}
-<section class="sekcja sekcja--biala" aria-labelledby="start-tytul"><div class="kontener">
-  {S.naglowek_sekcji('Jak', 'zaczynamy', id_='start-tytul')}
-  <ol class="ak-kroki sp-kroki">
-    <li><strong>Zostaw kontakt</strong><span>Formularz poniżej albo e-mail – jak Ci wygodniej.</span></li>
-    <li><strong>15 minut rozmowy</strong><span>Poznamy Twoją firmę i zaproponujemy pakiet dopasowany do budżetu.</span></li>
-    <li><strong>Zaproszenie na mecz</strong><span>Zobaczysz halę, kibiców i miejsca, w których pojawi się Twoje logo.</span></li>
-  </ol>
-</div></section>
-{self.sponsorzy_html(p, pelna=True, tytul=("Nasi", "partnerzy"))}
-<section class="sekcja" id="kontakt-sponsor"><div class="kontener sp-kontakt">
-  {kontakt_b2b()}
-  <div>{formularz_sponsora()}</div>
-</div></section>"""
-        self.strona("biznes.html", "2. Liga & Sponsoring",
-                    "Zostań sponsorem Easy Wrap Volley Kobyłka (2. liga kobiet PZPS): pakiety dla firm, logo na koszulkach, w hali i w mediach, ulga sponsoringowa 150%.",
-                    tresc)
-        # stary adres strony sponsorów → przekierowanie na biznes.html (bez wpisu w mapie strony)
+        """biznes.html – strona „Volley & Biznes” dla firm (Hero, zasięgi, osiem form promocji, partnerzy, poziomy
+        współpracy, formularz). Plus przekierowanie ze starego adresu sponsorzy.html."""
+        kadra = sum(1 for z in C.KADRA if z["druzyna"] == GLOWNA)
+        zapisz("biznes.html", S.strona_biznes("", self.wersja, self.partnerzy_trzy_pietra(""), self.formularz_firm("biznes"),
+                                              len(C.SPONSORZY), kadra))
+        # stary adres strony dla firm → przekierowanie na biznes.html (bez wpisu w mapie strony)
         baza = C.KLUB["adres_strony"].rstrip("/") + "/"
         przekierowanie = f"""<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><title>Przeniesiono: 2. Liga &amp; Sponsoring – Easy Wrap Volley Kobyłka</title>
+<html lang="pl"><head><meta charset="utf-8"><title>Przeniesiono: Volley &amp; Biznes – Volley Kobyłka</title>
 <meta name="robots" content="noindex, follow"><link rel="canonical" href="{baza}biznes.html">
 <meta http-equiv="refresh" content="0; url=biznes.html">
 <script>location.replace('biznes.html' + location.search + location.hash);</script></head>
-<body><p>Strona dla sponsorów ma nowy adres: <a href="biznes.html">volleykobylka.pl/biznes.html</a>.</p></body></html>
+<body><p>Strona dla firm ma nowy adres: <a href="biznes.html">volleykobylka.pl/biznes.html</a>.</p></body></html>
 """
         with open(os.path.join(WYJSCIE, "sponsorzy.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(przekierowanie)
@@ -2556,9 +2375,9 @@ class Budowa:
                 ("Jak zapisać córkę na siatkówkę w Kobyłce?",
                  'Treningi dla dziewcząt prowadzi <a href="/akademia.html">Akademia Siatkówki Volley</a> – '
                  'w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57.'),
-                ("Jak zostać sponsorem Easy Wrap Volley Kobyłka?",
-                 f'Napisz do nas: <a href="mailto:{e(C.KLUB["email"])}">{e(C.KLUB["email"])}</a>. '
-                 'Zobacz też <a href="/biznes.html">naszych sponsorów</a>.')]
+                ("Jak nawiązać współpracę z klubem Volley Kobyłka jako firma?",
+                 f'Napisz do nas: <a href="mailto:{e(C.KLUB["email"])}">{e(C.KLUB["email"])}</a> albo wypełnij formularz na '
+                 '<a href="/biznes.html">stronie dla firm</a>. Zobaczysz tam także naszych partnerów.')]
         return pyt
 
     def o_klubie_wiecej(self, p):
@@ -2571,7 +2390,7 @@ class Budowa:
 <section class="sekcja sekcja--biala"><div class="kontener artykul__tresc">
   <h2 class="sekcja__tytul">Siatkówka kobiet <span>w Kobyłce</span></h2>
   <p>{e(C.KLUB['nazwa_prawna'])} to klub siatkarski z Kobyłki w powiecie wołomińskim. Pierwsza drużyna – {e(C.KLUB['nazwa'])} –
-  gra w rozgrywkach: {e(C.DRUZYNY[GLOWNA]['liga'])}. Sponsorem tytularnym zespołu jest {e(tytularny)}.
+  gra w rozgrywkach: {e(C.DRUZYNY[GLOWNA]['liga'])}. Partnerem głównym zespołu jest {e(tytularny)}.
   Mecze u siebie rozgrywamy w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57{', wstęp jest wolny' if C.KLUB.get('wstep_wolny') else ''}.</p>
   <p>W kadrze na sezon gra {len(kadra)} siatkarek: {linki}. Terminarz, wyniki i tabelę znajdziesz na stronie
   <a href="{p}terminarz.html">Terminarz i wyniki</a>, a zapowiedzi i relacje w <a href="{p}aktualnosci.html">Aktualnościach</a>.</p>

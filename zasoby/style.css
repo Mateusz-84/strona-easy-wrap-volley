@@ -1546,16 +1546,6 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .ak-baner__akcje{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .ak-baner__link{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:900px){.ak-baner__wnetrze{grid-template-columns:1fr auto;gap:40px}}
-/* Sponsorzy: klub w liczbach i formy współpracy */
-.zasiegi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.zasiegi__pole{background:var(--tlo-granat,#0B2550);color:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.zasiegi__pole strong{font-family:var(--font-naglowki);font-size:clamp(36px,6vw,52px);line-height:1;color:#FFD65A}
-.zasiegi__pole span{font-size:15px;line-height:1.35}
-.zasiegi__zrodlo{font-size:13px;opacity:.7;margin:10px 0 0}
-.zasiegi__przyklad{margin:16px 0 0;max-width:70ch}
-.formy-wspolpracy{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.formy-wspolpracy li{border:2px solid rgba(0,47,108,.15);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
-.formy-wspolpracy strong{font-size:18px}
 .cta__mail{margin:16px 0 0;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .cta__adres{font-size:19px;user-select:all;word-break:break-all}
 .cta__kopiuj{font:inherit;font-size:15px;font-weight:700;padding:8px 14px;min-height:44px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
@@ -1622,24 +1612,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
   html[data-czcionka] .ak-pasek{zoom:1}
 }
 
-/* Dla sponsorów */
-.sp-wstep{display:grid;gap:18px}
-.sp-wstep__tekst{font-size:19px;line-height:1.55;max-width:70ch;margin:0}
-.sp-wstep__przyciski{display:flex;flex-wrap:wrap;gap:12px}
-.pakiety{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:14px}
-.pakiet{border:2px solid rgba(0,47,108,.15);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#fff}
-.pakiet--wyrozniony{border-color:var(--zolty);box-shadow:0 10px 30px rgba(0,26,63,.12)}
-.pakiet__nazwa{font-family:var(--font-naglowki);font-size:32px;line-height:1;margin:0;color:var(--granat)}
-.pakiet__dla{margin:0;color:var(--tekst-szary);font-size:15px}
-.pakiet__lista{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.45;flex:1}
-.pakiet__cena{margin:0;font-weight:700;font-size:18px;color:var(--granat)}
-.pakiet__btn{justify-content:center;font-size:15px}
-.pakiety__przypis{margin:0;color:var(--tekst-szary)}
-.sp-kroki li::before{background:var(--granat)}
-.sp-kontakt{display:grid;gap:28px;align-items:start}
-.sp-kontakt .cta{text-align:left}
 .ak-form__pole select{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:2px solid #C9D8EE;border-radius:12px;background:#fff;color:inherit;width:100%;box-sizing:border-box}
-@media (min-width:900px){.sp-kontakt{grid-template-columns:1fr 1fr}}
 
 /* =====================================================================
    STRONA GŁÓWNA v2 – nagłówek, dzielone hero (Akademia | 2. liga i biznes), liczby, mecz, partnerzy
@@ -1727,19 +1700,306 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .strefa-wybor .wybor__dol a{color:inherit}
 .strefa-wybor .wybor__seo{background:var(--granat-ciemny);color:var(--jasny-na-granacie);margin:0;padding:22px 16px 0;text-align:center;font-size:13px}
 @media (max-width:599px){.sg-mecz__przyciski .btn,.sg-partnerzy__cta .btn{flex:1 1 100%;justify-content:center}}
+/* Baner zgody na cookies (tylko gdy włączono GA4 lub Meta Pixel) */
+.zgoda{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:560px;margin:0 auto;background:#fff;color:var(--granat-ciemny);
+  border-radius:16px;box-shadow:0 18px 40px rgba(0,26,63,.25);padding:18px 18px 16px;font-size:15px;line-height:1.45}
+.zgoda p{margin:0 0 12px}
+.zgoda__przyciski{display:flex;flex-wrap:wrap;gap:10px}
+.zgoda .btn{min-height:44px}
+body.strefa-akademia .zgoda{bottom:84px}
 
 /* =====================================================================
-   BIZNES – 2. liga i oferta dla sponsorów
+   STRONA GŁÓWNA v3 (wariant C) – hero, zasięg, pasek Akademii, promocja sponsorów, partnerzy,
+   współpraca, 2. liga, kamienie milowe, opinie, aktualności, stopka
    ===================================================================== */
-.bz-hero{position:relative;isolation:isolate;color:#fff;background:var(--tlo-granat);padding:72px 0 64px;overflow:hidden}
-.bz-hero__tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 25%;z-index:-2}
-.bz-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(0,26,63,.95) 0%,rgba(0,26,63,.8) 45%,rgba(0,26,63,.35) 100%)}
-.bz-hero__tresc{display:grid;gap:14px;justify-items:start}
-.bz-hero__nad{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--zolty)}
-.bz-hero__tytul{font-family:var(--font-naglowki);font-weight:400;font-size:clamp(40px,6.4vw,76px);line-height:.92;margin:0;max-width:16ch}
-.bz-hero__opis{margin:0;font-size:19px;line-height:1.5;max-width:58ch}
-.bz-druzyna{margin-top:18px}
-.bz-ulga{background:var(--granat);color:#fff;border-radius:var(--r-l);padding:26px;margin-bottom:22px;border:3px solid var(--zolty)}
+.gl-nad{margin:0 0 10px;font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--zolty)}
+.gl-nad--jasny{color:#fff}
+.gl-nad--ciemny{color:#1559B0}
+.gl-h2{font-size:clamp(40px,6vw,64px);line-height:.95;color:var(--granat-ciemny);margin:0 0 28px}
+.gl-zrodlo{margin:14px 0 0;font-size:14px;line-height:1.4;color:var(--jasny-na-granacie)}
+
+/* HERO */
+.gl-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:640px;color:#fff;overflow:hidden;background:var(--tlo-granat)}
+.gl-hero__tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 30%;z-index:-2}
+.gl-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,26,63,.1) 0%,rgba(0,26,63,.7) 45%,rgba(0,26,63,.97) 100%)}
+.gl-hero__tresc{padding-block:48px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.gl-hero h1{font-size:clamp(84px,22vw,148px);line-height:.86;margin:0}
+.gl-hero__opis{margin:6px 0 10px;font-size:clamp(20px,2.4vw,26px);line-height:1.3;max-width:34ch}
+.gl-hero__przyciski{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.gl-hero__przyciski .btn{justify-content:center;text-align:center;font-size:16px;padding:12px 10px;line-height:1.1;min-height:48px}
+.gl-hero__przyciski .btn:first-child{grid-column:1/-1;font-size:18px;min-height:52px}
+@media (min-width:760px){
+  .gl-hero{min-height:min(88vh,760px)}
+  .gl-hero::after{background:linear-gradient(90deg,rgba(0,26,63,.96) 0%,rgba(0,26,63,.75) 42%,rgba(0,26,63,.15) 100%)}
+  .gl-hero__tresc{padding-block:80px 88px;gap:12px}
+  .gl-hero__opis{margin:10px 0 18px}
+  .gl-hero__przyciski{display:flex;flex-wrap:wrap;gap:12px;width:auto}
+  .gl-hero__przyciski .btn,.gl-hero__przyciski .btn:first-child{font-size:18px;padding:14px 26px}
+  .gl-hero__przyciski .btn:first-child{grid-column:auto}
+}
+
+/* LICZBY */
+.gl-liczby{background:var(--granat-ciemny);color:#fff;border-top:1px solid rgba(255,255,255,.1)}
+.gl-liczby__siatka{display:grid;gap:28px;padding-block:44px}
+.gl-duza{font-family:var(--font-naglowki);font-size:clamp(100px,24vw,190px);line-height:.85;margin:0}
+.gl-liczby__opis{margin:10px 0 0;font-size:clamp(18px,2.4vw,22px);line-height:1.3}
+.gl-liczby__lista{margin:0}
+.gl-liczby__lista div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.gl-liczby__lista dt{font-size:19px}
+.gl-liczby__lista dd{margin:0;font-family:var(--font-naglowki);font-size:clamp(32px,4vw,44px);line-height:1}
+@media (min-width:900px){.gl-liczby__siatka{grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:72px}}
+
+/* PASEK AKADEMII */
+.gl-akademia{background:#1C6FD1;color:#fff}
+.gl-akademia__siatka{display:grid;gap:22px;padding-block:40px;align-items:center}
+.gl-akademia h2{font-size:clamp(40px,6vw,60px);line-height:.95;margin:0}
+.gl-akademia__opis{margin:14px 0 0;font-size:19px;line-height:1.4}
+.gl-akademia__google{display:inline-block;margin-top:12px;color:#fff;font-weight:700;text-underline-offset:3px}
+.gl-akademia__przyciski{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.gl-akademia__przyciski .btn{justify-content:center}
+.gl-akademia__link{color:#fff;font-weight:700;text-underline-offset:4px}
+@media (max-width:759px){.gl-akademia__przyciski{flex-direction:column;align-items:stretch}.gl-akademia__link{text-align:center;padding:8px}}
+@media (min-width:900px){.gl-akademia__siatka{grid-template-columns:1fr auto;gap:40px;padding-block:56px}.gl-akademia__przyciski{flex-direction:column;align-items:stretch}.gl-akademia__link{text-align:center}}
+
+/* JAK PROMUJEMY SPONSORÓW */
+.gl-promocja{padding:56px 0 24px}
+.gl-promocja__lista{list-style:none;margin:0 0 6px;padding:0 0 10px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.gl-karta{flex:0 0 min(78vw,260px);scroll-snap-align:start;background:#fff;border:1px solid var(--linia);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column}
+.gl-karta__obraz{position:relative;height:150px;background:var(--tlo-granat);background-color:var(--granat)}
+.gl-karta__foto{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.gl-karta__ikona{display:grid;place-items:center;height:100%;font-size:48px}
+.gl-karta__nr{position:absolute;left:12px;top:12px;background:var(--zolty);color:var(--granat-ciemny);font-weight:700;font-size:14px;line-height:1;padding:6px 10px;border-radius:999px}
+.gl-karta__tresc{padding:16px 18px 20px}
+.gl-karta h3{font-size:28px;line-height:1;color:var(--granat-ciemny);margin:0 0 8px}
+.gl-karta p{margin:0;font-size:17px;line-height:1.4;color:var(--tekst-szary)}
+.gl-promocja__link{margin:14px 0 0}
+@media (min-width:900px){
+  .gl-promocja{padding:88px 0 32px}
+  .gl-promocja__lista{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;padding-bottom:0;gap:16px}
+  .gl-karta{flex:none}
+  .gl-karta__obraz{height:170px}
+}
+
+/* PARTNERZY */
+.gl-partnerzy{padding:32px 0 56px}
+.gl-pietro{background:#fff;border:1px solid var(--linia);border-radius:22px;padding:18px 20px;margin-bottom:14px;display:grid;gap:12px}
+.gl-pietro__nazwa{margin:0;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#1559B0}
+.gl-pietro__loga{display:grid;gap:10px 14px;align-items:center;justify-items:center}
+.gl-pietro--glowny .gl-pietro__loga{grid-template-columns:1fr}
+.gl-pietro--strategiczni .gl-pietro__loga{grid-template-columns:repeat(2,1fr)}
+.gl-pietro--klubu .gl-pietro__loga{grid-template-columns:repeat(3,1fr)}
+.gl-logo{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;text-decoration:none;color:var(--granat);font-family:var(--font-naglowki);font-size:20px;line-height:1;text-align:center}
+.gl-logo__img{width:auto;height:auto;object-fit:contain}
+.gl-pietro--glowny .gl-logo__img{max-height:72px;max-width:100%}
+.gl-pietro--strategiczni .gl-logo__img{max-height:56px;max-width:100%}
+.gl-pietro--klubu .gl-logo__img{max-height:44px;max-width:100%}
+@media (min-width:900px){
+  .gl-partnerzy{padding:48px 0 80px}
+  .gl-pietro{grid-template-columns:220px 1fr;align-items:center;gap:32px;padding:22px 32px}
+  .gl-pietro__loga{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:flex-start}
+  .gl-logo{width:auto}
+  .gl-pietro--glowny .gl-logo__img{max-height:96px;max-width:300px}
+  .gl-pietro--strategiczni .gl-logo__img{max-height:70px;max-width:200px}
+  .gl-pietro--klubu .gl-logo__img{max-height:48px;max-width:120px}
+}
+
+/* POROZMAWIAJMY O WSPÓŁPRACY */
+.gl-wspolpraca{background:var(--granat);color:#fff}
+.gl-wspolpraca__siatka{display:grid;gap:28px;padding-block:48px}
+.gl-wspolpraca h2{font-size:clamp(46px,7vw,72px);line-height:.92;margin:0 0 16px}
+.gl-wspolpraca__opis{margin:0 0 18px;font-size:20px;line-height:1.4;color:#DCE6F4}
+.gl-wspolpraca__punkty{margin:0 0 16px;padding-left:22px;display:grid;gap:6px;font-size:19px}
+.gl-wspolpraca__link{margin:0}
+.gl-wspolpraca__link a{color:var(--zolty);font-weight:700}
+.gl-form{color:var(--tekst)}
+.gl-form a{color:var(--granat)}
+.gl-wspolpraca .ak-form-dziekujemy{color:var(--tekst)}
+@media (min-width:900px){.gl-wspolpraca__siatka{grid-template-columns:1fr 1fr;gap:56px;padding-block:88px;align-items:start}}
+
+/* 2. LIGA */
+.gl-liga{background:var(--tlo-granat);background-color:var(--granat-ciemny);color:#fff}
+.gl-liga__siatka{display:grid;gap:26px;padding-block:44px;align-items:center}
+.gl-liga h2{font-size:clamp(60px,11vw,96px);line-height:.88;margin:0}
+.gl-liga__opis{margin:16px 0 22px;font-size:20px;line-height:1.45;color:#DCE6F4;max-width:52ch}
+.gl-liga__staty{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.gl-liga__staty strong{display:block;font-family:var(--font-naglowki);font-weight:400;font-size:clamp(40px,6vw,56px);line-height:1;color:var(--zolty)}
+.gl-liga__staty span{display:block;font-size:16px;line-height:1.25}
+.gl-liga .gl-zrodlo{margin:0 0 22px}
+.gl-liga__foto{width:100%;height:clamp(240px,42vw,520px);object-fit:cover;border-radius:24px;order:-1}
+@media (min-width:900px){.gl-liga__siatka{grid-template-columns:1fr 1fr;gap:56px;padding-block:96px}.gl-liga__foto{order:0}}
+
+/* KAMIENIE MILOWE */
+.gl-historia{padding:56px 0 24px}
+.gl-historia__lista{list-style:none;margin:0;padding:0 0 10px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gl-mil{flex:0 0 min(75vw,250px);scroll-snap-align:start;background:#fff;border:1px solid var(--linia);border-radius:var(--r-m);overflow:hidden}
+.gl-mil__foto{width:100%;height:140px;object-fit:cover}
+.gl-mil__tresc{padding:16px 18px 20px}
+.gl-mil__rok{margin:0;font-family:var(--font-naglowki);font-size:38px;line-height:1;color:#1559B0}
+.gl-mil h3{font-size:24px;line-height:1.05;margin:4px 0 6px;color:var(--granat-ciemny)}
+.gl-mil__tresc p:last-child{margin:0;font-size:17px;line-height:1.4;color:var(--tekst-szary)}
+@media (min-width:900px){.gl-historia{padding:88px 0 32px}.gl-historia__lista{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;gap:18px}.gl-mil{flex:none}}
+
+/* OPINIE */
+.gl-opinie{padding:40px 0 56px}
+.gl-opinie__lista{list-style:none;margin:0;padding:0 0 10px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gl-opinie__lista>li{flex:0 0 min(86vw,360px);scroll-snap-align:start;display:flex}
+.gl-opinia{margin:0;background:#fff;border:1px solid var(--linia);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px;width:100%}
+.gl-opinia blockquote{margin:0;font-size:20px;line-height:1.45;color:var(--tekst)}
+.gl-opinia figcaption{display:flex;align-items:center;gap:14px;margin-top:auto;font-size:16px;color:var(--tekst-szary)}
+.gl-opinia figcaption span:last-child{display:flex;flex-direction:column}
+.gl-opinia strong{color:var(--granat-ciemny)}
+.gl-opinia__foto,.gl-opinia__inicjal{width:56px;height:56px;border-radius:50%;flex:0 0 56px;object-fit:cover}
+.gl-opinia__inicjal{display:grid;place-items:center;background:#DCE4F0;color:var(--granat);font-family:var(--font-naglowki);font-size:24px}
+@media (min-width:900px){
+  .gl-opinie{padding:48px 0 80px}
+  .gl-opinie__lista{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;gap:18px}
+  .gl-opinie__lista>li{flex:none}
+}
+
+/* AKTUALNOŚCI */
+.gl-aktualnosci{background:#fff;border-top:1px solid var(--linia);padding:40px 0 48px}
+.gl-aktualnosci__glowa{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-bottom:20px}
+.gl-aktualnosci h2{font-size:clamp(36px,5vw,44px);color:var(--granat-ciemny)}
+.gl-aktualnosci__lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.gl-news{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
+.gl-news__foto{flex:0 0 88px;height:88px;border-radius:12px;overflow:hidden;background:var(--granat);display:grid;place-items:center}
+.gl-news__img{width:100%;height:100%;object-fit:cover}
+.gl-news__herb img,.gl-news__herb svg{height:48px;width:auto}
+.gl-news__tresc{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gl-news__kat{font-size:14px;color:var(--tekst-szary)}
+.gl-news h3{font-size:24px;line-height:1.02;color:var(--granat-ciemny)}
+.gl-news:hover h3{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:900px){.gl-aktualnosci{padding:64px 0}.gl-aktualnosci__lista{grid-template-columns:repeat(3,1fr);gap:22px}.gl-news{align-items:flex-start}.gl-news__foto{flex-basis:110px;height:110px}}
+
+/* STOPKA */
+.gl-stopka{background:var(--granat-ciemny);color:#fff;padding:40px 0 22px}
+.gl-biznes{background:var(--granat);border:2px solid var(--zolty);border-radius:26px;padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.gl-biznes__nazwa{margin:0;font-family:var(--font-naglowki);font-size:clamp(46px,8vw,72px);line-height:.9}
+.gl-biznes__kontakt{margin:10px 0 0;font-size:18px;color:#DCE6F4}
+.gl-biznes a:not(.btn),.gl-stopka__kolumny a,.gl-stopka__dol a{color:#fff}
+.gl-stopka__kolumny{display:grid;gap:22px;padding:32px 0 18px;font-size:17px;line-height:1.6;color:var(--jasny-na-granacie)}
+.gl-stopka__kolumny strong{color:#fff}
+.gl-stopka__social{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:0}
+.gl-stopka .ikona-social{display:grid;width:46px;height:46px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+.gl-stopka .ikona-social:hover{background:var(--blekit);color:var(--granat-ciemny);box-shadow:none}
+.gl-stopka__dol{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font-size:14px;color:var(--jasny-na-granacie)}
+@media (min-width:800px){.gl-stopka{padding:64px 0 24px}.gl-biznes{padding:36px 40px}.gl-stopka__kolumny{grid-template-columns:repeat(3,1fr);gap:32px;padding:44px 0 24px}}
+@media (max-width:759px){.gl-biznes .btn{width:100%;justify-content:center}}
+
+/* =====================================================================
+   VOLLEY & BIZNES (biznes.html) i wspólne elementy strony głównej:
+   hero firmowe, zasięgi z licznikiem, karty z podpisem na zdjęciu, makieta strony,
+   partnerzy (wejście, najechanie, podpis), poziomy współpracy, kroki, przycisk przyklejony
+   ===================================================================== */
+/* HERO biznesowe */
+.gl-hero--biznes{min-height:560px}
+.gl-hero--biznes h1{font-size:clamp(46px,10.5vw,96px);line-height:.92;max-width:15ch}
+.gl-hero--biznes .gl-hero__opis{max-width:40ch}
+.gl-hero--biznes .gl-hero__opis strong{color:var(--zolty);font-weight:700}
+.gl-hero__link{color:#fff;font-weight:700;font-size:18px;text-underline-offset:4px;align-self:center;padding:10px 4px;grid-column:1/-1;text-align:center}
+.gl-hero__link:hover{color:var(--zolty)}
+@media (min-width:760px){.gl-hero--biznes{min-height:min(80vh,680px)}.gl-hero__link{grid-column:auto;text-align:left;padding:10px 6px}}
+
+/* ZASIĘGI na stronie dla firm */
+.strefa-biznes .gl-liczby__siatka{align-items:start}
+.gl-liczby__kanaly{margin:8px 0 0;font-size:17px;color:#C9D6EA}
+.gl-liczby__zrodlo{margin:0;max-width:70ch}
+.gl-liczby .gl-nad{margin:0 0 6px}
+.gl-liczby h2.gl-nad{font-family:var(--font-tresc);line-height:1.2}
+@media (min-width:900px){.strefa-biznes .gl-liczby__siatka{align-items:center}.gl-liczby__zrodlo{grid-column:1/-1}}
+.gl-duza{white-space:nowrap}
+
+/* KARTY „Jak promujemy”: podpis na zdjęciu, korzyść, wskaźnik */
+.gl-karta__foto{display:block}
+.gl-karta__etykieta{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(0,26,63,.88);color:#fff;font-size:13px;font-weight:700;line-height:1.25;padding:7px 10px;border-radius:8px;border-left:4px solid var(--zolty)}
+.gl-karta__etykieta--top{bottom:auto;top:46px}
+.gl-karta__etykieta--gora{bottom:auto;top:46px}
+.gl-karta__etykieta--dol{bottom:10px}
+.gl-promocja--pelna .gl-karta__obraz{height:210px}
+.gl-promocja--pelna .gl-karta__foto{object-position:center 28%}
+.gl-karta__korzysc{margin:10px 0 0!important;padding-top:10px;border-top:1px solid var(--linia);font-size:15px!important;color:var(--granat-ciemny)!important}
+.gl-promocja__wskaznik{margin:4px 0 14px;font-size:15px;font-weight:700;color:#1559B0;text-align:center}
+.gl-promocja__wskaznik:empty{display:none}
+.gl-pasek-cta{margin-top:18px;background:var(--granat);color:#fff;border-radius:22px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between}
+.gl-pasek-cta p{margin:0;font-size:20px;line-height:1.3}
+.gl-pasek-cta .btn{justify-content:center}
+@media (max-width:759px){.gl-pasek-cta .btn{width:100%}}
+@media (min-width:900px){
+  .gl-promocja--pelna .gl-promocja__lista{grid-template-columns:repeat(4,1fr)}
+  .gl-promocja__wskaznik{display:none}
+}
+
+/* Makieta strony w karcie „Strona internetowa” */
+.gl-www{position:absolute;inset:14px 14px 0;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 8px 22px rgba(0,26,63,.35);overflow:hidden;display:flex;flex-direction:column}
+.gl-www__pasek{display:flex;align-items:center;gap:5px;background:#E4E9F2;padding:7px 10px}
+.gl-www__pasek span{width:8px;height:8px;border-radius:50%;background:#B7C4D8}
+.gl-www__pasek em{margin-left:8px;font-style:normal;font-size:11px;color:#5B6B85;background:#fff;border-radius:6px;padding:2px 8px}
+.gl-www__tresc{padding:10px 12px;display:grid;gap:8px}
+.gl-www__tresc b{font-size:10px;letter-spacing:.14em;color:#1559B0}
+.gl-www__loga{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gl-www__logo{height:26px;width:auto;max-width:78px;object-fit:contain}
+.gl-www__reszta{display:flex;gap:6px}
+.gl-www__kropka{flex:1;height:14px;border-radius:5px;background:#E4E9F2}
+
+/* PARTNERZY: wejście pięter (raz), najechanie na logo, podpis */
+.gl-logo{position:relative;border-radius:12px;padding:6px 8px;transition:transform .2s ease,box-shadow .2s ease}
+a.gl-logo:hover,a.gl-logo:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 2px #1559B0,0 10px 22px rgba(21,89,176,.2);background:#fff}
+a.gl-logo::after{content:attr(data-podpis);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:var(--granat-ciemny);color:#fff;font-family:var(--font-tresc);font-size:12px;font-weight:700;letter-spacing:0;white-space:nowrap;padding:5px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:3}
+@media (hover:hover){a.gl-logo:hover::after{opacity:1;transform:translate(-50%,0)}}
+a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:no-preference){
+  .js .gl-pietro[data-wejscie]{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease;transition-delay:calc(var(--i,0) * 120ms)}
+  .js .gl-pietro[data-wejscie].wszedl{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.gl-logo{transition:none}a.gl-logo:hover,a.gl-logo:focus-visible{transform:none}a.gl-logo::after{transition:none}}
+
+/* POZIOMY WSPÓŁPRACY */
+.bz-poziomy{padding:48px 0 56px;background:#fff;border-top:1px solid var(--linia)}
+.bz-poziomy__wstep{margin:-10px 0 24px;max-width:68ch;font-size:18px;line-height:1.5;color:var(--tekst-szary)}
+.bz-poziomy__lista{list-style:none;margin:0;padding:0 0 10px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory}
+.bz-poziom{flex:0 0 min(82vw,300px);scroll-snap-align:start;background:var(--tlo);border:1px solid var(--linia);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.bz-poziom h3{font-size:30px;line-height:1;margin:0;color:var(--granat-ciemny)}
+.bz-poziom__dla{margin:0 0 6px;font-size:16px;line-height:1.4;color:var(--tekst-szary)}
+.bz-poziom__nad{margin:8px 0 0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1559B0}
+.bz-poziom ul{margin:2px 0 0;padding-left:20px;display:grid;gap:3px;font-size:16px;line-height:1.4}
+@media (min-width:1000px){
+  .bz-poziomy{padding:72px 0 80px}
+  .bz-poziomy__lista{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;gap:14px}
+  .bz-poziom{flex:none;padding:18px}
+  .bz-poziom h3{font-size:26px}
+}
+
+/* FORMULARZ współpracy: kroki, kontakt */
+.gl-kroki{background:#fff;color:var(--tekst);border-radius:18px;padding:18px 20px;margin:0 0 16px}
+.gl-kroki__tytul{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1559B0}
+.gl-kroki ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:krok}
+.gl-kroki li{display:grid;grid-template-columns:32px 1fr;gap:2px 12px;counter-increment:krok}
+.gl-kroki li::before{content:counter(krok);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--granat);color:var(--zolty);font-weight:700;display:grid;place-items:center}
+.gl-kroki strong{font-size:17px;color:var(--granat-ciemny)}
+.gl-kroki span{font-size:15px;color:var(--tekst-szary);line-height:1.4}
+.gl-wspolpraca__kontakt{margin:0;font-size:17px;line-height:1.6;color:#DCE6F4}
+.gl-wspolpraca__kontakt a{color:#fff}
+.gl-form .ak-form__pole small{font-weight:400;color:var(--tekst-szary)}
+.strefa-biznes .gl-wspolpraca{scroll-margin-top:72px}
+
+/* PRZYCISK PRZYKLEJONY (telefon): po Hero, znika przy formularzu */
+.lepki-cta{display:none}
+@media (max-width:759px){
+  .lepki-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:center;min-height:52px;
+    background:var(--zolty);color:var(--granat-ciemny);font-family:var(--font-naglowki);font-size:22px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;border-radius:999px;
+    box-shadow:0 8px 24px rgba(0,26,63,.35);transition:transform .25s ease,opacity .25s ease}
+  .lepki-cta[hidden]{display:none}
+  .lepki-cta.ukryty{transform:translateY(140%);opacity:0;pointer-events:none}
+  body.strefa-biznes{padding-bottom:0}
+}
+@media print{.lepki-cta{display:none!important}}
+@media (prefers-reduced-motion:reduce){.lepki-cta{transition:none}}
+
+.bez-lamania{white-space:nowrap}
+
+/* Ulga sponsoringowa (CSR) – ramka na stronie Volley & Biznes */
+.bz-ulga-sekcja{padding:8px 0 40px}
+.bz-ulga{background:var(--granat);color:#fff;border-radius:var(--r-l);padding:26px;border:3px solid var(--zolty)}
 .bz-ulga h3{font-family:var(--font-naglowki);font-weight:400;font-size:clamp(28px,4vw,40px);margin:0 0 14px;line-height:1}
 .bz-ulga__nad{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--zolty)}
 .bz-ulga__wzor{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
@@ -1749,69 +2009,3 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .bz-ulga__wzor .bz-ulga__suma{background:var(--zolty);color:var(--granat-ciemny)}
 .bz-ulga p{margin:0 0 8px;line-height:1.5;max-width:80ch}
 .bz-ulga__uwaga{font-size:14px;color:var(--jasny-na-granacie)}
-.bz-argumenty{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.bz-argumenty li{background:#fff;border-radius:var(--r-m);padding:20px;border:1px solid var(--linia)}
-.bz-argumenty h3{font-family:var(--font-naglowki);font-weight:400;font-size:26px;margin:0 0 8px;color:var(--granat);line-height:1}
-.bz-argumenty p{margin:0;line-height:1.5}
-.bz-ekspozycja{display:grid;gap:24px;align-items:start}
-.bz-ekspozycja__rysunki{display:grid;gap:18px}
-.bz-rys{width:100%;height:auto;background:var(--tlo);border-radius:var(--r-m);padding:12px;box-sizing:border-box}
-.bz-rys__strój{fill:var(--granat);stroke:var(--granat-ciemny);stroke-width:2}
-.bz-rys__pole{fill:rgba(255,255,255,.18);stroke:#fff;stroke-width:1.5;stroke-dasharray:4 3}
-.bz-rys__numer{fill:#fff;font-family:var(--font-naglowki);font-size:64px}
-.bz-rys__podpis{fill:var(--tekst-szary);font-family:var(--font-naglowki);font-size:16px;letter-spacing:.1em}
-.bz-rys__hala{fill:#fff;stroke:var(--linia);stroke-width:2}
-.bz-rys__boisko{fill:#F6B26B;stroke:#fff;stroke-width:3}
-.bz-rys__linia{stroke:#fff;stroke-width:2}
-.bz-rys__siatka{stroke:var(--granat);stroke-width:4}
-.bz-rys__banda{fill:var(--blekit);stroke:var(--granat);stroke-width:1}
-.bz-rys__scianka{fill:var(--granat);stroke:var(--zolty);stroke-width:2}
-.bz-rys__tel{fill:var(--granat-ciemny)}
-.bz-rys__ekran{fill:var(--blekit)}
-.bz-rys__play{fill:#fff}
-.bz-znak circle{fill:var(--zolty);stroke:var(--granat-ciemny);stroke-width:2;transition:r .2s}
-.bz-znak text{fill:var(--granat-ciemny);font-family:var(--font-naglowki);font-size:18px}
-.bz-znak.aktywny circle{fill:#fff;stroke:var(--zolty);stroke-width:4}
-.bz-strefy{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.bz-strefa{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:#fff;border:2px solid var(--linia);border-radius:14px;padding:14px;cursor:default;transition:border-color .2s}
-.bz-strefa:hover,.bz-strefa.aktywny{border-color:var(--zolty)}
-.bz-strefa__nr{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--zolty);color:var(--granat-ciemny);display:grid;place-items:center;
-  font-family:var(--font-naglowki);font-size:20px}
-.bz-strefa strong{color:var(--granat);font-size:17px}
-.bz-strefa span:last-child{line-height:1.45;color:var(--tekst-szary)}
-@media (min-width:900px){.bz-ekspozycja{grid-template-columns:1.2fr 1fr}.bz-ekspozycja__rysunki{grid-template-columns:1fr}}
-.pakiety{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.bz-kontakt{text-align:left}
-.bz-kontakt__dane{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;font-size:17px}
-
-.bz-druzyna{margin-bottom:18px}
-
-/* =====================================================================
-   BIZNES v2 – Dlaczego / Nasze liczby / Korzyści / Jak promujemy / Opinie partnerów
-   ===================================================================== */
-.bz-liczby{margin-bottom:10px}
-.bz-korzysci{margin-bottom:24px}
-.bz-korzysci li{border-top:4px solid var(--zolty)}
-.bz-promocja{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.bz-promo{background:#fff;border:1px solid var(--linia);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .25s ease,box-shadow .25s ease}
-.bz-promo:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,26,63,.12)}
-.bz-promo__foto{width:100%;height:200px;object-fit:cover;object-position:center 30%;display:block}
-.bz-promo__ikona{display:grid;place-items:center;height:200px;font-size:54px;background:var(--tlo-granat);background-color:var(--granat)}
-.bz-promo__tresc{padding:16px 18px 20px}
-.bz-promo h3{font-family:var(--font-naglowki);font-weight:400;font-size:26px;line-height:1;margin:0 0 8px;color:var(--granat)}
-.bz-promo p{margin:0;line-height:1.5;color:var(--tekst-szary)}
-@media (prefers-reduced-motion:reduce){.bz-promo{transition:none}.bz-promo:hover{transform:none}}
-.bz-opinie{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.bz-opinia{margin:0;background:var(--tlo);border-radius:var(--r-m);padding:24px;border-left:5px solid var(--zolty);display:flex;flex-direction:column;gap:14px}
-.bz-opinia blockquote{margin:0;font-size:18px;line-height:1.5;color:var(--granat-ciemny)}
-.bz-opinia figcaption{display:flex;flex-direction:column;font-size:15px;color:var(--tekst-szary)}
-.bz-opinia figcaption strong{color:var(--granat);font-size:16px}
-.bz-opinie__cta{margin:20px 0 0}
-/* Baner zgody na cookies (tylko gdy włączono GA4 lub Meta Pixel) */
-.zgoda{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:560px;margin:0 auto;background:#fff;color:var(--granat-ciemny);
-  border-radius:16px;box-shadow:0 18px 40px rgba(0,26,63,.25);padding:18px 18px 16px;font-size:15px;line-height:1.45}
-.zgoda p{margin:0 0 12px}
-.zgoda__przyciski{display:flex;flex-wrap:wrap;gap:10px}
-.zgoda .btn{min-height:44px}
-body.strefa-akademia .zgoda{bottom:84px}

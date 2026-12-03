@@ -412,24 +412,23 @@ SPONSORZY = {
 # Wynik każdego miesiąca trafia do dziennika: dane/licznik.json i dane/dziennik-wejsc.csv (zakładka „Statystyki”).
 LICZNIK = {"wlaczony": True, "przestrzen": "volleykobylka-pl", "klucz": "wejscia"}
 
-# Zasięgi klubu do strony „Sponsorzy” – dane z Meta Business Suite (aktualizować co kwartał)
+# Zasięgi klubu (strona dla firm i strona główna) – dane z Meta Business Suite (aktualizować co kwartał)
 ZASIEGI = {
     "okres": "grudzień 2025 – listopad 2026",
     "zrodlo": "Meta Business Suite",
+    # Duża liczba na stronie dla firm i na głównej (suma wyświetleń FB + IG). Zmieniając dane, popraw oba pola.
+    "lacznie": "868 tys.", "lacznie_liczba": 868, "lacznie_jednostka": " tys.",
+    "lacznie_opis": "wyświetleń naszych treści na Facebooku i Instagramie w ciągu 12 miesięcy",
+    "kanaly": "Facebook 546 tys. · Instagram 322 tys.",
+    "obserwujacy": "2 400+",
+    # Wydarzenia i kibice pokażą się na stronie dopiero, gdy klub poda sprawdzone liczby (None = ukryte).
+    "wydarzenia": None,          # np. "12"
+    "kibice_srednio": None,      # np. "150"
     "liczby": [
         ("546 tys.", "wyświetleń treści na Facebooku w 12 miesięcy"),
         ("322 tys.", "wyświetleń treści na Instagramie w 12 miesięcy"),
         ("2 400+", "obserwujących na Facebooku i Instagramie"),
         ("23 tys.", "wyświetleń najpopularniejszego posta sezonu"),
-    ],
-    "przyklad": ("Nagroda fortisGO MVP meczu: 14 publikacji, ponad 37 tys. wyświetleń. "
-                 "Logo i nazwa partnera są na grafice, w opisie posta i przy wręczeniu statuetki na hali."),
-    "formy": [
-        ("Sponsor meczu", "Nazwa partnera w zapowiedzi i relacji, plansza na telebimie, wręczenie nagrody na hali."),
-        ("Nagroda MVP meczu", "Statuetka z nazwą partnera po każdym meczu domowym i post z bohaterką meczu."),
-        ("Partner Akademii", "Logo na koszulkach treningowych dzieci i w komunikacji do rodziców."),
-        ("Partner klubu", "Logo na strojach, banerach i grafikach meczowych przez cały sezon."),
-        ("Sponsor strategiczny", "Najwyższa ranga, wydarzenia dla pracowników i raport ekspozycji po sezonie."),
     ],
 }
 
@@ -441,71 +440,84 @@ OPINIE_GOOGLE = {
     "dodaj": "https://g.page/r/CXEfdBSeYDXrEBM/review",               # link „wystaw opinię”
 }
 
-# Gdzie partner pojawia się w klubie (strona „Dla sponsorów”)
-EKSPOZYCJA = [
-    ("Stroje meczowe", "Logo na koszulkach drużyny w każdym meczu 2. ligi i na zdjęciach z meczów."),
-    ("Hala w dniu meczu", "Banery przy boisku i komunikaty spikera podczas meczów domowych w Kobyłce."),
-    ("Telebim", "Plansza partnera przed meczem i w przerwach między setami."),
-    ("Grafiki meczowe", "Logo na zapowiedziach, wynikach i grafice MVP meczu na Facebooku i Instagramie."),
-    ("Strona klubu", "Logo z linkiem do Twojej firmy na volleykobylka.pl."),
-    ("Akademia Siatkówki", "Logo na koszulkach treningowych dzieci i w informacjach do rodziców."),
-]
-
-# Pakiety sponsorskie – zakres do zatwierdzenia przez zarząd.
-# "cena": None → na stronie „wycena indywidualna”; wpisz np. "od 2 000 zł / sezon", gdy zarząd zatwierdzi ceny.
-PAKIETY_SPONSORSKIE = [
-    {"nazwa": "Przyjaciel Akademii", "dla": "Firma, która chce wspierać szkolenie dzieci", "cena": None,
-     "zawiera": ["Wsparcie treningów dziewczynek z Akademii Siatkówki", "Logo z linkiem na stronie klubu",
-                 "Podziękowanie w mediach społecznościowych", "Certyfikat partnera Akademii"]},
-    {"nazwa": "Partner Klubu", "dla": "Firma, która chce być widoczna na meczach 2. ligi", "cena": None,
-     "zawiera": ["Baner w hali podczas meczów domowych 2. ligi", "Logo na grafikach meczowych",
-                 "Obecność w rolkach wideo z meczów", "Plansza na telebimie w dniu meczu"]},
-    {"nazwa": "Sponsor Główny", "dla": "Firma, która chce być z drużyną przez cały sezon", "cena": None, "wyroznij": True,
-     "zawiera": ["Logo na strojach meczowych (rękaw lub plecy)", "Bandy reklamowe przy boisku",
-                 "Zapowiedzi spikera na każdym meczu domowym", "Posty dedykowane firmie", "Bilety VIP i spotkanie z drużyną"]},
-    {"nazwa": "Sponsor Strategiczny", "dla": "Najwyższy poziom współpracy – liczba miejsc ograniczona", "cena": None,
-     "zawiera": ["Główne miejsce na froncie koszulek lub w nazwie zespołu", "Maksymalna ekspozycja w hali i w mediach klubu",
-                 "Wydarzenie dla pracowników lub klientów", "Raport ekspozycji co kwartał"]},
-]
-
-# Strefy ekspozycji na stronie biznes.html (rysunek koszulki i hali – numery odpowiadają punktom na rysunku)
-STREFY_EKSPOZYCJI = [
-    ("Przód koszulki", "Klatka piersiowa – miejsce sponsora tytularnego lub strategicznego. Widoczne na każdym zdjęciu i nagraniu z meczu."),
-    ("Rękawki, łopatki i plecy", "Logo nad numerem lub na rękawie – w każdej akcji, przy zagrywce i na zdjęciach z drużyną."),
-    ("Spodenki meczowe", "Dodatkowe miejsce na logo partnera, widoczne przy akcjach w obronie i na zdjęciach całej sylwetki."),
-    ("Bandy i ścianka do wywiadów", "Bandy wokół boiska w hali w Kobyłce i ścianka, przy której nagrywamy wywiady po meczach."),
-    ("Rolki i grafiki meczowe", "Logo na zapowiedziach, wynikach, grafice MVP i w rolkach wideo na Facebooku i Instagramie."),
-]
-
-# biznes.html – „Korzyści dla partnerów”
-KORZYSCI_PARTNEROW = [
-    ("Rozpoznawalność w okolicy", "Logo na strojach, banerach i telebimie widzą kibice i rodziny z Kobyłki, Wołomina, Marek, Zielonki i Radzymina."),
-    ("Ruch do Twojej firmy", "Kod rabatowy lub oferta dla kibiców i rodziców w poście meczowym albo zapowiedzi."),
-    ("Wizerunek firmy odpowiedzialnej (CSR)", "Wspierasz sport kobiet i szkolenie dziewczynek z Akademii – i możesz o tym mówić klientom."),
-    ("Relacje z klientami", "Zaproszenia na mecze i spotkanie z drużyną dla Twoich klientów i kontrahentów."),
-    ("Zespół i employer branding", "Wydarzenie dla pracowników, wspólny trening z drużyną albo kibicowanie w sektorze partnera."),
-    ("Treści do Twoich kanałów", "Zdjęcia i rolki z Twoim logo, które możesz publikować na swoich profilach."),
-]
-
-# biznes.html – „Jak promujemy sponsorów”. "foto": ścieżka w img/ (None = ikona zamiast zdjęcia)
-PROMOCJA_SPONSOROW = [
+# „Jak promujemy partnerów” – osiem form obecności marki (strona dla firm i skrót na stronie głównej).
+#   foto: plik w img/ (zdjęcia i grafiki klubu), mock: "www" = makieta przeglądarki z logotypami partnerów,
+#   etykieta: podpis na zdjęciu (pokazuje, gdzie pojawia się marka), kratka: miejsce na logo (propozycja, nie istniejący stan).
+PROMOCJA = [
+    {"tytul": "Social media", "foto": "posty/fb-druzyna-106a56cee0.webp",
+     "alt": "Zawodniczki i trener Volley Kobyłka na wspólnym zdjęciu po meczu – kadr z posta klubu",
+     "etykieta": "Oznaczenie partnera w poście",
+     "opis": "Posty, rolki i relacje na Facebooku i Instagramie klubu. Oznaczamy w nich profile partnerów.",
+     "krotko": "Oznaczenie profilu firmy w postach i relacjach na Facebooku i Instagramie klubu.",
+     "korzysc": "Rozpoznawalność wśród osób śledzących klub. Najlepszy post sezonu miał 23 tys. wyświetleń."},
+    {"tytul": "Grafiki meczowe", "foto": "grafiki/wynik-2026-11-21-3-1-mvp.webp",
+     "alt": "Grafika z wynikiem meczu 2. ligi kobiet przygotowana przez klub",
+     "etykieta": "Miejsce na logotypy partnerów meczu", "kadr": "center 47%",
+     "opis": "Zapowiedzi, wyniki i podsumowania meczów w stałym stylu klubu, z miejscem na logotypy partnerów.",
+     "krotko": "Zapowiedzi i wyniki meczów z miejscem na logotypy partnerów.",
+     "korzysc": "Stała obecność marki przy każdym meczu sezonu."},
+    {"tytul": "MVP meczu", "foto": "posty/fb-druzyna-f6f3c12935.webp",
+     "alt": "Wręczenie nagrody MVP meczu zawodniczce Easy Wrap Volley Kobyłka w hali",
+     "etykieta": "Nagroda MVP meczu z nazwą partnera",
+     "opis": "Nagroda dla najlepszej zawodniczki meczu z nazwą partnera. Wręczamy ją w hali, a zdjęcie i post publikujemy po meczu.",
+     "krotko": "Nagroda z nazwą firmy: wręczenie w hali, zdjęcie i post.",
+     "korzysc": "Marka kojarzona z sukcesem zawodniczki. Nagroda fortisGO MVP to 14 publikacji i ponad 37 tys. wyświetleń."},
+    {"tytul": "Relacje foto i video", "foto": "posty/fb-druzyna-8cb6a962a5.webp",
+     "alt": "Kadr z rolki wideo klubu – trening siatkarek w hali",
+     "etykieta": "Znak partnera w kadrze relacji", "pozycja": "gora",
+     "opis": "Rolki i galerie zdjęć z meczów i treningów, publikowane na Facebooku i Instagramie klubu.",
+     "krotko": "Marka partnera w rolkach i galeriach z meczów i treningów.",
+     "korzysc": "Rolki mogą dotrzeć także do osób, które jeszcze nie obserwują klubu."},
     {"tytul": "Koszulki meczowe", "foto": "promocja/koszulki.webp",
-     "alt": "Siatkarki Easy Wrap Volley Kobyłka w koszulkach meczowych z logo sponsorów",
-     "opis": "Logo na strojach widać w każdym meczu 2. ligi, na zdjęciach z hali i w każdej publikacji z drużyną."},
-    {"tytul": "Grafiki meczowe", "foto": "promocja/grafika-meczowa.webp",
-     "alt": "Grafika zapowiedzi meczu 2. ligi kobiet przygotowana przez Volley Kobyłka",
-     "opis": "Zapowiedzi, wyniki i podsumowania meczów w spójnym stylu klubu – z miejscem na logo partnerów."},
-    {"tytul": "MVP meczu", "foto": "promocja/mvp-meczu.webp",
-     "alt": "Wręczenie nagrody MVP meczu zawodniczce Easy Wrap Volley Kobyłka",
-     "opis": "Nagroda dla najlepszej zawodniczki meczu z nazwą partnera – wręczenie w hali, zdjęcie i post po każdym meczu."},
-    {"tytul": "Social media", "foto": None, "ikona": "📱",
-     "opis": "Facebook i Instagram klubu: posty, relacje i rolki wideo. Oznaczamy profile partnerów w publikacjach."},
-    {"tytul": "Relacje z meczów", "foto": None, "ikona": "🎥",
-     "opis": "Relacje z meczów w mediach klubu (posty, relacje, rolki) i nagrania akcji, w których widać stroje i banery partnerów."},
-    {"tytul": "Banery i bandy", "foto": None, "ikona": "🏷️",
-     "opis": "Banery partnerów przy boisku podczas meczów domowych w hali w Kobyłce."},
-    {"tytul": "Hala i telebim", "foto": None, "ikona": "🏐",
-     "opis": "Komunikaty spikera i plansza partnera na telebimie przed meczem i w przerwach między setami."},
+     "alt": "Siatkarki Easy Wrap Volley Kobyłka w koszulkach meczowych z logotypami partnerów",
+     "etykieta": "Logotypy partnerów na strojach",
+     "opis": "Logotypy partnerów na strojach zawodniczek 2 ligi widać w hali, na zdjęciach i w relacjach z meczów.",
+     "krotko": "Logo na strojach zawodniczek 2 ligi, na każdym zdjęciu z drużyną.",
+     "korzysc": "Marka jest w kadrze przy każdym zdjęciu z drużyną."},
+    {"tytul": "Hala", "foto": "posty/fb-druzyna-c2885ab04f.webp",
+     "alt": "Hala PSP nr 3 w Kobyłce podczas wręczania nagrody MVP meczu",
+     "etykieta": "Plansza partnera na telebimie",
+     "opis": "Na meczach domowych w hali PSP nr 3 działa telebim: plansze partnerów trwają 15 sekund (trzej najważniejsi partnerzy) i 10 sekund (pozostali). Są też komunikaty spikera.",
+     "krotko": "Telebim (15 i 10 sekund) oraz komunikaty spikera na meczach domowych.",
+     "korzysc": "Kontakt z kibicami i rodzinami zawodniczek w trakcie meczu."},
+    {"tytul": "Strona internetowa", "mock": "www",
+     "alt": "Logotypy partnerów klubu na stronie volleykobylka.pl",
+     "etykieta": "",
+     "opis": "Logo partnera z linkiem do jego strony na volleykobylka.pl: na stronie głównej i na stronie dla firm.",
+     "krotko": "Logo z linkiem do Twojej firmy na volleykobylka.pl.",
+     "korzysc": "Stały link do strony firmy, widoczny przy każdej wizycie."},
+    {"tytul": "Eventy klubowe", "foto": "posty/fb-akademia-9fc19734e4.webp",
+     "alt": "Plakat naboru do Akademii Siatkówki Volley Kobyłka",
+     "etykieta": "Miejsce na logo partnera wydarzenia", "kadr": "center 3%",
+     "opis": "Dzień meczowy, nabór do Akademii Siatkówki i inne wydarzenia klubu. Partner wydarzenia może być na plakacie i w zapowiedziach.",
+     "krotko": "Dzień meczowy, nabór do Akademii i inne wydarzenia klubu.",
+     "korzysc": "Marka kojarzona z konkretnym wydarzeniem, także wśród rodzin dzieci z Akademii."},
+]
+
+# Poziomy współpracy (bez cen i pakietów). Wszystkie korzyści i działania są przykładowe – zakres ustala się w rozmowie.
+POZIOMY_WSPOLPRACY = [
+    {"nazwa": "Partner Główny", "dla": "Dla firmy, która chce być twarzą drużyny 2 ligi.",
+     "korzysci": ["najwyższe miejsce w sekcji Partnerzy", "nazwa partnera przy nazwie drużyny", "obecność we wszystkich formach promocji"],
+     "dzialania": ["logo na koszulkach meczowych", "plansza na telebimie w hali", "grafiki meczowe i MVP meczu"]},
+    {"nazwa": "Partner Strategiczny", "dla": "Dla instytucji i firm, które rozwijają siatkówkę razem z klubem.",
+     "korzysci": ["wyróżnione miejsce na stronie", "wspólne komunikaty z klubem"],
+     "dzialania": ["wzmianki w mediach klubu", "logo na grafikach meczowych", "wspólne wydarzenie"]},
+    {"nazwa": "Partner Klubu", "dla": "Dla firm lokalnych i regionalnych.",
+     "korzysci": ["logo z linkiem do strony firmy", "widoczność w mediach społecznościowych"],
+     "dzialania": ["plansza na telebimie", "podziękowania w postach", "MVP wybranego meczu"]},
+    {"nazwa": "Partner Akademii", "dla": "Dla firm, które kierują ofertę do rodzin z dziećmi.",
+     "korzysci": ["kontakt z rodzicami dzieci trenujących w Akademii (klasy 3–6)"],
+     "dzialania": ["logo na materiałach naboru", "wydarzenia dla rodzin", "relacje z treningów"]},
+    {"nazwa": "Partner Wydarzeń", "dla": "Dla firm, które chcą połączyć markę z konkretnym wydarzeniem.",
+     "korzysci": ["marka przy jednym wydarzeniu zamiast całego sezonu"],
+     "dzialania": ["dzień meczowy", "turniej lub spotkanie klubowe", "nagroda w wybranym meczu"]},
+]
+
+# „Jak wygląda rozmowa” – trzy kroki obok formularza.
+KROKI_WSPOLPRACY = [
+    ("Zostawiają Państwo dane", "Zajmuje to około minuty."),
+    ("Odezwiemy się", "W ciągu 24 godzin roboczych – telefonem albo e-mailem."),
+    ("Rozmawiamy o celach firmy", "I dobieramy formy współpracy do Państwa potrzeb."),
 ]
 
 # biznes.html – opinie partnerów. Sekcja pojawi się dopiero, gdy wpiszesz co najmniej jedną opinię z "zgoda": True.
@@ -522,7 +534,7 @@ ANALITYKA = {
 # Ramka o uldze sponsoringowej (CSR) na biznes.html
 ULGA_SPONSORINGOWA = {
     "tytul": "Ulga sponsoringowa: rozlicz 150% kosztu",
-    "tekst": ("Przedsiębiorca, który finansuje klub sportowy, może zaliczyć wydatek do kosztów uzyskania przychodu (100%) "
+    "tekst": ("Przedsiębiorca, który współfinansuje działalność sportową klubu i w zamian otrzymuje promocję swojej marki, może zaliczyć wydatek do kosztów uzyskania przychodu (100%) "
               "i dodatkowo odliczyć 50% tej kwoty od podstawy opodatkowania w ramach ulgi sponsoringowej (art. 26ha ustawy o PIT, "
               "art. 18ee ustawy o CIT). Łącznie to 150% poniesionego kosztu."),
     "zastrzezenie": "Warunki skorzystania z ulgi potwierdź ze swoim księgowym lub doradcą podatkowym.",
@@ -534,6 +546,53 @@ STRONA_GLOWNA = {
     "foto_akademia": None,
     "foto_druzyna": "strona-glowna/druzyna.webp",
 }
+
+# ---------------------------------------------------------------------
+# STRONA GŁÓWNA volleykobylka.pl (wariant C) – teksty i dane.
+#   Sekcje, w których nie ma jeszcze prawdziwych danych (kamienie milowe, opinie), nie pokazują się na stronie.
+# ---------------------------------------------------------------------
+STRONA_GLOWNA_C = {
+    "foto": "strona-glowna/druzyna.webp",          # zdjęcie w hero; wspólne zdjęcie z dziewczynkami z Akademii – dopiero po zgodach rodziców
+    "foto_alt": "Zawodniczki Easy Wrap Volley Kobyłka w hali po meczu 2. ligi kobiet",
+    "nad": "2 Liga Kobiet i Akademia Siatkówki",
+    "opis": "Rozwijamy siatkówkę kobiet od pierwszego treningu aż do 2 ligi.",
+    # Pasek Akademii pod liczbami
+    "akademia_nad": "Akademia Siatkówki · klasy 3–6",
+    "akademia_tytul": "Każda z nich zaczynała od pierwszego treningu",
+    "akademia_opis": "Wtorki i czwartki 16:15 · hala PSP nr 3 w Kobyłce · trenerka z 2 ligi · pierwszy trening bezpłatny",
+    # Sekcja „Porozmawiajmy o współpracy”: ile czasu klub obiecuje na odpowiedź. None = bez obietnicy czasu.
+    #   Wpisz np. "w ciągu 24 godzin roboczych" dopiero, gdy klub na pewno da radę tego dotrzymać.
+    "odpowiedz_firmom": "w ciągu 24 godzin roboczych",     # na zgłoszenia odpowiada Prezes klubu
+    "wspolpraca_punkty": [
+        "15 minut rozmowy, bez zobowiązań",
+        "zaproszenie na mecz domowy w Kobyłce",
+        "formy współpracy dopasowane do celów firmy",
+    ],
+}
+
+# Liczby zasięgu na stronie głównej (te same dane co ZASIEGI – aktualizować razem)
+ZASIEGI_GLOWNA = {
+    "lacznie": ZASIEGI["lacznie"],
+    "opis": ZASIEGI["lacznie_opis"],
+    "lista": [("Facebook", "546 tys."), ("Instagram", "322 tys."), ("Obserwujący", ZASIEGI["obserwujacy"]),
+              ("Najlepszy post sezonu", "23 tys.")],
+}
+
+# Kamienie milowe klubu. Pokazują się tylko wpisy z wpisanym rokiem ("rok": None = jeszcze do potwierdzenia przez klub),
+# a cała sekcja – gdy jest ich co najmniej 3. Zdjęcie: plik w img/ (opcjonalnie).
+KAMIENIE_MILOWE = [
+    {"rok": "2021", "tytul": "Powstaje Klub Sportowy Volley", "opis": "Grupa pasjonatów zakłada klub siatkarski w Kobyłce.", "foto": None},
+    {"rok": None, "tytul": "Awans do 2 ligi kobiet", "opis": "Drużyna wchodzi na szczebel centralny PZPS.", "foto": None},
+    {"rok": None, "tytul": "Easy Wrap partnerem głównym", "opis": "Drużyna gra jako Easy Wrap Volley Kobyłka.", "foto": None},
+    {"rok": None, "tytul": "Start Akademii Siatkówki", "opis": "Pierwsze treningi dziewczynek z klas 3–6.", "foto": None},
+    {"rok": None, "tytul": "Pierwszy obóz sportowy", "opis": "Obozy zimowe i letnie dla dzieci i młodzieży.", "foto": None},
+]
+
+# Opinie rodziców i zawodniczek na stronie głównej. Sekcja pojawi się dopiero po wpisaniu prawdziwej opinii ze zgodą.
+#   Wzór: {"cytat": "…", "kto": "Anna", "info": "mama Zosi (10 lat), trenuje od września 2025", "foto": None, "zgoda": True},
+#   "foto": plik w img/ – tylko za pisemną zgodą rodzica; bez zdjęcia pokaże się inicjał.
+OPINIE_GLOWNA = [
+]
 
 SPONSORZY_TEKST = ("Wspierasz lokalny sport? Pokaż swoją markę na meczach 2. ligi, "
                    "w mediach klubu i na koszulkach Akademii. Zostaw kontakt – oddzwonimy i umówimy krótką rozmowę.")
@@ -671,7 +730,7 @@ Szkolimy dziewczęta w Akademii Siatkówki Volley i organizujemy obozy sportowe.
 # ---------------------------------------------------------------------
 KONTAKT = {
     "osoby": [
-        {"rola": "Sprawy klubu i sponsorzy", "imie": None, "email": "kontakt@volleykobylka.pl"},
+        {"rola": "Sprawy klubu i współpraca z firmami", "imie": None, "email": "kontakt@volleykobylka.pl"},
         {"rola": "Zapisy do Akademii", "imie": None, "email": "akademia@volleykobylka.pl"},
     ],
     "formularz_google": None,
