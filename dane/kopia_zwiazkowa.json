@@ -52,7 +52,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-02T20:25",
+  "pobrano": "2026-12-03T15:17",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -149,7 +149,7 @@
     "godzina": "16:00",
     "godzina_pewna": true,
     "gosc": "EASY WRAP Volley Kobyłka",
-    "gospodarz": "GKS Orlęta Raszyn",
+    "gospodarz": "TECHBAU Orlęta Raszyn",
     "id": "/system/mecz/198/",
     "nr": 66
    },
@@ -247,7 +247,7 @@
     "data": "2027-03-06",
     "godzina": null,
     "godzina_pewna": false,
-    "gosc": "GKS Orlęta Raszyn",
+    "gosc": "TECHBAU Orlęta Raszyn",
     "gospodarz": "EASY WRAP Volley Kobyłka",
     "id": "/system/mecz/264/",
     "nr": 132
@@ -273,7 +273,7 @@
      "male_plus": 934,
      "mecze": 11,
      "nasz": false,
-     "nazwa": "GKS Orlęta Raszyn",
+     "nazwa": "TECHBAU Orlęta Raszyn",
      "pkt": 26,
      "sety_minus": 11,
      "sety_plus": 29,
@@ -409,7 +409,7 @@
     },
     {
      "data": "2026-09-26",
-     "gosc": "GKS Orlęta Raszyn",
+     "gosc": "TECHBAU Orlęta Raszyn",
      "gospodarz": "Libero VIP Gwarant Aleksandrów Łódzki",
      "wynik": "0:3"
     },
@@ -464,7 +464,7 @@
     {
      "data": "2026-10-03",
      "gosc": "MOS Wola AZS Warszawa",
-     "gospodarz": "GKS Orlęta Raszyn",
+     "gospodarz": "TECHBAU Orlęta Raszyn",
      "wynik": "3:0"
     },
     {
@@ -487,7 +487,7 @@
     },
     {
      "data": "2026-10-07",
-     "gosc": "GKS Orlęta Raszyn",
+     "gosc": "TECHBAU Orlęta Raszyn",
      "gospodarz": "TPS Bielsk Podlaski",
      "wynik": "3:1"
     },
@@ -530,7 +530,7 @@
     {
      "data": "2026-10-10",
      "gosc": "ŁKS AZS UMED Łódź",
-     "gospodarz": "GKS Orlęta Raszyn",
+     "gospodarz": "TECHBAU Orlęta Raszyn",
      "wynik": "3:0"
     },
     {
@@ -565,7 +565,7 @@
     },
     {
      "data": "2026-10-17",
-     "gosc": "GKS Orlęta Raszyn",
+     "gosc": "TECHBAU Orlęta Raszyn",
      "gospodarz": "MKS Kalisz II",
      "wynik": "1:3"
     },
@@ -596,7 +596,7 @@
     {
      "data": "2026-10-24",
      "gosc": "MUKS Krótka",
-     "gospodarz": "GKS Orlęta Raszyn",
+     "gospodarz": "TECHBAU Orlęta Raszyn",
      "wynik": "3:0"
     },
     {
@@ -643,7 +643,7 @@
     },
     {
      "data": "2026-10-28",
-     "gosc": "GKS Orlęta Raszyn",
+     "gosc": "TECHBAU Orlęta Raszyn",
      "gospodarz": "MAPEI BARYCZ Janków Przygodzki",
      "wynik": "3:1"
     },
@@ -662,7 +662,7 @@
     {
      "data": "2026-11-07",
      "gosc": "SMS Ostrów Łaskovia Łask",
-     "gospodarz": "GKS Orlęta Raszyn",
+     "gospodarz": "TECHBAU Orlęta Raszyn",
      "wynik": "3:1"
     },
     {
@@ -721,13 +721,13 @@
     },
     {
      "data": "2026-11-15",
-     "gosc": "GKS Orlęta Raszyn",
+     "gosc": "TECHBAU Orlęta Raszyn",
      "gospodarz": "PGE LTS Legionovia Legionowo 2",
      "wynik": "0:3"
     },
     {
      "data": "2026-11-21",
-     "gosc": "GKS Orlęta Raszyn",
+     "gosc": "TECHBAU Orlęta Raszyn",
      "gospodarz": "AZS AWF Varsovia",
      "wynik": "2:3"
     },
@@ -794,7 +794,7 @@
     {
      "data": "2026-11-28",
      "gosc": "EASY WRAP Volley Kobyłka",
-     "gospodarz": "GKS Orlęta Raszyn",
+     "gospodarz": "TECHBAU Orlęta Raszyn",
      "wynik": "3:1"
     }
    ],
