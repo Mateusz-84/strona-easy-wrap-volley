@@ -618,7 +618,7 @@ AKADEMIA = {
     # Koordynator projektu – kontakt w sekcji „Kontakt”. Puste pola się nie pokazują.
     "koordynator": {"imie": None, "rola": "Koordynator Akademii", "telefon": "501 458 966",
                     "email": "akademia@volleykobylka.pl"},
-    "haslo": "Treningi siatkówki dla dzieci w Kobyłce",
+    "haslo": "Pierwsze odbicie. Pierwszy punkt. Pierwsza drużyna.",
     "opis": "Treningi siatkówki dla dzieci – dziewcząt z klas 3–6 szkoły podstawowej – we wtorki i czwartki, 16:15–17:45, "
             "w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57.",
     # Cennik i najważniejsze zasady – pokazują się w pierwszym ekranie strony Akademii
@@ -637,7 +637,7 @@ AKADEMIA = {
     # na ten adres przez darmowy serwis FormSubmit (formsubmit.co). Przy PIERWSZYM zgłoszeniu FormSubmit wyśle
     # na ten adres wiadomość „Action required: Activate Form” – trzeba raz kliknąć „Activate Form”.
     "zapis_email": "akademia@volleykobylka.pl",
-    "cta": "Zapisz dziecko na darmowy trening próbny",      # jeden napis na wszystkich przyciskach zapisu
+    "cta": "Umów bezpłatny trening próbny",      # jeden napis na wszystkich przyciskach zapisu
     # Strony lokalne (SEO): siatkowka-dla-dzieci-<adres>.html – teksty w build.py (ak_strony_lokalne)
     "strony_lokalne": ["kobylka", "wolomin", "marki", "zielonka", "radzymin"],
     "zdjecie": None,            # zdjęcie do nagłówka, np. "akademia/hero.webp"

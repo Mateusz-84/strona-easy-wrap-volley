@@ -504,7 +504,7 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
 <main id="tresc">
 {tresc}
 </main>
-{f'<div class="ak-pasek" data-ak-pasek><a class="ak-pasek__tel" href="tel:{tel_link(k["telefon"])}">Zadzwoń</a><a class="ak-pasek__zapis" href="{k_}#zapisy">Zapisz na trening próbny</a></div>' if k.get("telefon") else ""}
+{f'<div class="ak-pasek" data-ak-pasek><a class="ak-pasek__tel" href="tel:{tel_link(k["telefon"])}">Zadzwoń</a><a class="ak-pasek__zapis" href="{k_}#zapisy">Umów bezpłatny trening próbny</a></div>' if k.get("telefon") else ""}
 <footer class="stopka stopka--akademia">
   <div class="kontener">
     <div class="stopka__kolumny">
@@ -582,7 +582,7 @@ def strona_wyboru(p, wersja, mecz_domowy=None, partnerzy=""):
         "Standardy Ochrony Małoletnich", "Pierwszy trening bezpłatny"] if x)
     nazwy = {"kobylka": "Kobyłka", "wolomin": "Wołomin", "marki": "Marki", "zielonka": "Zielonka", "radzymin": "Radzymin"}
     miasta = ", ".join(f'<a href="{p}siatkowka-dla-dzieci-{k_}.html">{n}</a>' for k_, n in nazwy.items()
-                       if k_ in (A.get("strony_lokalne") or [])) or "Kobyłka, Wołomin, Marki, Zielonka, Radzymin"
+                       if k_ in (A.get("strony_lokalne") or [])) or "Kobyłka i okolice"
     menu = [("", "Strona główna"), ("akademia.html", "Akademia Siatkówki"), ("biznes.html", "2. Liga &amp; Sponsoring"),
             ("terminarz.html", "Terminarz"), ("kontakt.html", "Kontakt")]
     linki = "".join(f'<li><a href="{p}{h or ""}"{" aria-current=\"page\"" if not h else ""}>{t}</a></li>' for h, t in menu)
@@ -885,7 +885,7 @@ def strona_glowna_c(p, wersja, liga=None, partnerzy="", formularz="", newsy=()):
 """
 
 
-def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, liczba_zawodniczek=0):
+def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, liczba_zawodniczek=0, miejsce_w_tabeli=None):
     """biznes.html – strona „Volley & Biznes” dla firm: Hero → zasięgi → jak promujemy partnerów (8 form) → partnerzy
     (trzy piętra) → poziomy współpracy → formularz „Porozmawiajmy o współpracy”. Bez cen i pakietów; „ulga sponsoringowa” zostaje tylko jako nazwa przepisu w ramce informacyjnej.
     Liczby, których klub jeszcze nie podał (wydarzenia, kibice), się nie pokazują."""
@@ -934,6 +934,56 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
     <p class="gl-zrodlo gl-liczby__zrodlo">Źródło: {e(Z.get("zrodlo", ""))}, {e(Z.get("okres", ""))}. To wyświetlenia treści (Facebook i Instagram), nie liczba unikalnych osób.</p>
   </div>
 </section>""" if Z.get("lacznie") else ""
+
+    # --- Pasek zaufania: klikalne logo partnerów tuż pod pierwszym ekranem ---
+    loga_pasek = ""
+    for sp in C.SPONSORZY.values():
+        w = img(p, sp.get("logo"), sp["nazwa"], "bz-pasek__logo")
+        if not w:
+            continue
+        loga_pasek += (f'<a href="{e(sp["www"])}" target="_blank" rel="noopener" title="{e(sp["nazwa"])}">{w}</a>' if sp.get("www")
+                       else f'<span title="{e(sp["nazwa"])}">{w}</span>')
+    pasek_zaufania = (f'<section class="bz-pasek" aria-label="Partnerzy klubu"><div class="kontener"><p>Współpracują z nami</p>'
+                      f'<div class="bz-pasek__loga">{loga_pasek}</div></div></section>') if loga_pasek else ""
+
+    # --- Dlaczego firmy współpracują: sześć dowodów, każdy z faktem sprawdzalnym w danych klubu ---
+    n_form = len(getattr(C, "PROMOCJA", []))
+    dowody = [
+        ("Widoczność marki", "Twoje logo tam, gdzie patrzą kibice", f"{n_form} form" if n_form else "", "obecności marki: od strojów po stronę klubu"),
+        ("Lokalny zasięg", "Kobyłka i okolice", Z.get("lacznie", "") if Z.get("lacznie") else "",
+         "wyświetleń treści klubu w 12 miesięcy" if Z.get("lacznie") else ""),
+        ("Społeczność", "Rodziny, które wracają na mecze", "2 liga + Akademia", "w jednej hali: drużyna kobiet i dziewczynki z klas 3–6"),
+        ("Social media", "Profile, które żyją meczami", Z.get("obserwujacy", ""), "obserwujących na Facebooku i Instagramie" if Z.get("obserwujacy") else ""),
+        ("Wydarzenia", "Dzień meczowy w Twojej wersji", "mecze domowe", "w hali przy PSP nr 3 w Kobyłce oraz nabór do Akademii"),
+        ("Emocje sportowe", "Marka obok zwycięstw", f"{miejsce_w_tabeli}. miejsce" if miejsce_w_tabeli else "",
+         "w tabeli 2 ligi kobiet (dane z tabeli rozgrywek)" if miejsce_w_tabeli else ""),
+    ]
+    karty_d = "".join(
+        f'<li class="bz-dowod"><p class="bz-dowod__nad">{e(a)}</p><h3>{e(b)}</h3>'
+        + (f'<p class="bz-dowod__liczba"><strong>{e(c)}</strong> <span>{e(d)}</span></p>' if c else (f'<p class="bz-dowod__liczba"><span>{e(d)}</span></p>' if d else ""))
+        + '</li>' for a, b, c, d in dowody)
+    dlaczego = f"""<section class="bz-dlaczego" id="dlaczego" aria-labelledby="bz-dlaczego-h"><div class="kontener">
+  <p class="gl-nad gl-nad--ciemny">Co firma zyska?</p>
+  <h2 class="gl-h2" id="bz-dlaczego-h">Dlaczego firmy współpracują z Volley Kobyłka</h2>
+  <p class="bz-dlaczego__wstep">Zobaczą Cię. Zapamiętają Cię. Przyjdą do Ciebie.</p>
+  <ul class="bz-dlaczego__siatka">{karty_d}</ul>
+  <div class="gl-pasek-cta"><p>Opowiemy, co z tego da się wykorzystać w Państwa firmie.</p>
+    <a class="btn btn--zolty" href="#wspolpraca" data-cel-akcji="po-dlaczego">Porozmawiajmy o współpracy</a></div>
+</div></section>"""
+
+    # --- Przykład współpracy (fakty z klubu; bez wymyślonych opinii) ---
+    mvp = next((x for x in getattr(C, "PROMOCJA", []) if x.get("tytul") == "MVP meczu"), None)
+    przyklad = ""
+    if mvp and "fortisGO" in mvp.get("korzysc", ""):
+        foto_m = img(p, mvp.get("foto"), mvp.get("alt", ""), "bz-przyklad__foto")
+        przyklad = f"""<section class="bz-przyklad" id="przyklad" aria-labelledby="bz-przyklad-h"><div class="kontener bz-przyklad__siatka">
+  <div class="bz-przyklad__obraz">{foto_m}</div>
+  <div><p class="gl-nad gl-nad--ciemny">Przykład współpracy</p>
+    <h2 class="gl-h2" id="bz-przyklad-h">Nagroda fortisGO MVP meczu</h2>
+    <p>Partner nazywa nagrodę dla najlepszej zawodniczki meczu. Wręczamy ją w hali, a zdjęcie i post publikujemy po meczu.</p>
+    <p class="bz-przyklad__liczby"><strong>14 publikacji</strong> i <strong>ponad 37 tys. wyświetleń</strong> w jednym sezonie.</p>
+    <a class="btn btn--zolty" href="#wspolpraca" data-cel-akcji="po-przykladzie">Porozmawiajmy o współpracy</a></div>
+</div></section>"""
 
     # --- Jak promujemy partnerów ---
     karty = _karty_promocji(p, pelne=True)
@@ -1005,9 +1055,12 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
 {_sg_naglowek(p, menu, "#wspolpraca", "Porozmawiajmy o współpracy")}
 <main id="tresc">
 {hero}
+{pasek_zaufania}
 {zasiegi}
+{dlaczego}
 {promocja}
 {partnerzy_html}
+{przyklad}
 {poziomy_html}
 {ulga_html}
 {wspolpraca}
@@ -1521,6 +1574,22 @@ def faq_ld(pytania):
 def baner_akademii(p, plik=""):
     """Baner Akademii na stronach drużyny seniorek: od emocji meczowych do zapisu córki."""
     A = C.AKADEMIA
+    if plik == START_DRUZYNY:
+        return f"""
+<section class="ak-baner ak-baner--druzyna" id="akademia" aria-labelledby="ak-baner-tytul">
+  <div class="kontener ak-baner__wnetrze">
+    <div>
+      <p class="ak-baner__nad">Akademia Siatkówki Volley</p>
+      <h2 class="ak-baner__tytul" id="ak-baner-tytul">Dziś pierwszy trening.<br>Za kilka lat walka o punkty w 2. lidze.</h2>
+      <p class="ak-baner__tekst">Ta sama hala. Inna liga. Akademia uczy dziewczynki z klas 3–6 we wtorki i czwartki o 16:15, w hali przy PSP nr 3 w Kobyłce.
+      Zajęcia prowadzi Natalia Bielińska, rozgrywająca Easy Wrap Volley Kobyłka.</p>
+    </div>
+    <div class="ak-baner__akcje">
+      <a class="btn btn--zolty" href="{p}akademia.html#zapisy">Umów bezpłatny trening próbny →</a>
+      <a class="ak-baner__link" href="{p}akademia.html">Zobacz Akademię</a>
+    </div>
+  </div>
+</section>"""
     trenerka = "natalia-bielinska" in plik
     tytul = ("Natalia prowadzi zajęcia Akademii" if trenerka
              else "Każda z nich zaczynała od pierwszego treningu")
@@ -1591,3 +1660,77 @@ APLIKACJA_HTML = (
     '<div><strong>Volley Kobyłka w telefonie</strong><span>Mecze, wyniki i tabela jednym dotknięciem – także bez internetu.</span></div>'
     '<button type="button" class="aplikacja__btn" data-instaluj>Zainstaluj aplikację</button></div>'
 )
+
+
+# ---------------------------------------------------------------------
+# Strona drużyny (P4): hero z nazwą drużyny, pasek meczu, ścieżka, sezon
+# ---------------------------------------------------------------------
+def pasek_meczu(p, m):
+    """Jedna linia pod hero: najbliższy mecz (bez odliczania)."""
+    if not m:
+        return ""
+    gosp, gosc = m["strony"]
+    rywal = gosc if m["u_siebie"] else gosp
+    nazwa_r = (rywal or {}).get("nazwa") or ""
+    d = m["data"]
+    godz = f', {e(m["godzina"])}' if m.get("godzina") else ""
+    miejsce = skrot_hali(m.get("hala")) or ("" if not m["u_siebie"] else C.HALA_DOMOWA["nazwa"])
+    adres = m.get("adres") or ("" if not m["u_siebie"] else C.HALA_DOMOWA["adres"])
+    mapa = ("https://www.google.com/maps/search/?api=1&query=" + "+".join(adres.split())) if adres else None
+    linki = ""
+    if mapa:
+        linki += f'<a href="{e(mapa)}" rel="noopener">Dojazd ↗</a>'
+    if C.KLUB.get("wyniki_na_zywo"):
+        linki += f'<a href="{e(C.KLUB["wyniki_na_zywo"])}" target="_blank" rel="noopener">Wynik na żywo ↗</a>'
+    return f"""
+<div class="dh-mecz" aria-label="Najbliższy mecz"><div class="kontener dh-mecz__wnetrze">
+  <span class="dh-mecz__etykieta">Najbliższy mecz</span>
+  <strong class="dh-mecz__data">{e(data_pl(d, False))}{godz}</strong>
+  <span class="dh-mecz__rywal">{e(nazwa_r)} · {'u siebie' if m['u_siebie'] else 'wyjazd'}{', ' + e(miejsce) if miejsce else ''}</span>
+  <span class="dh-mecz__linki">{linki}</span>
+</div></div>"""
+
+
+def hero_druzyny(p, m):
+    foto = img(p, "strona-glowna/hala-trening.webp", "", "dh__foto", lazy=False)
+    return f"""
+<section class="dh" id="hero" aria-labelledby="hero-tytul">
+  <div class="dh__tlo" aria-hidden="true">{foto}</div>
+  <div class="kontener dh__tresc">
+    <span class="dh__etykieta">{e(C.DRUZYNY['seniorki']['liga'])} · sezon 2026/27</span>
+    <h1 class="dh__tytul" id="hero-tytul">Easy Wrap<br>Volley Kobyłka</h1>
+    <p class="dh__opis">Siatkarki z Kobyłki. Od pierwszego treningu do 2. ligi.</p>
+    <div class="dh__cta"><a class="btn btn--zolty" href="#sciezka">Poznaj drużynę</a>
+      <a class="dh__link" href="{p}akademia.html">Poznaj Akademię →</a></div>
+  </div>
+</section>
+{pasek_meczu(p, m)}"""
+
+
+def sciezka_druzyny(p, kadra, wiersz):
+    """Od Akademii do 2. ligi: tylko kroki, które klub potwierdził danymi (kroki 3–5 czekają na opis od klubu)."""
+    A = C.AKADEMIA
+    tr = (A.get("trenerzy") or [{}])[0]
+    krok2 = ("Odbicia, ustawienia i pierwsze gry z trenerką, która sama gra w 2. lidze."
+             if tr.get("imie") else "Odbicia, ustawienia i pierwsze gry w grupie dziewcząt z klas 3–6.")
+    k6 = f"{e(C.KLUB['nazwa'])}: {len(kadra)} zawodniczek"
+    if wiersz:
+        k6 += f", obecnie {wiersz['lp']}. miejsce w tabeli"
+    kroki = [("Pierwszy trening", "Bezpłatny trening próbny we wtorek lub czwartek o 16:15."),
+             ("Nauka podstaw", krok2),
+             ("2. liga kobiet", k6 + ".")]
+    html = "".join(f'<li class="sc__krok{" sc__krok--cel" if i == len(kroki) else ""}"><span class="sc__nr">{i:02d}</span>'
+                   f'<h3>{t}</h3><p>{o}</p></li>' for i, (t, o) in enumerate(kroki, 1))
+    portrety = "".join(
+        f'<li>{img(p, z["zdjecie"], z["imie"] + " " + z["nazwisko"], "sc__portret")}</li>'
+        for z in kadra if jest_plik(z.get("zdjecie")))
+    return f"""
+<section class="sekcja sc" id="sciezka" aria-labelledby="sciezka-tytul">
+  <div class="kontener">
+    <p class="sc__nad">Od Akademii do 2. ligi</p>
+    <h2 class="sc__tytul" id="sciezka-tytul">Od pierwszego treningu do 2. ligi</h2>
+    <ol class="sc__lista">{html}</ol>
+    {f'<div class="sc__dzis"><p>Tu grają dziś</p><ul class="sc__portrety">{portrety}</ul></div>' if portrety else ''}
+    <a class="btn btn--zolty sc__cta" href="{p}akademia.html#zapisy">Zacznij od pierwszego treningu →</a>
+  </div>
+</section>"""

@@ -691,17 +691,39 @@ class Budowa:
                            key=lambda z: (not z.get("kapitan"), z["numer"]))
             newsy = self.newsy[:3]
             sponsorzy = self.sponsorzy_html(p)
+            wiersz_nasz = next((w for w in self.tabela() if w.get("nasz")), None)
+            kadra_wszystkie = sorted([z for z in C.KADRA if z["druzyna"] == GLOWNA], key=lambda z: (not z.get("kapitan"), z["numer"]))
+            sezon = ""
+            if wiersz_nasz:
+                w = wiersz_nasz
+                liczby = "".join(f'<li><strong>{e(v)}</strong><span>{e(t)}</span></li>' for v, t in [
+                    (f'{w["lp"]}.', "miejsce w tabeli"), (w["pkt"], "punktów"),
+                    (f'{w["zwyciestwa"]} z {w["mecze"]}', "wygranych meczów"),
+                    (f'{w["sety_plus"]}:{w["sety_minus"]}', "sety")])
+                sezon = f'<ul class="sezon__liczby pojaw" aria-label="Sezon w liczbach">{liczby}</ul>'
             return f"""
 {S.okienko_zapowiedzi(p, self.zapowiedz, C.ZAPOWIEDZ, self.najblizszy)}
-{S.hero(p, self.najblizszy)}
+{S.hero_druzyny(p, self.najblizszy)}
 {self.wydarzenia_ld(tylko_najblizszy=True)}
-{self.przed_meczem(p)}
-<section class="sekcja sekcja--po-hero" aria-labelledby="news-tytul">
+{S.sciezka_druzyny(p, kadra_wszystkie, wiersz_nasz)}
+
+<section class="sekcja sekcja--biala" id="sklad" aria-labelledby="kadra-tytul">
   <div class="kontener">
-    {S.naglowek_sekcji('Aktualności', '', p + 'aktualnosci.html', 'Wszystkie', id_='news-tytul')}
-    <div class="newsy pojaw">{''.join(S.karta_newsa(p, n, i == 0) for i, n in enumerate(newsy))}</div>
+    {S.naglowek_sekcji('Poznaj dziewczyny', 'z Kobyłki', p + 'druzyny.html', 'Wszystkie zawodniczki', id_='kadra-tytul')}
+    {S.prezentuje('kadra', p)}
+    <div class="kadra pojaw">{''.join(S.karta_zawodniczki(p, z) for z in kadra_wszystkie)}</div>
+    <p class="przesun" aria-hidden="true">Przesuń</p>
+    {self.ciekawostka(p, kadra_wszystkie)}
   </div>
 </section>
+
+<section class="sekcja" id="sezon" aria-labelledby="sezon-tytul">
+  <div class="kontener">
+    {S.naglowek_sekcji('Sezon', '2026/27', p + 'terminarz.html', 'Terminarz i tabela', id_='sezon-tytul')}
+    {sezon}
+  </div>
+</section>
+{self.przed_meczem(p)}
 <section class="sekcja" aria-labelledby="mecze-tytul">
   <div class="kontener" data-filtrowanie>
     {S.naglowek_sekcji('Mecze', 'i wyniki', p + 'terminarz.html', 'Pełny terminarz', id_='mecze-tytul')}
@@ -720,23 +742,6 @@ class Budowa:
       {S.prezentuje('tabela', p)}
       {S.tabela_html(p, self.tabela(), opis_druzyny, C.DRUZYNY[GLOWNA]['liga'], self.forma)}
     </div>
-  </div>
-</section>
-
-<section class="sekcja sekcja--biala" aria-labelledby="kadra-tytul">
-  <div class="kontener">
-    {S.naglowek_sekcji('Nasza', 'kadra', p + 'druzyny.html', 'Wszystkie zawodniczki', id_='kadra-tytul')}
-    {S.prezentuje('kadra', p)}
-    <div class="kadra kadra--losowa pojaw" data-losowa-kadra>{''.join(S.karta_zawodniczki(p, z) for z in kadra)}</div>
-    <p class="przesun" aria-hidden="true">Przesuń</p>
-    {self.ciekawostka(p, kadra)}
-  </div>
-</section>
-
-<section class="sekcja" aria-labelledby="bento-tytul">
-  <div class="kontener">
-    {S.naglowek_sekcji('Więcej', 'niż mecz', id_='bento-tytul')}
-    <div class="bento pojaw">{self.kafle(p)}</div>
   </div>
 </section>
 
@@ -1244,15 +1249,18 @@ class Budowa:
     </div>
   </div>
 </section>""" if G.get("link") else "")
+        ceny_zapis = " lub ".join(f'{c["cena"].replace(" / mies.", "")}' for c in A.get("cennik", []))
+        cena_linia = (f"Pierwszy trening jest bezpłatny, potem {e(ceny_zapis)} miesięcznie." if ceny_zapis else "")
         sekcja_zapisow = f"""<section class="sekcja ak-sekcja ak-sekcja--zapis" id="zapisy" aria-labelledby="zapisy-tytul">
   <div class="kontener ak-zapis">
     <div>
-      <h2 class="ak-h2" id="zapisy-tytul">Zapisy</h2>
-      <ol class="ak-kroki">
-        <li><strong>Wypełnij formularz</strong><span>Imię i rok urodzenia córki, Twój telefon i e-mail – to zajmie 30 sekund.</span></li>
-        <li><strong>Oddzwonimy w ciągu 24 godzin</strong><span>Zaproponujemy termin bezpłatnego treningu próbnego.</span></li>
-        <li><strong>Przyjdźcie na trening</strong><span>Umowę podpisujemy na miejscu, w hali – dopiero wtedy, gdy córka będzie chciała trenować siatkówkę.</span></li>
-      </ol>
+      <h2 class="ak-h2" id="zapisy-tytul">Umów bezpłatny trening próbny</h2>
+      <p class="ak-wstep">Zostaw kontakt, a zaproponujemy termin: wtorek lub czwartek, 16:15, hala przy PSP nr 3 w Kobyłce.</p>
+      <ul class="ak-zapis__punkty">
+        <li><strong>Bezpłatnie, bez zobowiązań.</strong> Umowę podpisujemy na miejscu, w hali – dopiero wtedy, gdy córka będzie chciała trenować siatkówkę.</li>
+        {f'<li><strong>Jasna cena.</strong> {cena_linia}</li>' if cena_linia else ''}
+        <li><strong>Dla dziewcząt z klas 3–6.</strong> Jeśli córka jest młodsza lub starsza, i tak zostaw zgłoszenie – napiszemy, co możemy zaproponować.</li>
+      </ul>
     </div>
     <div>
     {formularz}
@@ -1275,13 +1283,13 @@ class Budowa:
     <div>
       <p class="ak-nad">Akademia Siatkówki Volley · Kobyłka</p>
       <h1 class="ak-tytul" id="ak-tytul">{e(A['haslo'])}</h1>
-      <p class="ak-opis">Treningi siatkówki dla dziewczynek z klas 3–6. Pierwszy trening jest bezpłatny i do niczego
-      nie zobowiązuje – wystarczy wcześniej zapisać córkę przez formularz albo telefonicznie.</p>
-      <ul class="ak-fakty">{hero_fakty}</ul>
+      <p class="ak-opis">Siatkówka dla dziewcząt z klas 3–6 w Kobyłce. Zacznij od jednego, bezpłatnego treningu próbnego z zawodniczką 2. ligi kobiet.</p>
       <div class="ak-przyciski"><a class="btn btn--ak" href="#zapisy">{e(cta)}</a></div>
+      <p class="ak-mikrotekst">Bezpłatnie, bez zobowiązań · oddzwonimy w ciągu 24 godzin</p>
+      {ak_zaufanie}
+      <ul class="ak-fakty">{hero_fakty}</ul>
       {f'<p class="ak-hero__tel">Wolisz porozmawiać? <a href="tel:{S.tel_link(k["telefon"])}">Zadzwoń: {e(k["telefon"])}</a></p>' if k.get("telefon") else ''}
       <p class="ak-hero__male">Na trening wystarczy strój sportowy, buty halowe i butelka wody.</p>
-      {ak_zaufanie}
     </div>
     {logo}
   </div>
@@ -1289,9 +1297,27 @@ class Budowa:
 </section>
 
 {self.ak_korzysci()}
+{self.ak_start()}
 {self.ak_cta(1)}
+{f"""
+<section class="sekcja ak-sekcja" id="trenerzy" aria-labelledby="trenerzy-tytul">
+  <div class="kontener">
+    <h2 class="ak-h2" id="trenerzy-tytul">Trenerka</h2>
+    <div class="ak-trenerzy">{trenerzy}</div>
+  </div>
+</section>""" if trenerzy else ''}
 {self.ak_dlaczego(A)}
 {sekcja_opinii}
+<section class="sekcja ak-sekcja ak-sekcja--biala" id="plan" aria-labelledby="plan-tytul">
+  <div class="kontener">
+    <h2 class="ak-h2" id="plan-tytul">Gdzie i kiedy trenujemy</h2>
+    {plan_html}
+    <p class="ak-przypis">Treningi w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Trening trwa 90 minut.
+    {f'<a href="{e(mapa)}" rel="noopener" target="_blank">Trasa na mapie →</a>' if mapa else ''}</p>
+  </div>
+</section>
+{S.faq_html(pytania_ak, "Pytania", "rodziców", "faq--akademia")}
+{self.ak_cta(3)}
 {sekcja_zapisow}
 {self.ak_wybor_klasy(A)}
 <section class="sekcja ak-sekcja" id="cennik" aria-labelledby="cennik-tytul">
@@ -1301,22 +1327,6 @@ class Budowa:
     <p class="ak-przypis">Opłata miesięczna. Pierwszy trening jest bezpłatny – po wcześniejszym zapisie.</p>
   </div>
 </section>
-{self.ak_cta(2)}
-
-<section class="sekcja ak-sekcja ak-sekcja--biala" id="plan" aria-labelledby="plan-tytul">
-  <div class="kontener">
-    <h2 class="ak-h2" id="plan-tytul">Plan treningów</h2>
-    {plan_html}
-    <p class="ak-przypis">Treningi w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Trening trwa 90 minut.</p>
-  </div>
-</section>
-{f"""
-<section class="sekcja ak-sekcja" id="trenerzy" aria-labelledby="trenerzy-tytul">
-  <div class="kontener">
-    <h2 class="ak-h2" id="trenerzy-tytul">Trenerzy</h2>
-    <div class="ak-trenerzy">{trenerzy}</div>
-  </div>
-</section>""" if trenerzy else ''}
 <section class="sekcja ak-sekcja ak-sekcja--biala" id="sciezka" aria-labelledby="sciezka-tytul">
   <div class="kontener">
     <h2 class="ak-h2" id="sciezka-tytul">Ścieżka rozwoju</h2>
@@ -1333,9 +1343,6 @@ class Budowa:
     </ol>
   </div>
 </section>
-
-{S.faq_html(pytania_ak, "Pytania", "rodziców", "faq--akademia")}
-{self.ak_cta(3)}
 
 <section class="sekcja ak-sekcja ak-sekcja--biala" id="kontakt" aria-labelledby="kontakt-tytul">
   <div class="kontener ak-kontakt">
@@ -1377,7 +1384,7 @@ class Budowa:
         cel_zapisu = (f'href="{e(A["formularz_google"])}" rel="noopener" target="_blank"'
                       if A.get("formularz_google") and not A.get("zapis_email") else 'href="#zapisy"')
         tel = (A.get("koordynator") or {}).get("telefon")
-        tresc += (f'<nav class="ak-pasek" aria-label="Szybkie zapisy"><a class="ak-pasek__zapis" {cel_zapisu}>Darmowy trening próbny</a>'
+        tresc += (f'<nav class="ak-pasek" aria-label="Szybkie zapisy"><a class="ak-pasek__zapis" {cel_zapisu}>Umów bezpłatny trening próbny</a>'
                   + (f'<a class="ak-pasek__tel" href="tel:{S.tel_link(tel)}" aria-label="Zadzwoń: {e(tel)}">'
                      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zadzwoń</a>'
                      if tel else '<a class="ak-pasek__plan" href="#plan">Plan treningów</a>')
@@ -1485,15 +1492,34 @@ class Budowa:
             ("Radzenie sobie z porażką", "Każdy mecz uczy, że po błędzie trzeba się otrząsnąć i grać dalej."),
             ("Wzór do naśladowania", "Trenerka gra w 2. lidze, a dziewczynki mogą oglądać jej mecze z trybun."),
         ]
-        html = "".join(f'<li class="ak-korzysc"><h3>{e(t)}</h3><p>{e(o)}</p></li>' for t, o in kafle)
+        duze = "".join(f'<li class="ak-korzysc ak-korzysc--duza"><h3>{e(t)}</h3><p>{e(o)}</p></li>' for t, o in kafle[:3])
+        male = "".join(f'<li class="ak-korzysc"><h3>{e(t)}</h3><p>{e(o)}</p></li>' for t, o in kafle[3:])
         return f"""
 <section class="sekcja ak-sekcja ak-sekcja--biala" id="korzysci" aria-labelledby="korzysci-tytul">
   <div class="kontener">
     <h2 class="ak-h2" id="korzysci-tytul">Co zyska Twoja córka</h2>
     <p class="ak-wstep">Siatkówka to coś więcej niż sport. Oto, co córka wyniesie z treningów.</p>
-    <ul class="ak-korzysci">{html}</ul>
+    <ul class="ak-korzysci ak-korzysci--duze">{duze}</ul>
+    <p class="ak-korzysci__a-takze">A także</p>
+    <ul class="ak-korzysci">{male}</ul>
     <p class="ak-korzysci__dopisek">Córka nie musi umieć grać. Uczymy od podstaw – od pierwszych odbić po grę w minisiatkówkę.</p>
     <div class="ak-przyciski"><a class="btn btn--ak" href="#zapisy">{e(cta)}</a></div>
+    <p class="ak-mikrotekst ak-mikrotekst--jasny">Bezpłatnie, bez zobowiązań</p>
+  </div>
+</section>"""
+
+    def ak_start(self):
+        """Pasek „Jak wygląda start” – trzy kroki z procesu zapisu opisanego już na stronie."""
+        kroki = [("Zgłoszenie", "Imię i rok urodzenia córki, Twój telefon i e-mail. Wypełnienie zajmuje 30 sekund."),
+                 ("Oddzwonimy w ciągu 24 godzin", "Zaproponujemy termin bezpłatnego treningu próbnego."),
+                 ("Przyjdźcie na trening", "Umowę podpisujemy na miejscu, w hali – dopiero wtedy, gdy córka będzie chciała trenować.")]
+        html = "".join(f'<li class="ak-start__krok"><span class="ak-start__nr">{i}</span><strong>{e(t)}</strong><span>{e(o)}</span></li>'
+                       for i, (t, o) in enumerate(kroki, 1))
+        return f"""
+<section class="sekcja ak-sekcja ak-start" id="start" aria-labelledby="start-tytul">
+  <div class="kontener">
+    <h2 class="ak-h2" id="start-tytul">Jak zacząć: trzy kroki</h2>
+    <ol class="ak-start__lista">{html}</ol>
   </div>
 </section>"""
 
@@ -1517,7 +1543,8 @@ class Budowa:
                     if tel and nr == 3 else "")
         return (f'<section class="ak-cta" aria-label="Zapis na trening próbny"><div class="kontener">'
                 f'<p class="ak-cta__tytul">{e(tytul)}</p>' + (f'<p class="ak-cta__tekst">{e(tekst)}</p>' if tekst else "") +
-                f'<div class="ak-przyciski"><a class="btn btn--ak" href="{cel}">{e(cta)}</a>{tel_html}</div></div></section>')
+                f'<div class="ak-przyciski"><a class="btn btn--ak" href="{cel}">{e(cta)}</a>{tel_html}</div>'
+                f'<p class="ak-mikrotekst">Bezpłatnie, bez zobowiązań</p></div></section>')
 
     def ak_finał(self, p=""):
         """Sekcja przed stopką – ostatnie wezwanie do zapisu."""
@@ -1556,7 +1583,7 @@ class Budowa:
   <input type="hidden" name="_next" value="{baza}akademia.html?zgloszenie=wyslane#zapisy">
   <input type="hidden" name="Skąd zgłoszenie" value="{e(zrodlo)}">
   <input type="text" name="_honey" class="ukryte" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <h3 class="ak-form__tytul">Zapisz córkę na darmowy trening próbny</h3>
+  <h3 class="ak-form__tytul">Umów bezpłatny trening próbny</h3>
   <p class="ak-form__wstep">Zostaw kontakt – zaproponujemy termin i odpowiemy na Twoje pytania. Wypełnienie zajmie 30 sekund.</p>
   <div class="ak-form__pola">
     <label class="ak-form__pole"><span>Imię córki *</span>
@@ -2212,7 +2239,8 @@ class Budowa:
         współpracy, formularz). Plus przekierowanie ze starego adresu sponsorzy.html."""
         kadra = sum(1 for z in C.KADRA if z["druzyna"] == GLOWNA)
         zapisz("biznes.html", S.strona_biznes("", self.wersja, self.partnerzy_trzy_pietra(""), self.formularz_firm("biznes"),
-                                              len(C.SPONSORZY), kadra))
+                                              len(C.SPONSORZY), kadra,
+                                              next((w["lp"] for w in self.tabela() if w.get("nasz")), None)))
         # stary adres strony dla firm → przekierowanie na biznes.html (bez wpisu w mapie strony)
         baza = C.KLUB["adres_strony"].rstrip("/") + "/"
         przekierowanie = f"""<!doctype html>
@@ -2262,8 +2290,8 @@ class Budowa:
         pyt = []
         tel = (A.get("koordynator") or {}).get("telefon")
         if A.get("zapis_email"):
-            pyt.append(("Czy pierwszy trening naprawdę jest darmowy?",
-                        "Tak, trzeba tylko wcześniej zapisać córkę. Za pierwszy trening nie płacisz i niczego nie podpisujesz. Córka sprawdza, czy siatkówka jej się podoba, "
+            pyt.append(("Czy można przyjść na bezpłatny trening próbny?",
+                        "Tak, trzeba tylko wcześniej zgłosić córkę. Za pierwszy trening nie płacisz i niczego nie podpisujesz. Córka sprawdza, czy siatkówka jej się podoba, "
                         "a Ty poznajesz trenerkę i grupę."))
             pyt.append(("Jak zapisać córkę na trening próbny?",
                         'Wypełnij krótki <a href="#zapisy">formularz na tej stronie</a>' +

@@ -2009,3 +2009,88 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .bz-ulga__wzor .bz-ulga__suma{background:var(--zolty);color:var(--granat-ciemny)}
 .bz-ulga p{margin:0 0 8px;line-height:1.5;max-width:80ch}
 .bz-ulga__uwaga{font-size:14px;color:var(--jasny-na-granacie)}
+
+/* === Akademia: nowy układ (P3) === */
+.ak-mikrotekst{margin:8px 0 0;font-size:14.5px;font-weight:700;color:#fff;opacity:.92}
+.ak-mikrotekst--jasny,.ak-cta .ak-mikrotekst{color:inherit}
+.ak-sekcja--biala .ak-mikrotekst{color:var(--ak-ciemny,#0E3C8C)}
+.ak-korzysci--duze{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ak-korzysc--duza{padding:26px 24px;background:#fff;border:2px solid #CFE0FA;border-left:8px solid var(--ak-zolty,#FFC629)}
+.ak-korzysc--duza h3{font-size:34px}
+.ak-korzysc--duza p{font-size:18px}
+.ak-korzysci__a-takze{margin:22px 0 10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#1C6FD1}
+.ak-start__lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ak-start__krok{display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:2px;align-items:start;background:#fff;border-radius:18px;padding:16px 18px;border:2px solid #CFE0FA}
+.ak-start__nr{grid-row:1 / span 2;width:44px;height:44px;border-radius:50%;background:var(--ak-ciemny,#0E3C8C);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.ak-start__krok strong{font-size:19px;color:var(--ak-ciemny,#0E3C8C)}
+.ak-start__krok span:not(.ak-start__nr){font-size:16px;line-height:1.45}
+@media (min-width:760px){.ak-start__lista{grid-template-columns:repeat(3,1fr);gap:18px}}
+.ak-zapis__punkty{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.ak-zapis__punkty li{font-size:16.5px;line-height:1.5}
+@media (max-width:759px){.ak-pasek__zapis{font-size:13.5px!important;line-height:1.15;text-align:center;letter-spacing:.02em!important}}
+.ak-hero .ak-tytul{font-size:clamp(44px,9.2vw,92px);line-height:.92;max-width:11em}
+@media (min-width:1000px){.ak-hero .ak-tytul{font-size:clamp(56px,6vw,84px)}}
+
+/* === Strona drużyny (P4) === */
+.dh{position:relative;overflow:hidden;background:var(--granat-ciemny);color:#fff;min-height:min(78vh,640px);display:flex;align-items:flex-end}
+.dh__tlo{position:absolute;inset:0}
+.dh__tlo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,63,.94) 0%,rgba(0,26,63,.72) 55%,rgba(0,26,63,.5) 100%),linear-gradient(0deg,rgba(0,26,63,.85) 0%,transparent 55%)}
+.dh__foto{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.9)}
+.dh__tresc{position:relative;padding-top:72px;padding-bottom:44px}
+.dh__etykieta{display:inline-block;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.dh__tytul{font-size:clamp(56px,11vw,128px);line-height:.88;margin:18px 0 14px;color:#fff;text-transform:uppercase}
+.dh__opis{font-size:clamp(18px,2.4vw,24px);margin:0 0 24px;max-width:30em;opacity:.95}
+.dh__cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.dh__link{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.dh-mecz{background:#fff;border-bottom:1px solid #D7E2EE}
+.dh-mecz__wnetrze{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding-top:12px;padding-bottom:12px;font-size:15px}
+.dh-mecz__etykieta{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blekit-tekst)}
+.dh-mecz__data{color:var(--granat)}
+.dh-mecz__rywal{color:#34495e}
+.dh-mecz__linki{margin-left:auto;display:flex;gap:16px}
+.dh-mecz__linki a{font-weight:700;color:var(--blekit-tekst);text-decoration:none}
+@media (max-width:720px){.dh-mecz__linki{margin-left:0}}
+.sc{background:var(--tlo-granat);color:#fff}
+.sc__nad{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--zolty);margin:0 0 6px}
+.sc__tytul{font-size:clamp(38px,6vw,64px);color:#fff;margin:0 0 26px}
+.sc__lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sc__krok{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px 20px 20px}
+.sc__krok--cel{background:var(--zolty);color:var(--granat-ciemny);border-color:var(--zolty)}
+.sc__nr{font-size:34px;font-weight:800;color:var(--zolty);line-height:1}
+.sc__krok--cel .sc__nr{color:var(--granat)}
+.sc__krok h3{font-size:30px;margin:4px 0 6px;color:inherit}
+.sc__krok p{margin:0;font-size:16.5px;line-height:1.5}
+@media (min-width:860px){.sc__lista{grid-template-columns:repeat(3,1fr);gap:18px}.sc__krok:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:28px;font-size:26px;color:var(--zolty);z-index:1}}
+.sc__dzis{margin-top:26px}
+.sc__dzis p{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:#CFE3F7}
+.sc__portrety{list-style:none;margin:0;padding:0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.sc__portrety li{flex:0 0 auto}
+.sc__portret{width:74px;height:92px;object-fit:cover;object-position:50% 12%;border-radius:12px;background:rgba(255,255,255,.1);display:block}
+.sc__cta{margin-top:26px}
+.sezon__liczby{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sezon__liczby li{background:#fff;border:1px solid #D7E2EE;border-radius:16px;padding:16px 18px}
+.sezon__liczby strong{display:block;font-size:clamp(32px,5vw,48px);line-height:1;color:var(--granat)}
+.sezon__liczby span{font-size:14px;color:#34495e}
+@media (min-width:760px){.sezon__liczby{grid-template-columns:repeat(4,1fr)}}
+.ak-baner--druzyna .ak-baner__tytul{font-size:clamp(34px,5vw,56px);line-height:.98}
+
+/* Volley & Biznes (P5): pasek zaufania, dowody, przykład współpracy */
+.bz-pasek{background:#fff;border-bottom:1px solid rgba(0,0,0,.08);padding:18px 0}
+.bz-pasek .kontener{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.bz-pasek p{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.bz-pasek__loga{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.bz-pasek__loga a,.bz-pasek__loga span{display:inline-flex}
+.bz-pasek__logo{height:34px;width:auto;max-width:120px;object-fit:contain}
+.bz-dlaczego{padding:64px 0}
+.bz-dlaczego__wstep{font-size:1.15rem;margin:0 0 28px}
+.bz-dlaczego__siatka{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.bz-dowod{border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:20px;background:#fff}
+.bz-dowod__nad{margin:0 0 6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;opacity:.65}
+.bz-dowod h3{margin:0 0 12px;font-size:1.05rem}
+.bz-dowod__liczba{margin:0}.bz-dowod__liczba strong{font-size:1.5rem;display:block}
+.bz-dowod__liczba span{font-size:.9rem;opacity:.8}
+.bz-przyklad{padding:56px 0;background:rgba(0,0,0,.03)}
+.bz-przyklad__siatka{display:grid;gap:28px;align-items:center;grid-template-columns:1fr}
+@media(min-width:800px){.bz-przyklad__siatka{grid-template-columns:1fr 1fr}}
+.bz-przyklad__foto{width:100%;height:auto;border-radius:14px;display:block}
+.bz-przyklad__liczby strong{font-weight:800}
