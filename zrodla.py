@@ -461,7 +461,7 @@ def zdjecie_wygranej(klucz, dzien_meczu, posty, konfig):
 # ---------------------------------------------------------------------
 WERSJA_API = "v26.0"
 # Linia-separator: kilka podkreśleń, kresek lub kropek
-SEPARATOR = re.compile(r"^[ \t]*[_\-–—=~.•*]{4,}[ \t]*$", re.M)
+SEPARATOR = re.compile(r"^[ \t]*[_\-–—=~.•*─━═]{4,}[ \t]*$", re.M)   # także linie z ramek: ─── ━━━ ═══
 OZNACZENIA = re.compile(r"@(obserwujący|obserwujacy|followers|highlight|wszyscy|everyone)\b", re.I)
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3\u2190-\u21FF\u2300-\u23FF]+")
 

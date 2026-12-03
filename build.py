@@ -2679,7 +2679,8 @@ Krótka wersja dla dzieci jest na stronie <a href="{p}akademia.html#ochrona">Aka
 # =====================================================================
 def newsy_z_fb(posty, kategoria):
     """Posty z FB → wpisy aktualności (tytuł, zajawka, treść, zdjęcie, link do posta)."""
-    nazwy = [s["nazwa"] for s in C.SPONSORZY.values()]
+    nazwy = [s["nazwa"] for s in C.SPONSORZY.values()] + list(getattr(C, "BYLI_SPONSORZY", [])) \
+        + list(getattr(C, "NAZWY_PARTNEROW_W_POSTACH", []))
     wynik, adresy = [], set()
     ukryte = {str(x).split("_")[-1] for x in C.POSTY_FB.get("ukryj", [])}
     for post in posty:

@@ -399,11 +399,17 @@ SPONSORZY = {
     "impression": {"nazwa": "Impression Studio Reklamy", "poziom": "partner", "logo": "sponsorzy/impression-czarne.webp", "www": "https://impression4you.pl", "prezentuje": None},
     "kriva":      {"nazwa": "Kriva HiTech Beauty", "poziom": "partner", "logo": "sponsorzy/kriva.webp", "www": "https://kriva-hitechbeauty.pl/", "prezentuje": None},
     "racbus":     {"nazwa": "Racbus", "poziom": "partner", "logo": "sponsorzy/racbus.webp", "www": "https://racbus.pl", "prezentuje": None},
-    "zdrofit":    {"nazwa": "Zdrofit", "poziom": "partner", "logo": "sponsorzy/zdrofit.webp", "www": "https://zdrofit.pl", "prezentuje": None},
     "sp3":        {"nazwa": "SP nr 3 im. Karola Wojtyły w Kobyłce", "poziom": "partner", "logo": "sponsorzy/sp3.webp", "www": "https://sp3kobylka.pl", "prezentuje": None},
     "osir":       {"nazwa": "OSiR „Wicher” w Kobyłce", "poziom": "partner", "logo": "sponsorzy/osir.webp", "www": "https://www.facebook.com/p/OSiR-Wicher-w-Koby%C5%82ce-61577562620462/", "prezentuje": None},
     "osp":        {"nazwa": "OSP Kobyłka", "poziom": "partner", "logo": "sponsorzy/osp.webp", "www": "https://www.facebook.com/ospkobylka", "prezentuje": None},
 }
+
+# Byli sponsorzy – nie pokazują się nigdzie na stronie; nazwy służą tylko do wycinania
+# starych list sponsorów z postów FB przeniesionych do aktualności.
+BYLI_SPONSORZY = ["Fitness Klub ZDROFIT", "Zdrofit"]
+# Inne zapisy nazw partnerów, jakie pojawiają się w postach FB (pomagają wyciąć listę sponsorów bez kreski)
+NAZWY_PARTNEROW_W_POSTACH = ["Fizjoterapia i Kosmetologia", "Salon Okien i Drzwi", "Transport Osobowy",
+                             "Studio Reklamy", "OSiR Wicher w Kobyłce", "Radio FAMA Wołomin 94,7 FM", "PIT-RADWAR S.A."]
 
 # Licznik wyświetleń w stopce (darmowy serwis Abacus, bez konta i bez cookies).
 #   wlaczony: False – licznik znika ze strony.
