@@ -200,8 +200,8 @@ def licznik_html():
             f'{f" data-zapas={zapas}" if zapas else ""} hidden title="Wejścia na stronę w tym miesiącu">'
             f'<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" '
             f'd="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>'
-            f'<span data-wyswietlenia-liczba>{f"{zapas:,}".replace(",", " ") if zapas else ""}</span>'
-            f'<span class="licznik-wysw__mies" data-wyswietlenia-mies> wejść w {nazwa}</span></span>')
+            # licznik jest „cichy” (liczy tylko do statystyk) – bez tekstu w HTML, żeby Google i czytniki go nie widziały
+            f'<span data-wyswietlenia-liczba></span><span class="licznik-wysw__mies" data-wyswietlenia-mies></span></span>')
 
 
 WSTEP_WOLNY_HTML = ('<span class="hero__wstep"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" '

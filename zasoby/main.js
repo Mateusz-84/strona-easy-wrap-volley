@@ -216,7 +216,7 @@ window.vkLicznik = (function () {
     var zapas = wysw.dataset.zapasMies === miesL ? (+wysw.dataset.zapas || 0) : 0;
     if (wysw.dataset.zapasMies !== miesL || 'cichy' in wysw.dataset) wysw.hidden = true;   // nowy miesiąc – stara liczba nieaktualna
     var opisM = wysw.querySelector('[data-wyswietlenia-mies]');
-    if (opisM) opisM.textContent = ' wejść w ' + nazwyM[dzis.getMonth()];
+    if (opisM && !('cichy' in wysw.dataset)) opisM.textContent = ' wejść w ' + nazwyM[dzis.getMonth()];
     // Jedno wejście = jedna wizyta: liczymy tylko pierwszą stronę w danej karcie przeglądarki.
     // Odświeżenie (F5) i przechodzenie po podstronach już nie dolicza – wcześniej każde odświeżenie
     // podbijało licznik, więc liczba „skakała”.
@@ -232,8 +232,9 @@ window.vkLicznik = (function () {
     var pokazLiczbe = function (n) {
       if (!(n >= 1)) return;
       try { localStorage.setItem(kluczMax, String(n)); } catch (e) {}
+      if ('cichy' in wysw.dataset) return;   // licznik ukryty – liczy tylko do statystyk
       wysw.querySelector('[data-wyswietlenia-liczba]').textContent = n.toLocaleString('pl-PL');
-      if (!('cichy' in wysw.dataset)) wysw.hidden = false;   // licznik ukryty – liczy tylko do statystyk
+      wysw.hidden = false;   // licznik ukryty – liczy tylko do statystyk
     };
     pokazLiczbe(Math.max(zapas, pamiec));
     window.vkLicznik((wewnetrzne ? 'get/' : 'hit/') + wysw.dataset.wyswietlenia + '-' + miesL)

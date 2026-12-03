@@ -238,7 +238,8 @@ def dane_strukturalne(sciezka):
             "address": adres, "location": hala, "email": C.KLUB.get("email"), "foundingDate": "2021",
             "areaServed": ["Kobyłka", "Wołomin", "Marki", "Zielonka", "Radzymin", "powiat wołomiński"],
             "sameAs": [x for x in [C.KLUB.get("facebook"), C.KLUB.get("instagram"), C.KLUB.get("youtube"),
-                                   C.KLUB.get("volleybox")] if x]}
+                                   C.KLUB.get("volleybox"), C.HALA_DOMOWA.get("mapa")] if x],
+            "hasMap": C.HALA_DOMOWA.get("mapa")}
     if sciezka in ("index.html", "biznes.html"):
         klub["@type"] = ["SportsOrganization", "SportsClub"]          # SportsClub = rodzaj LocalBusiness
         klub["telephone"] = S.tel_link(C.KLUB["telefon"]) if C.KLUB.get("telefon") else None
@@ -266,7 +267,7 @@ def dane_strukturalne(sciezka):
                  "keywords": "siatkówka w Kobyłce dla dzieci, siatkówka dla dzieci, siatkówka dla dziewczynek, treningi siatkówki dla dzieci Kobyłka, "
                              "zajęcia sportowe dla dzieci Kobyłka, Wołomin, Marki, Zielonka",
                  "parentOrganization": {"@type": "SportsOrganization", "name": C.KLUB["nazwa_prawna"] + " Kobyłka", "url": baza},
-                 "sameAs": [x for x in [A.get("facebook")] if x],
+                 "sameAs": [x for x in [A.get("facebook"), C.HALA_DOMOWA.get("mapa")] if x],
                  "member": [{"@type": "Person", "name": f'{t["imie"]} {t["nazwisko"]}', "jobTitle": t.get("rola") or "Trener"}
                             for t in A.get("trenerzy", [])] or None,
                  "makesOffer": [{"@type": "Offer", "name": "Siatkówka w Kobyłce dla dzieci (dziewczęta) – " + c["co"],
@@ -2298,7 +2299,7 @@ class Budowa:
                         (f' albo zadzwoń pod <a href="tel:{S.tel_link(tel)}">{e(tel)}</a>' if tel else "") +
                         ". Oddzwonimy lub odpiszemy w ciągu 24 godzin i zaproponujemy termin."))
             pyt.append(("Jak wyglądają składki i zniżki dla rodzeństwa?",
-                        "Składka jest miesięczna: " + "; ".join(f"{e(c['co'])} – {e(c['cena'])}" for c in A.get("cennik", [])) +
+                        "Składka jest miesięczna: " + "; ".join(f"{e(c['co'])} – {e(c['cena'])}" for c in A.get("cennik", [])).rstrip(".") +
                         ". Pierwszy trening jest bezpłatny. O warunki dla rodzeństwa zapytaj" +
                         (f' pod numerem <a href="tel:{S.tel_link(tel)}">{e(tel)}</a>.' if tel else " koordynatora Akademii.")))
             pyt.append(("Co, jeśli córce się nie spodoba?",
@@ -2348,7 +2349,7 @@ class Budowa:
                         f'Zajęcia prowadzi {osoby}' +
                         (" – rozgrywająca drużyny Easy Wrap Volley Kobyłka, która gra w 2. lidze kobiet."
                          if len(A["trenerzy"]) == 1 and S.zawodniczka_po_nazwisku(f'{t0["imie"]} {t0["nazwisko"]}') else ".") +
-                        ' Więcej w sekcji <a href="#trenerzy">Trenerzy</a>.'))
+                        ' Więcej w sekcji <a href="#trenerzy">Trenerka</a>.'))
         mail = (A.get("koordynator") or {}).get("email") or C.KLUB["email"]
         if A.get("zapis_email"):
             pass                                  # „Jak zapisać córkę na trening próbny?” jest na górze listy
