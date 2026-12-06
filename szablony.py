@@ -946,6 +946,21 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
     pasek_zaufania = (f'<section class="bz-pasek" aria-label="Partnerzy klubu"><div class="kontener"><p>Współpracują z nami</p>'
                       f'<div class="bz-pasek__loga">{loga_pasek}</div></div></section>') if loga_pasek else ""
 
+    # --- Partner meczu (cena i korzyści; cel przycisku ze strony głównej) ---
+    PM = getattr(C, "PARTNER_MECZU", None) or {}
+    partner_meczu = ""
+    if PM.get("korzysci"):
+        lista_pm = "".join(f'<li><strong>{e(t)}</strong><span>{e(o)}</span></li>' for t, o in PM["korzysci"])
+        cena_pm = (f'<p class="bz-pm__cena"><strong>{e(PM["cena"])}</strong> {e(PM.get("za", ""))}</p>' if PM.get("cena") else "")
+        partner_meczu = f"""<section class="bz-pm" id="partner-meczu" aria-labelledby="bz-pm-h"><div class="kontener bz-pm__siatka">
+  <div><p class="gl-nad gl-nad--ciemny">Partner meczu</p>
+    <h2 class="gl-h2" id="bz-pm-h">Dołącz do nas jako partner meczu</h2>
+    <p class="bz-pm__wstep">Jeden mecz domowy Easy Wrap Volley Kobyłka w 2. lidze kobiet – prezentowany przez Twoją firmę.</p>
+    {cena_pm}
+    <a class="btn btn--zolty" href="#wspolpraca" data-cel-akcji="partner-meczu">Zostań partnerem meczu</a></div>
+  <ul class="bz-pm__lista">{lista_pm}</ul>
+</div></section>"""
+
     # --- Dlaczego firmy współpracują: sześć dowodów, każdy z faktem sprawdzalnym w danych klubu ---
     n_form = len(getattr(C, "PROMOCJA", []))
     dowody = [
@@ -1056,6 +1071,7 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
 <main id="tresc">
 {hero}
 {pasek_zaufania}
+{partner_meczu}
 {zasiegi}
 {dlaczego}
 {promocja}
@@ -1734,3 +1750,42 @@ def sciezka_druzyny(p, kadra, wiersz):
     <a class="btn btn--zolty sc__cta" href="{p}akademia.html#zapisy">Zacznij od pierwszego treningu →</a>
   </div>
 </section>"""
+
+
+def strona_podstawowa(p, wersja):
+    """volleykobylka.pl – podstawowy układ: dwa pola (Easy Wrap Volley – 2. liga | Akademia Siatkówki Volley),
+    przycisk zapisu na trening próbny w Akademii i przycisk „partner meczu” na środku."""
+    A = C.AKADEMIA
+    logo_ak = (f'<img class="wybor__logo wybor__logo--okragle" src="{p}img/{e(A["logo"])}" alt="" width="220" height="220">'
+               if jest_plik(A.get("logo")) else "")
+    logo_dr = (f'<img class="wybor__logo" src="{p}img/{e(C.KLUB["herb"])}" alt="" height="220">'
+               if jest_plik(C.KLUB["herb"]) else herb_nasz_svg("wybor__logo"))
+    rok = date.today().year
+    return f"""{glowa("Volley Kobyłka – 2. liga kobiet i Akademia Siatkówki dla dzieci",
+                 "Volley Kobyłka: Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki dla dziewczynek z klas 3–6 "
+                 "(bezpłatny trening próbny). Hala przy PSP nr 3, ul. Załuskiego 57.", p, wersja)}
+<body class="strefa-wybor">
+<a class="przeskocz" href="#tresc">Przejdź do treści</a>
+<main class="wybor wybor--podstawowa" id="tresc">
+  <h1 class="ukryte">Volley Kobyłka – Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki Volley</h1>
+  <div class="wybor__pole wybor__pole--druzyna">
+    {logo_dr}
+    <a class="wybor__link" href="{p}{START_DRUZYNY}"><span class="wybor__nazwa">Easy Wrap Volley<small>Kobyłka</small></span></a>
+    <span class="wybor__opis">2. liga siatkówki kobiet</span>
+    <span class="wybor__strzalka" aria-hidden="true">→</span>
+  </div>
+  <div class="wybor__pole wybor__pole--akademia">
+    {logo_ak}
+    <a class="wybor__link" href="{p}akademia.html"><span class="wybor__nazwa">Akademia Siatkówki<small>Volley</small></span></a>
+    <span class="wybor__opis">Siatkówka w Kobyłce dla dzieci</span>
+    <a class="btn btn--zolty wybor__cta" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-zapis">Zapisz córkę na darmowy trening próbny →</a>
+  </div>
+  <a class="btn btn--bialy wybor__partner" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">Dołącz do nas jako partner meczu →</a>
+  <p class="wybor__seo">Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze
+    oraz Akademia Siatkówki Volley – treningi siatkówki dla dzieci (dziewczęta z klas 3–6). Mecze i treningi odbywają się w hali
+    przy PSP nr 3 w Kobyłce, ul. Załuskiego 57 (blisko Wołomina, Marek, Zielonki i Radzymina).</p>
+  <p class="wybor__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}<a href="{p}kontakt.html">Kontakt</a><a href="{p}polityka-prywatnosci.html">Polityka prywatności</a></p>
+</main>
+</body>
+</html>
+"""

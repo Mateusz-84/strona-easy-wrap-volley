@@ -2094,3 +2094,37 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 @media(min-width:800px){.bz-przyklad__siatka{grid-template-columns:1fr 1fr}}
 .bz-przyklad__foto{width:100%;height:auto;border-radius:14px;display:block}
 .bz-przyklad__liczby strong{font-weight:800}
+
+/* Strona główna – podstawowy układ z przyciskami (zapis do Akademii, partner meczu) */
+.wybor--podstawowa{position:relative}
+.wybor--podstawowa .wybor__pole{cursor:pointer}
+.wybor__link{color:inherit;text-decoration:none}
+.wybor__link::after{content:"";position:absolute;inset:0;z-index:0}
+.wybor__link:focus-visible{outline:none}
+.wybor__pole:has(.wybor__link:focus-visible){outline:3px solid #FFD65A;outline-offset:-6px}
+.wybor__pole:hover .wybor__strzalka{background:#fff;color:var(--granat);transform:translateX(4px)}
+.wybor__pole:hover .wybor__logo{transform:scale(1.06) rotate(-2deg)}
+.wybor__cta{position:relative;z-index:1;margin-top:8px;font-size:16px;padding:14px 22px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.wybor__partner{position:relative;z-index:2;justify-self:center;align-self:center;margin:-26px auto;max-width:calc(100% - 32px);text-align:center;
+  font-size:15px;padding:14px 22px;box-shadow:0 12px 30px rgba(0,0,0,.35);border:2px solid #FFD65A}
+@media (min-width:760px){
+  .wybor--podstawowa .wybor__pole{padding-bottom:110px}
+  .wybor__partner{position:absolute;left:50%;bottom:calc(var(--dol-wybor,96px) + 28px);transform:translateX(-50%);margin:0;white-space:nowrap}
+}
+@media (max-width:759px){
+  .wybor--podstawowa{grid-template-rows:auto auto auto auto auto}
+  .wybor__partner{grid-row:2;margin:-24px auto;}
+  .wybor--podstawowa .wybor__pole--akademia{grid-row:3;padding-top:52px}
+  .wybor--podstawowa .wybor__pole--druzyna{grid-row:1;padding-bottom:52px}
+}
+
+/* biznes.html – Partner meczu */
+.bz-pm{padding:56px 0;background:#FFF8E1}
+.bz-pm__siatka{display:grid;gap:28px;align-items:start;grid-template-columns:1fr}
+@media(min-width:860px){.bz-pm__siatka{grid-template-columns:1fr 1.1fr}}
+.bz-pm__wstep{font-size:1.1rem}
+.bz-pm__cena{margin:8px 0 20px;font-size:1rem}.bz-pm__cena strong{font-size:2.2rem;font-weight:900;margin-right:6px}
+.bz-pm__lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.bz-pm__lista li{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid rgba(0,0,0,.08);display:grid;gap:4px}
+.bz-pm__lista strong{font-size:1.05rem}
+@media (max-width:759px){.wybor__cta{font-size:14px;padding:13px 18px;letter-spacing:.02em}.wybor__partner{font-size:14px;padding:13px 18px}}

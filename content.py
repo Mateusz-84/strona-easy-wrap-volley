@@ -531,6 +531,18 @@ KROKI_WSPOLPRACY = [
 OPINIE_PARTNEROW = [
 ]
 
+# Pakiet „Partner meczu” – jeden mecz domowy. Pokazywany na biznes.html#partner-meczu (przycisk na stronie głównej).
+PARTNER_MECZU = {
+    "cena": "1 500 zł",
+    "za": "za jeden mecz domowy",
+    "korzysci": [
+        ("„Mecz prezentuje…”", "Nazwa Twojej firmy w zapowiedzi meczu, w hali i na grafikach meczowych."),
+        ("Logo na telebimie", "Plansza Twojej firmy na ekranie w hali przez cały mecz."),
+        ("Nagroda MVP meczu", "Twoja firma wręcza nagrodę najlepszej zawodniczce meczu, a my publikujemy zdjęcie i post."),
+        ("Posty na Facebooku i Instagramie", "Oznaczenie firmy w zapowiedzi i w relacji z meczu."),
+    ],
+}
+
 # Analityka (GA4, Meta Pixel). None = wyłączone. Skrypty ładują się dopiero po zgodzie odwiedzającego (baner cookies).
 ANALITYKA = {
     "ga4": None,          # np. "G-XXXXXXXXXX"

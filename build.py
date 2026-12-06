@@ -2053,8 +2053,8 @@ class Budowa:
         liga = {"miejsce": w.get("lp") if w else None, "mecze": w.get("mecze") if w else None,
                 "pkt": w.get("pkt") if w else None, "stan": stan,
                 "kadra": sum(1 for z in C.KADRA if z["druzyna"] == GLOWNA)}
-        zapisz("index.html", S.strona_glowna_c("", self.wersja, liga, self.partnerzy_trzy_pietra(""),
-                                               self.formularz_firm("glowna"), self.newsy[:3]))
+        # Strona główna: podstawowy układ (2. liga | Akademia). Wariant C (strona_glowna_c) zostaje w szablonach.
+        zapisz("index.html", S.strona_podstawowa("", self.wersja))
 
     # --- POZNAJ MNIE (strona każdej zawodniczki z odpowiedziami na pytania) ---------
     def ciekawostka(self, p, kadra):
