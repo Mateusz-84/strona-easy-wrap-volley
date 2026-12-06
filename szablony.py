@@ -1703,28 +1703,35 @@ APLIKACJA_HTML = (
 # Strona drużyny (P4): hero z nazwą drużyny, pasek meczu, ścieżka, sezon
 # ---------------------------------------------------------------------
 def pasek_meczu(p, m):
-    """Jedna linia pod hero: najbliższy mecz (bez odliczania)."""
+    """Pasek pod hero: najbliższy mecz – kiedy, kto z kim, gdzie i dwa przyciski. Gospodarz zawsze pierwszy."""
     if not m:
         return ""
     gosp, gosc = m["strony"]
-    rywal = gosc if m["u_siebie"] else gosp
-    nazwa_r = (rywal or {}).get("nazwa") or ""
     d = m["data"]
-    godz = f', {e(m["godzina"])}' if m.get("godzina") else ""
+    kiedy = f'{DNI[d.weekday()]}, {data_pl(d, False)}' + (f' · {m["godzina"]}' if m.get("godzina") else "")
     miejsce = skrot_hali(m.get("hala")) or ("" if not m["u_siebie"] else C.HALA_DOMOWA["nazwa"])
     adres = m.get("adres") or ("" if not m["u_siebie"] else C.HALA_DOMOWA["adres"])
+    gdzie = " · ".join(x for x in [miejsce, adres] if x)
     mapa = ("https://www.google.com/maps/search/?api=1&query=" + "+".join(adres.split())) if adres else None
     linki = ""
     if mapa:
-        linki += f'<a href="{e(mapa)}" rel="noopener">Dojazd ↗</a>'
+        linki += f'<a class="dh-mecz__btn" href="{e(mapa)}" rel="noopener" target="_blank">Dojazd ↗</a>'
     if C.KLUB.get("wyniki_na_zywo"):
-        linki += f'<a href="{e(C.KLUB["wyniki_na_zywo"])}" target="_blank" rel="noopener">Wynik na żywo ↗</a>'
+        linki += (f'<a class="dh-mecz__btn dh-mecz__btn--glowny" href="{e(C.KLUB["wyniki_na_zywo"])}" target="_blank" '
+                  f'rel="noopener">Wynik na żywo ↗</a>')
+    druzyna = lambda t: (f'<span class="dh-mecz__druzyna" title="{e(t["nazwa"])}">{herb(p, t, "dh-mecz__herb")}'
+                         f'<strong>{e(t.get("krotko") or t["nazwa"])}</strong></span>') if t else ""
     return f"""
 <div class="dh-mecz" aria-label="Najbliższy mecz"><div class="kontener dh-mecz__wnetrze">
-  <span class="dh-mecz__etykieta">Najbliższy mecz</span>
-  <strong class="dh-mecz__data">{e(data_pl(d, False))}{godz}</strong>
-  <span class="dh-mecz__rywal">{e(nazwa_r)} · {'u siebie' if m['u_siebie'] else 'wyjazd'}{', ' + e(miejsce) if miejsce else ''}</span>
-  <span class="dh-mecz__linki">{linki}</span>
+  <div class="dh-mecz__kiedy">
+    <span class="dh-mecz__etykieta">Najbliższy mecz<span class="dh-mecz__znacznik{' dh-mecz__znacznik--dom' if m['u_siebie'] else ''}">{'U siebie' if m['u_siebie'] else 'Wyjazd'}</span></span>
+    <strong class="dh-mecz__data">{e(kiedy)}</strong>
+  </div>
+  <div class="dh-mecz__mecz">
+    <span class="dh-mecz__druzyny">{druzyna(gosp)}<span class="dh-mecz__vs" aria-label="przeciwko">–</span>{druzyna(gosc)}</span>
+    {f'<span class="dh-mecz__miejsce">{e(gdzie)}</span>' if gdzie else ''}
+  </div>
+  {f'<div class="dh-mecz__linki">{linki}</div>' if linki else ''}
 </div></div>"""
 
 
