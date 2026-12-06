@@ -1,4 +1,3 @@
-import json
 # =====================================================================
 #  SZABLONY.PY – WYGLĄD ELEMENTÓW STRONY (HTML)
 # ---------------------------------------------------------------------
@@ -12,6 +11,7 @@ import json
 #  linki do CSS, zdjęć i innych stron działają z każdego miejsca.
 # =====================================================================
 
+import json
 import re
 import os
 from datetime import date, datetime, timedelta, timezone
@@ -1790,10 +1790,14 @@ def strona_podstawowa(p, wersja, mecz_partnera=None, lider=False):
     kogo = "do lidera" if lider else "do nas"
     tekst_partnera = (f'<span class="wybor__partner-glowny">Dołącz {kogo} jako partner meczu →</span>'
                       + (f'<span class="wybor__partner-mecz">z {e(mp["krotko"])} · {e(mp["dzien"].lower())}, {e(mp["data"])}</span>' if mp else ""))
+    witryna = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Volley Kobyłka",
+                          "alternateName": ["KS Volley Kobyłka", C.KLUB["nazwa_prawna"], "Easy Wrap Volley Kobyłka"],
+                          "url": C.KLUB["adres_strony"].rstrip("/") + "/", "inLanguage": "pl-PL"}, ensure_ascii=False)
     return f"""{glowa("Volley Kobyłka – 2. liga kobiet i Akademia Siatkówki dla dzieci",
                  "Volley Kobyłka: Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki dla dziewczynek z klas 3–6 "
                  "– bezpłatny trening próbny. Hala przy PSP nr 3 w Kobyłce.", p, wersja)}
 <body class="strefa-wybor">
+<script type="application/ld+json">{witryna}</script>
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
 <main class="wybor wybor--podstawowa" id="tresc">
   <h1 class="ukryte">Volley Kobyłka – Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki Volley</h1>

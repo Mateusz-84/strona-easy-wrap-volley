@@ -1627,7 +1627,7 @@ class Budowa:
         tytul, tekst = teksty[nr]
         tel_html = (f'<a class="btn btn--obrys btn--jasny" href="tel:{S.tel_link(tel)}">Zadzwoń: {e(tel)}</a>'
                     if tel and nr == 3 else "")
-        return (f'<section class="ak-cta" aria-label="Zapis na trening próbny"><div class="kontener">'
+        return (f'<section class="ak-cta" aria-label="Zapis na trening próbny ({nr})"><div class="kontener">'
                 f'<p class="ak-cta__tytul">{e(tytul)}</p>' + (f'<p class="ak-cta__tekst">{e(tekst)}</p>' if tekst else "") +
                 f'<div class="ak-przyciski"><a class="btn btn--ak" href="{cel}">{e(cta)}</a>{tel_html}</div>'
                 f'<p class="ak-mikrotekst">Bezpłatnie, bez zobowiązań</p></div></section>')

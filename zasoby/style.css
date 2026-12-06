@@ -28,8 +28,8 @@
   --tekst-szary:#4A5A70;
   --linia:#D9E0EA;
   --jasny-na-granacie:#BFD3EA;
-  --font-naglowki:"Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  --font-tresc:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-naglowki:"Bebas Neue", Impact, "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --font-tresc:"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
   --szerokosc:1240px;
   /* ZAOKRĄGLENIA – zmień liczby, a zmieni się cała strona */
   --r-s:10px;               /* małe: chipy setów, pola, dni kalendarza */
@@ -2192,3 +2192,17 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 /* Akademia: tekst w białej karcie formularza na granatowym tle */
 .ak-sekcja--zapis .ak-form{color:var(--tekst,#13213C)}
 .ak-sekcja--zapis .ak-form label,.ak-sekcja--zapis .ak-form legend,.ak-sekcja--zapis .ak-form p{color:var(--tekst,#13213C)}
+
+/* Audyt UX: cele dotyku w stopce strony głównej, czytelne lata w profilach, zwarte logotypy na telefonie */
+.wybor--podstawowa .wybor__dol a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.zawodniczka__kluby li span{font-size:max(12px,.82em)}
+.dh-mecz__linki a{display:inline-flex;align-items:center;min-height:40px}
+.dh__link{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:719px){
+  .sponsorzy .loga--partner{grid-template-columns:repeat(3,1fr);gap:8px}
+  .sponsorzy .loga--partner .logo-sp{min-height:72px;padding:10px}
+  .sponsorzy .loga--partner .logo-sp__img{max-height:44px;max-width:82%}
+  .sponsorzy .loga--tytularny .logo-sp{min-height:120px}
+  .sponsorzy .loga--strategiczny .logo-sp{min-height:84px}
+}
+.zawodniczka__poznaj{padding:12px 0 10px;margin-top:0}
