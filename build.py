@@ -1401,9 +1401,10 @@ class Budowa:
     {plan_html}
     <p class="ak-przypis">Treningi w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Trening trwa 90 minut.
     {f'<a href="{e(mapa)}" rel="noopener" target="_blank">Trasa na mapie →</a>' if mapa else ''}</p>
+    <div class="ak-plan__dojazd">{self.ak_dojazd()}</div>
   </div>
 </section>
-{S.faq_html(pytania_ak, "Pytania", "rodziców", "faq--akademia")}
+{S.faq_html(pytania_ak, "Pytania", "rodziców", "faq--akademia", widoczne=8)}
 {self.ak_cta(3)}
 {self.ak_wybor_klasy(A)}
 <section class="sekcja ak-sekcja" id="cennik" aria-labelledby="cennik-tytul">
@@ -1413,42 +1414,6 @@ class Budowa:
     <p class="ak-przypis">Opłata miesięczna. Pierwszy trening jest bezpłatny – po wcześniejszym zapisie.</p>
   </div>
 </section>
-<section class="sekcja ak-sekcja ak-sekcja--biala" id="sciezka" aria-labelledby="sciezka-tytul">
-  <div class="kontener">
-    <h2 class="ak-h2" id="sciezka-tytul">Ścieżka rozwoju</h2>
-    <p class="ak-wstep">Od pierwszego odbicia do meczu ligowego – w jednym klubie, w Kobyłce.</p>
-    <ol class="ak-sciezka">
-      <li><span class="ak-sciezka__nr">1</span><h3>Pierwsze odbicia</h3>
-        <p>Nauka podstaw przez zabawę: odbicia, ruch na boisku i współpraca w drużynie. Zaczynamy od zera – wystarczą chęci.</p></li>
-      <li><span class="ak-sciezka__nr">2</span><h3>Minisiatkówka</h3>
-        <p>Gra w mniejszych składach na małym boisku. Więcej kontaktów z piłką, pierwsze mecze i pierwsza drużynowa radość.</p></li>
-      <li class="ak-sciezka__cel"><span class="ak-sciezka__nr">3</span><h3>2. liga kobiet</h3>
-        <p>Na końcu drogi czeka pierwsza drużyna klubu – {e(C.KLUB['nazwa'])}. Zajęcia Akademii prowadzi jej zawodniczka,
-        więc dziewczynki na co dzień widzą, dokąd mogą dojść.</p>
-        <a class="ak-sciezka__link" href="{S.START_DRUZYNY}">Poznaj drużynę →</a></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sekcja ak-sekcja ak-sekcja--biala" id="kontakt" aria-labelledby="kontakt-tytul">
-  <div class="kontener ak-kontakt">
-    <div>
-      <h2 class="ak-h2" id="kontakt-tytul">Kontakt</h2>
-      <p class="ak-rola">{e(k.get('rola') or 'Koordynator Akademii')}</p>
-      {kontakt}
-      <p class="ak-kontakt__tekst">Masz pytanie o zajęcia, wolne miejsca albo trening próbny? {'Zadzwoń, napisz e-mail' if k.get('telefon') else 'Napisz e-mail'}
-      albo wiadomość prywatną na Facebooku Akademii.</p>
-      <div class="ak-przyciski">{f'<a class="btn btn--ak" href="tel:{S.tel_link(k["telefon"])}">Zadzwoń →</a>' if k.get('telefon') else ''}{f'<a class="btn btn--obrys" href="mailto:{e(mail)}?subject={quote("Pytanie o Akademię Siatkówki Volley")}">Napisz e-mail</a>' if mail else ''}{fb}</div>
-    </div>
-    <div class="ak-karta">
-      <h3>Gdzie trenujemy</h3>
-      <p>Hala przy PSP nr 3 w Kobyłce<br>ul. Załuskiego 57, 05-230 Kobyłka</p>
-      {f'<a class="btn btn--ak" href="{e(mapa)}" rel="noopener" target="_blank">Pokaż na mapie →</a>' if mapa else ''}
-      {self.ak_dojazd()}
-    </div>
-  </div>
-</section>
-
 <section class="sekcja sekcja--ochrona" id="ochrona" aria-labelledby="ochrona-tytul">
   <div class="kontener ochrona">
     <div class="ochrona__ikona" aria-hidden="true">

@@ -505,7 +505,7 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
 {tresc}
 </main>
 {f'<div class="ak-pasek" data-ak-pasek><a class="ak-pasek__tel" href="tel:{tel_link(k["telefon"])}">Zadzwoń</a><a class="ak-pasek__zapis" href="{k_}#zapisy">Umów bezpłatny trening próbny</a></div>' if k.get("telefon") else ""}
-<footer class="stopka stopka--akademia">
+<footer class="stopka stopka--akademia" id="kontakt">
   <div class="kontener">
     <div class="stopka__kolumny">
       <div><h2>{e(A['nazwa'])}</h2><p>Hala przy PSP nr 3 w Kobyłce<br>ul. Załuskiego 57, 05-230 Kobyłka</p></div>
@@ -944,7 +944,7 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
             continue
         loga_pasek += (f'<a href="{e(sp["www"])}" target="_blank" rel="noopener" title="{e(sp["nazwa"])}">{w}</a>' if sp.get("www")
                        else f'<span title="{e(sp["nazwa"])}">{w}</span>')
-    pasek_zaufania = (f'<section class="bz-pasek" aria-label="Partnerzy klubu"><div class="kontener"><p>Współpracują z nami</p>'
+    pasek_zaufania = (f'<section class="bz-pasek" id="partnerzy" aria-label="Partnerzy klubu"><div class="kontener"><p>Współpracują z nami</p>'
                       f'<div class="bz-pasek__loga">{loga_pasek}</div></div></section>') if loga_pasek else ""
 
     # --- Partner meczu (cena i korzyści; cel przycisku ze strony głównej) ---
@@ -1091,7 +1091,6 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
 {zasiegi}
 {dlaczego}
 {promocja}
-{partnerzy_html}
 {przyklad}
 {poziomy_html}
 {ulga_html}
@@ -1583,11 +1582,17 @@ def podlinkuj_zawodniczki(p, html):
     return html
 
 
-def faq_html(pytania, tytul_a="Najczęstsze", tytul_b="pytania", klasa=""):
+def faq_html(pytania, tytul_a="Najczęstsze", tytul_b="pytania", klasa="", widoczne=None):
+    """widoczne=N: pierwsze N pytań od razu, reszta zwinięta pod „Więcej pytań” (krótsza strona, treść dalej dla Google)."""
     if not pytania:
         return ""
-    pozycje = "".join(f'<details class="faq__poz"><summary>{e(q)}</summary><div class="faq__odp">{a}</div></details>'
-                      for q, a in pytania)
+    poz = lambda lista: "".join(f'<details class="faq__poz"><summary>{e(q)}</summary><div class="faq__odp">{a}</div></details>'
+                                for q, a in lista)
+    if widoczne and len(pytania) > widoczne + 2:
+        pozycje = (poz(pytania[:widoczne]) + f'<details class="faq__wiecej"><summary>Więcej pytań ({len(pytania) - widoczne})</summary>'
+                   f'<div class="faq__lista">{poz(pytania[widoczne:])}</div></details>')
+    else:
+        pozycje = poz(pytania)
     return f"""
 <section class="sekcja faq {klasa}" aria-labelledby="faq-tytul"><div class="kontener">
   <h2 class="sekcja__tytul" id="faq-tytul">{e(tytul_a)} <span>{e(tytul_b)}</span></h2>

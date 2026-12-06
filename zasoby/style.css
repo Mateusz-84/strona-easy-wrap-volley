@@ -2206,3 +2206,11 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
   .sponsorzy .loga--strategiczny .logo-sp{min-height:84px}
 }
 .zawodniczka__poznaj{padding:12px 0 10px;margin-top:0}
+/* Akademia: krótsze FAQ i dojazd w sekcji planu */
+.faq__wiecej{margin-top:4px}
+.faq__wiecej > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;margin:10px 0 4px;
+  border-radius:999px;border:2px solid currentColor;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.faq__wiecej > summary::-webkit-details-marker{display:none}
+.faq__wiecej > summary::after{content:"+";font-size:20px;line-height:1}
+.faq__wiecej[open] > summary::after{content:"–"}
+.ak-plan__dojazd{margin-top:26px}
