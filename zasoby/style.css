@@ -2244,3 +2244,4 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
   .dh-mecz__linki{margin-left:0}
   .dh-mecz__linki .dh-mecz__linki .dh-mecz__btn{flex:1 1 0}
 }
+.przed + .sponsorzy{margin-top:24px}

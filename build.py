@@ -787,6 +787,7 @@ class Budowa:
 {S.okienko_zapowiedzi(p, self.zapowiedz, C.ZAPOWIEDZ, self.najblizszy)}
 {S.hero_druzyny(p, self.najblizszy)}
 {self.wydarzenia_ld(tylko_najblizszy=True)}
+{self.przed_meczem(p)}
 {sponsorzy}
 
 <section class="sekcja sekcja--biala" id="sklad" aria-labelledby="kadra-tytul">
@@ -805,7 +806,6 @@ class Budowa:
     {sezon}
   </div>
 </section>
-{self.przed_meczem(p)}
 <section class="sekcja" aria-labelledby="mecze-tytul">
   <div class="kontener" data-filtrowanie>
     {S.naglowek_sekcji('Mecze', 'i wyniki', p + 'terminarz.html', 'Pełny terminarz', id_='mecze-tytul')}
