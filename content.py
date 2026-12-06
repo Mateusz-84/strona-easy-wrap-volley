@@ -534,10 +534,10 @@ OPINIE_PARTNEROW = [
 # Pakiet „Partner meczu” – jeden mecz domowy. Pokazywany na biznes.html#partner-meczu (przycisk na stronie głównej).
 PARTNER_MECZU = {
     "cena": "1 500 zł",
-    "za": "za jeden mecz domowy",
+    "za": "brutto za jeden mecz domowy",
     "korzysci": [
         ("„Mecz prezentuje…”", "Nazwa Twojej firmy w zapowiedzi meczu, w hali i na grafikach meczowych."),
-        ("Logo na telebimie", "Plansza Twojej firmy na ekranie w hali przez cały mecz."),
+        ("Logo w jinglach na telebimie", "Logo Twojej firmy we wszystkich jinglach na telebimie w hali: po udanym bloku, po udanym ataku i po asie serwisowym."),
         ("Nagroda MVP meczu", "Twoja firma wręcza nagrodę najlepszej zawodniczce meczu, a my publikujemy zdjęcie i post."),
         ("Posty na Facebooku i Instagramie", "Oznaczenie firmy w zapowiedzi i w relacji z meczu."),
     ],
