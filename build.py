@@ -787,7 +787,7 @@ class Budowa:
 {S.okienko_zapowiedzi(p, self.zapowiedz, C.ZAPOWIEDZ, self.najblizszy)}
 {S.hero_druzyny(p, self.najblizszy)}
 {self.wydarzenia_ld(tylko_najblizszy=True)}
-{S.sciezka_druzyny(p, kadra_wszystkie, wiersz_nasz)}
+{sponsorzy}
 
 <section class="sekcja sekcja--biala" id="sklad" aria-labelledby="kadra-tytul">
   <div class="kontener">
@@ -825,9 +825,7 @@ class Budowa:
       {S.tabela_html(p, self.tabela(), opis_druzyny, C.DRUZYNY[GLOWNA]['liga'], self.forma)}
     </div>
   </div>
-</section>
-
-{sponsorzy}"""
+</section>"""
         self.strona(S.START_DRUZYNY, C.KLUB["nazwa"], C.KLUB["opis"], tresc)
 
     def kafle(self, p):
@@ -1341,6 +1339,7 @@ class Budowa:
         sekcja_zapisow = f"""<section class="sekcja ak-sekcja ak-sekcja--zapis" id="zapisy" aria-labelledby="zapisy-tytul">
   <div class="kontener ak-zapis">
     <div>
+      <p class="ak-zapis__znaczek">Pierwszy trening gratis</p>
       <h2 class="ak-h2" id="zapisy-tytul">Umów bezpłatny trening próbny</h2>
       <p class="ak-wstep">Zostaw kontakt, a zaproponujemy termin: wtorek lub czwartek, 16:15, hala przy PSP nr 3 w Kobyłce.</p>
       <ul class="ak-zapis__punkty">
@@ -1383,6 +1382,7 @@ class Budowa:
   {f'<div class="kontener">{sekcja_grupy}</div>' if sekcja_grupy else ''}
 </section>
 
+{sekcja_zapisow}
 {self.ak_korzysci()}
 {self.ak_start()}
 {self.ak_cta(1)}
@@ -1405,7 +1405,6 @@ class Budowa:
 </section>
 {S.faq_html(pytania_ak, "Pytania", "rodziców", "faq--akademia")}
 {self.ak_cta(3)}
-{sekcja_zapisow}
 {self.ak_wybor_klasy(A)}
 <section class="sekcja ak-sekcja" id="cennik" aria-labelledby="cennik-tytul">
   <div class="kontener">

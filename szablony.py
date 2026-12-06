@@ -1732,7 +1732,7 @@ def hero_druzyny(p, m):
     <span class="dh__etykieta">{e(C.DRUZYNY['seniorki']['liga'])} · sezon 2026/27</span>
     <h1 class="dh__tytul" id="hero-tytul">Easy Wrap<br>Volley Kobyłka</h1>
     <p class="dh__opis">Siatkarki z Kobyłki. Od pierwszego treningu do 2. ligi.</p>
-    <div class="dh__cta"><a class="btn btn--zolty" href="#sciezka">Poznaj drużynę</a>
+    <div class="dh__cta"><a class="btn btn--zolty" href="#sklad">Poznaj drużynę</a>
       <a class="dh__link" href="{p}akademia.html">Poznaj Akademię →</a></div>
   </div>
 </section>

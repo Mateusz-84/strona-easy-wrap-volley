@@ -2174,3 +2174,21 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .wybor__seo-h{font-family:var(--font-tresc);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;color:#FFD65A}
 .pa__do-formularza{margin:0 0 26px}
 @media(min-width:900px){.pa__do-formularza{display:none}}
+
+/* Akademia: wyeksponowany formularz zapisu (zaraz po pierwszym ekranie) */
+.ak-sekcja--zapis{background:linear-gradient(135deg,var(--ak-ciemny) 0%,var(--ak) 100%);color:#fff;position:relative;overflow:hidden}
+.ak-sekcja--zapis::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);pointer-events:none}
+.ak-sekcja--zapis .kontener{position:relative}
+.ak-sekcja--zapis .ak-h2{color:#fff}
+.ak-sekcja--zapis .ak-wstep{color:rgba(255,255,255,.9)}
+.ak-sekcja--zapis .ak-wstep a{color:#fff}
+.ak-sekcja--zapis .ak-zapis__punkty li{color:rgba(255,255,255,.92)}
+.ak-sekcja--zapis .ak-zapis__punkty strong{color:var(--ak-zolty)}
+.ak-zapis__znaczek{display:inline-block;background:var(--ak-zolty);color:var(--ak-ciemny);font-weight:800;font-size:14px;letter-spacing:.14em;
+  text-transform:uppercase;padding:8px 14px;border-radius:999px;margin:0 0 14px}
+.ak-sekcja--zapis .ak-form{border-top:8px solid var(--ak-zolty);box-shadow:0 24px 60px rgba(4,26,70,.45)}
+.ak-sekcja--zapis .ak-rodo,.ak-sekcja--zapis .ak-rodo summary{color:rgba(255,255,255,.85)}
+.ak-sekcja--zapis .ak-rodo a{color:#fff}
+/* Akademia: tekst w białej karcie formularza na granatowym tle */
+.ak-sekcja--zapis .ak-form{color:var(--tekst,#13213C)}
+.ak-sekcja--zapis .ak-form label,.ak-sekcja--zapis .ak-form legend,.ak-sekcja--zapis .ak-form p{color:var(--tekst,#13213C)}
