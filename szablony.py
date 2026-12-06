@@ -885,7 +885,8 @@ def strona_glowna_c(p, wersja, liga=None, partnerzy="", formularz="", newsy=()):
 """
 
 
-def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, liczba_zawodniczek=0, miejsce_w_tabeli=None):
+def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, liczba_zawodniczek=0, miejsce_w_tabeli=None,
+                  mecz_partnera=None, formularz_pm=""):
     """biznes.html – strona „Volley & Biznes” dla firm: Hero → zasięgi → jak promujemy partnerów (8 form) → partnerzy
     (trzy piętra) → poziomy współpracy → formularz „Porozmawiajmy o współpracy”. Bez cen i pakietów; „ulga sponsoringowa” zostaje tylko jako nazwa przepisu w ramce informacyjnej.
     Liczby, których klub jeszcze nie podał (wydarzenia, kibice), się nie pokazują."""
@@ -952,13 +953,25 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
     if PM.get("korzysci"):
         lista_pm = "".join(f'<li><strong>{e(t)}</strong><span>{e(o)}</span></li>' for t, o in PM["korzysci"])
         cena_pm = (f'<p class="bz-pm__cena"><strong>{e(PM["cena"])}</strong> {e(PM.get("za", ""))}</p>' if PM.get("cena") else "")
+        mp = opis_meczu_partnera(mecz_partnera)
+        mecz_pm = (f'<p class="bz-pm__mecz"><span>Najbliższy mecz w Kobyłce</span><strong>{e(mp["dzien"])}, {e(mp["data"])}</strong>'
+                   f'Easy Wrap Volley Kobyłka – {e(mp["nazwa"])}<br>Hala przy PSP nr 3, ul. Załuskiego 57</p>') if mp else ""
+        wiadomosc_pm = (f'Chcemy zostać partnerem meczu z {mp["nazwa"]} ({mp["data"]}).' if mp
+                        else "Chcemy zostać partnerem meczu domowego.")
         partner_meczu = f"""<section class="bz-pm" id="partner-meczu" aria-labelledby="bz-pm-h"><div class="kontener bz-pm__siatka">
-  <div><p class="gl-nad gl-nad--ciemny">Partner meczu</p>
-    <h2 class="gl-h2" id="bz-pm-h">Dołącz do nas jako partner meczu</h2>
+  <div class="bz-pm__tekst"><p class="gl-nad gl-nad--ciemny">Partner meczu</p>
+    <h2 class="gl-h2" id="bz-pm-h">Dołącz {"do lidera" if miejsce_w_tabeli == 1 else "do nas"} jako partner meczu</h2>
     <p class="bz-pm__wstep">Jeden mecz domowy Easy Wrap Volley Kobyłka w 2. lidze kobiet – prezentowany przez Twoją firmę.</p>
+    <ul class="bz-pm__lista bz-pm__lista--telefon">{lista_pm}</ul>
     {cena_pm}
-    <a class="btn btn--zolty" href="#wspolpraca" data-cel-akcji="partner-meczu">Zostań partnerem meczu</a></div>
-  <ul class="bz-pm__lista">{lista_pm}</ul>
+    {mecz_pm}
+    <a class="btn btn--zolty" href="#partner-meczu-formularz" data-cel-akcji="partner-meczu" data-wiadomosc="{e(wiadomosc_pm)}">Zostań partnerem meczu →</a></div>
+  <ul class="bz-pm__lista bz-pm__lista--komputer">{lista_pm}</ul>
+  <div class="bz-pm__formularz" id="partner-meczu-formularz">
+    <h3>Zgłoś się jako partner meczu</h3>
+    <p>Zostaw kontakt – oddzwonimy i ustalimy szczegóły.</p>
+    {formularz_pm}
+  </div>
 </div></section>"""
 
     # --- Dlaczego firmy współpracują: sześć dowodów, każdy z faktem sprawdzalnym w danych klubu ---
@@ -1027,7 +1040,10 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
         dz = "".join(f"<li>{e(t)}</li>" for t in x["dzialania"])
         poziomy += (f'<li class="bz-poziom"><h3>{e(x["nazwa"])}</h3><p class="bz-poziom__dla">{e(x["dla"])}</p>'
                     f'<p class="bz-poziom__nad">Przykładowe korzyści</p><ul>{kor}</ul>'
-                    f'<p class="bz-poziom__nad">Przykładowe działania</p><ul>{dz}</ul></li>')
+                    f'<p class="bz-poziom__nad">Przykładowe działania</p><ul>{dz}</ul>'
+                    + {"Partner Akademii": f'<a class="bz-poziom__link" href="{p}partner-akademii.html">Zostań partnerem Akademii →</a>',
+                       "Partner Wydarzeń": '<a class="bz-poziom__link" href="#partner-meczu">Zobacz pakiet „Partner meczu” →</a>'}.get(x["nazwa"], "")
+                    + '</li>')
     poziomy_html = f"""<section class="bz-poziomy" id="poziomy" aria-labelledby="bz-poziomy-h"><div class="kontener">
   <p class="gl-nad gl-nad--ciemny">Współpraca</p>
   <h2 class="gl-h2" id="bz-poziomy-h">Poziomy współpracy</h2>
@@ -1062,9 +1078,9 @@ def strona_biznes(p, wersja, partnerzy="", formularz="", liczba_partnerow=0, lic
     lepki = ('<a class="lepki-cta" href="#wspolpraca" data-lepki-cta data-po="bz-hero-h" data-do="wspolpraca" hidden>'
              'Porozmawiajmy o współpracy</a>')
 
-    return f"""{glowa("Współpraca z klubem siatkarskim w Kobyłce – Volley & Biznes | Volley Kobyłka",
-                 "Sponsoring i współpraca z klubem siatkarskim w Kobyłce: promocja firmy z Easy Wrap Volley (2. liga kobiet) "
-                 "i Akademią Siatkówki. Zasięgi, formy promocji, partnerzy, formularz.", p, wersja)}
+    return f"""{glowa("Volley & Biznes – sponsoring klubu siatkarskiego w Kobyłce",
+                 "Sponsoring klubu siatkarskiego w Kobyłce: partner meczu Easy Wrap Volley (2. liga kobiet) i Akademii "
+                 "Siatkówki. Zasięgi, formy promocji i formularz kontaktowy.", p, wersja)}
 <body class="strefa-glowna strefa-biznes">
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
 {_sg_naglowek(p, menu, "#wspolpraca", "Porozmawiajmy o współpracy")}
@@ -1752,7 +1768,16 @@ def sciezka_druzyny(p, kadra, wiersz):
 </section>"""
 
 
-def strona_podstawowa(p, wersja):
+def opis_meczu_partnera(m):
+    """Najbliższy mecz w Kobyłce do przycisku „partner meczu”: („MOS Wola AZS”, „12 grudnia”, „Sobota”, pełna nazwa)."""
+    if not m:
+        return None
+    rywal = m["strony"][1]
+    return {"krotko": rywal.get("krotko") or rywal["nazwa"], "nazwa": rywal["nazwa"],
+            "data": data_pl(m["data"], z_rokiem=False), "dzien": DNI[m["data"].weekday()]}
+
+
+def strona_podstawowa(p, wersja, mecz_partnera=None, lider=False):
     """volleykobylka.pl – podstawowy układ: dwa pola (Easy Wrap Volley – 2. liga | Akademia Siatkówki Volley),
     przycisk zapisu na trening próbny w Akademii i przycisk „partner meczu” na środku."""
     A = C.AKADEMIA
@@ -1761,9 +1786,13 @@ def strona_podstawowa(p, wersja):
     logo_dr = (f'<img class="wybor__logo" src="{p}img/{e(C.KLUB["herb"])}" alt="" height="220">'
                if jest_plik(C.KLUB["herb"]) else herb_nasz_svg("wybor__logo"))
     rok = date.today().year
+    mp = opis_meczu_partnera(mecz_partnera)
+    kogo = "do lidera" if lider else "do nas"
+    tekst_partnera = (f'<span class="wybor__partner-glowny">Dołącz {kogo} jako partner meczu →</span>'
+                      + (f'<span class="wybor__partner-mecz">z {e(mp["krotko"])} · {e(mp["dzien"].lower())}, {e(mp["data"])}</span>' if mp else ""))
     return f"""{glowa("Volley Kobyłka – 2. liga kobiet i Akademia Siatkówki dla dzieci",
                  "Volley Kobyłka: Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki dla dziewczynek z klas 3–6 "
-                 "(bezpłatny trening próbny). Hala przy PSP nr 3, ul. Załuskiego 57.", p, wersja)}
+                 "– bezpłatny trening próbny. Hala przy PSP nr 3 w Kobyłce.", p, wersja)}
 <body class="strefa-wybor">
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
 <main class="wybor wybor--podstawowa" id="tresc">
@@ -1772,19 +1801,27 @@ def strona_podstawowa(p, wersja):
     {logo_dr}
     <a class="wybor__link" href="{p}{START_DRUZYNY}"><span class="wybor__nazwa">Easy Wrap Volley<small>Kobyłka</small></span></a>
     <span class="wybor__opis">2. liga siatkówki kobiet</span>
-    <span class="wybor__strzalka" aria-hidden="true">→</span>
+    <span class="wybor__przyciski">
+      <a class="wybor__partner" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">{tekst_partnera}</a>
+      <a class="wybor__drugi" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze, tabela i drużyna →</a>
+    </span>
   </div>
   <div class="wybor__pole wybor__pole--akademia">
     {logo_ak}
     <a class="wybor__link" href="{p}akademia.html"><span class="wybor__nazwa">Akademia Siatkówki<small>Volley</small></span></a>
     <span class="wybor__opis">Siatkówka w Kobyłce dla dzieci</span>
-    <a class="btn btn--zolty wybor__cta" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-zapis">Zapisz córkę na darmowy trening próbny →</a>
+    <span class="wybor__przyciski">
+      <a class="btn btn--zolty wybor__cta" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-zapis">Zapisz córkę na darmowy trening próbny →</a>
+      <a class="wybor__drugi" href="{p}partner-akademii.html" data-cel-akcji="glowna-partner-akademii">Dołącz do nas jako partner Akademii →</a>
+    </span>
   </div>
-  <a class="btn btn--bialy wybor__partner" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">Dołącz do nas jako partner meczu →</a>
-  <p class="wybor__seo">Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze
-    oraz Akademia Siatkówki Volley – treningi siatkówki dla dzieci (dziewczęta z klas 3–6). Mecze i treningi odbywają się w hali
-    przy PSP nr 3 w Kobyłce, ul. Załuskiego 57 (blisko Wołomina, Marek, Zielonki i Radzymina).</p>
-  <p class="wybor__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}<a href="{p}kontakt.html">Kontakt</a><a href="{p}polityka-prywatnosci.html">Polityka prywatności</a></p>
+  <div class="wybor__seo"><h2 class="wybor__seo-h">Klub siatkarski w Kobyłce</h2>
+    <p>Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze
+    oraz Akademia Siatkówki Volley – szkółka siatkarska z treningami siatkówki dla dzieci (dziewczęta z klas 3–6).
+    Mecze i treningi odbywają się w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Na treningi zapraszamy też dzieci
+    z <a href="{p}siatkowka-dla-dzieci-wolomin.html">Wołomina</a>, <a href="{p}siatkowka-dla-dzieci-marki.html">Marek</a>,
+    <a href="{p}siatkowka-dla-dzieci-zielonka.html">Zielonki</a> i <a href="{p}siatkowka-dla-dzieci-radzymin.html">Radzymina</a>.</p></div>
+  <p class="wybor__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}<a href="{p}terminarz.html">Terminarz</a><a href="{p}kontakt.html">Kontakt</a><a href="{p}polityka-prywatnosci.html">Polityka prywatności</a></p>
 </main>
 </body>
 </html>

@@ -511,9 +511,10 @@ POZIOMY_WSPOLPRACY = [
     {"nazwa": "Partner Klubu", "dla": "Dla firm lokalnych i regionalnych.",
      "korzysci": ["logo z linkiem do strony firmy", "widoczność w mediach społecznościowych"],
      "dzialania": ["plansza na telebimie", "podziękowania w postach", "MVP wybranego meczu"]},
-    {"nazwa": "Partner Akademii", "dla": "Dla firm, które kierują ofertę do rodzin z dziećmi.",
-     "korzysci": ["kontakt z rodzicami dzieci trenujących w Akademii (klasy 3–6)"],
-     "dzialania": ["logo na materiałach naboru", "wydarzenia dla rodzin", "relacje z treningów"]},
+    # Bez kontaktu partnera z dziećmi i rodzicami – tego klub nie oferuje.
+    {"nazwa": "Partner Akademii", "dla": "Dla firm, które chcą wspierać rozwój siatkówki dzieci w Kobyłce.",
+     "korzysci": ["marka kojarzona z rozwojem sportu dzieci w Kobyłce"],
+     "dzialania": ["logo na materiałach naboru"]},
     {"nazwa": "Partner Wydarzeń", "dla": "Dla firm, które chcą połączyć markę z konkretnym wydarzeniem.",
      "korzysci": ["marka przy jednym wydarzeniu zamiast całego sezonu"],
      "dzialania": ["dzień meczowy", "turniej lub spotkanie klubowe", "nagroda w wybranym meczu"]},
@@ -533,13 +534,27 @@ OPINIE_PARTNEROW = [
 
 # Pakiet „Partner meczu” – jeden mecz domowy. Pokazywany na biznes.html#partner-meczu (przycisk na stronie głównej).
 PARTNER_MECZU = {
-    "cena": "1 500 zł",
+    "cena": "2 000 zł",
     "za": "brutto za jeden mecz domowy",
     "korzysci": [
         ("„Mecz prezentuje…”", "Nazwa Twojej firmy w zapowiedzi meczu, w hali i na grafikach meczowych."),
         ("Logo w jinglach na telebimie", "Logo Twojej firmy we wszystkich jinglach na telebimie w hali: po udanym bloku, po udanym ataku i po asie serwisowym."),
         ("Nagroda MVP meczu", "Twoja firma wręcza nagrodę najlepszej zawodniczce meczu, a my publikujemy zdjęcie i post."),
         ("Posty na Facebooku i Instagramie", "Oznaczenie firmy w zapowiedzi i w relacji z meczu."),
+    ],
+}
+
+# Adres, na który trafiają zgłoszenia z przycisków „partner meczu” i „partner Akademii” (formularze FormSubmit).
+#   Przy pierwszym zgłoszeniu na nowy adres FormSubmit wyśle tam e-mail z prośbą o aktywację – trzeba kliknąć link.
+EMAIL_PARTNERZY = "mosur@volleykobylka.pl"
+
+# Strona partner-akademii.html – „Dołącz do nas jako partner Akademii”
+PARTNER_AKADEMII = {
+    "wstep": ("Szukamy firm, które chcą razem z nami rozwijać siatkówkę dzieci w Kobyłce. "
+              "Interesuje nas zarówno współpraca finansowa, jak i barterowa. Szczegóły ustalimy wspólnie."),
+    "formy": [
+        ("Współpraca finansowa", "Wsparcie finansowe zajęć Akademii, sprzętu, turniejów i wyjazdów dzieci."),
+        ("Współpraca barterowa", "Produkty lub usługi zamiast pieniędzy – np. sprzęt, odzież, nagrody, transport, druk, usługi dla klubu."),
     ],
 }
 

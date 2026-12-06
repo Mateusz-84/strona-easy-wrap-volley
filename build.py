@@ -280,16 +280,94 @@ def dane_strukturalne(sciezka):
     return []
 
 
+MAKS_TYTUL, MAKS_OPIS, MIN_OPIS = 65, 160, 70
+_SUFIKSY = [" – Easy Wrap Volley Kobyłka", " – Akademia Siatkówki Volley", " | Volley Kobyłka", " | Akademia Volley"]
+
+
+def _skroc(tekst, n):
+    """Skraca do n znaków: najpierw na granicy zdania lub członu („?”, „!”, „:”, „ – ”), potem na granicy słowa z „…”."""
+    if len(tekst) <= n:
+        return tekst
+    kawalek = tekst[:n + 1]
+    granice = [(m.end(1), m.group(1)) for m in re.finditer(r"([?!.])\s", kawalek)]
+    granice += [(m.start(), "") for m in re.finditer(r"(?::\s| – )", kawalek)]
+    granice = [g for g in granice if n // 2 <= g[0] <= n]
+    if granice:
+        return tekst[:max(granice)[0]].rstrip(" ,;:–-")
+    t = tekst[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:–-.…")
+    return t + "…"
+
+
+def popraw_tytul(t):
+    """Tytuł ≤ 65 znaków (tyle Google zwykle pokazuje): najpierw krótszy dopisek marki, potem skrót treści."""
+    if len(t) <= MAKS_TYTUL:
+        return t
+    t = t.replace(" – wynik meczu ", " – wynik ")
+    if len(t) <= MAKS_TYTUL:
+        return t
+    for suf in _SUFIKSY:
+        if t.endswith(suf):
+            baza = t[: -len(suf)].rstrip(" .…")
+            krotki = " | Volley Kobyłka" if "Akademia" not in suf else " | Akademia Volley"
+            if len(baza) + len(krotki) <= MAKS_TYTUL:
+                return baza + krotki
+            return _skroc(baza, MAKS_TYTUL - len(krotki)) + krotki
+    return _skroc(t, MAKS_TYTUL)
+
+
+def popraw_opis(o, sciezka):
+    """Opis 70–160 znaków: za długi – do końca zdania albo słowa; za krótki – z kontekstem strony."""
+    o = re.sub(r"\s+", " ", o).strip()
+    if len(o) > MAKS_OPIS:
+        zdania = re.split(r"(?<=[a-ząćęłńóśźżA-Z)\"”][.!?])\s(?=[A-ZĄĆĘŁŃÓŚŹŻ„\"])", o)
+        wynik = ""
+        for z in zdania:
+            if len(wynik) + len(z) + 1 > MAKS_OPIS:
+                break
+            wynik = (wynik + " " + z).strip()
+        o = wynik if len(wynik) >= MIN_OPIS else _skroc(o, MAKS_OPIS)
+    if len(o) < MIN_OPIS:
+        if sciezka.startswith("akademia"):
+            dopisek = "Akademia Siatkówki Volley – siatkówka dla dziewczynek z klas 3–6 w Kobyłce."
+        elif sciezka.startswith(("aktualnosci/", "mecze/")):
+            dopisek = "Easy Wrap Volley Kobyłka – drużyna 2. ligi kobiet z Kobyłki."
+        else:
+            dopisek = "Klub Sportowy Volley z Kobyłki – 2. liga kobiet i Akademia Siatkówki."
+        o = (o.rstrip(" .") + ". " if o else "") + dopisek
+        o = _skroc(o, MAKS_OPIS)
+    return o
+
+
+def popraw_meta(html, sciezka):
+    from html import unescape
+    m = re.search(r"<title>([^<]*)</title>", html)
+    if m:
+        nowy = popraw_tytul(unescape(m.group(1)))
+        html = html.replace(m.group(0), f"<title>{S.e(nowy)}</title>", 1)
+        html = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{S.e(nowy)}">', html, count=1)
+    m = re.search(r'<meta name="description" content="([^"]*)">', html)
+    if m:
+        nowy = popraw_opis(unescape(m.group(1)), sciezka)
+        html = html.replace(m.group(0), f'<meta name="description" content="{S.e(nowy)}">', 1)
+        html = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{S.e(nowy)}">', html, count=1)
+    return html
+
+
 def seo_glowa(sciezka, html):
     if "</head>" not in html:
         return html
+    html = popraw_meta(html, sciezka)
     akademia = sciezka.startswith("akademia")
     baza = C.KLUB["adres_strony"].rstrip("/") + "/"
     obraz = baza + ("img/og-akademia.jpg" if akademia else "img/og-klub.jpg")
     if not akademia and OG_ZAPOWIEDZ and sciezka in ("index.html", S.START_DRUZYNY, "terminarz.html"):
         obraz = baza + OG_ZAPOWIEDZ   # podgląd linku = aktualna zapowiedź meczu
+    puste = ((sciezka == "galeria.html" and not S.galeria_ma_zdjecia())
+             or (sciezka == "sklep.html" and not S.sklep_ma_produkty()))
     if sciezka in ("404.html", "statystyki.html"):
         dodatki = '<meta name="robots" content="noindex">'
+    elif puste:   # pusta galeria / sklep: poza mapą strony i poza indeksem (cienka treść), linki dalej działają
+        dodatki = '<meta name="robots" content="noindex, follow">'
     else:
         url = adres_pelny(sciezka)
         ext = DODATKI_SEO.get(sciezka, {})
@@ -620,6 +698,9 @@ class Budowa:
         self.rozegrane = [m for m in glowne if m.get("wynik")]
         self.nadchodzace = [m for m in glowne if not m.get("wynik") and m["data"] >= DZIS]
         self.najblizszy = self.nadchodzace[0] if self.nadchodzace else None
+        # najbliższy mecz u siebie w Kobyłce – do przycisku „partner meczu” (strona główna, biznes.html)
+        self.mecz_partnera = next((m for m in self.nadchodzace if m["u_siebie"] and m["strony"][1]
+                                   and "kobył" in (m.get("hala") or C.HALA_DOMOWA["nazwa"]).lower()), None)
         if self.najblizszy:
             self.najblizszy["najblizszy"] = True   # wyróżnienie na kartach meczów
         self.newsy = sorted(C.NEWSY, key=lambda n: n["data"], reverse=True)
@@ -1216,12 +1297,17 @@ class Budowa:
         na = self.newsy_akademii
         karty_ak = "".join(S.karta_newsa("", n, i == 0, "akademia-aktualnosci", A.get("logo") or "favicon.svg")
                            for i, n in enumerate(na[:7]))
+        starsze_ak = ("<details class=\"ak-starsze\"><summary>Starsze wpisy (" + str(len(na) - 7) + ")</summary><ul>" + "".join(
+            f'<li><a href="akademia-aktualnosci/{e(n["adres"])}.html"><time datetime="{n["data"]}">'
+            f'{date.fromisoformat(n["data"]).strftime("%d.%m.%Y")}</time> {e(n["tytul"])}</a></li>' for n in na[7:])
+            + "</ul></details>") if len(na) > 7 else ""
         wiecej_fb = (f'<p class="ak-przypis"><a href="{e(A["facebook"])}" rel="noopener" target="_blank">'
                      f'Więcej na Facebooku Akademii ↗</a></p>' if A.get("facebook") else "")
         sekcja_aktualnosci = (f"""<section class="sekcja ak-sekcja" id="aktualnosci" aria-labelledby="ak-news-tytul">
   <div class="kontener">
     <h2 class="ak-h2" id="ak-news-tytul">Aktualności</h2>
     <div class="newsy newsy--wszystkie">{karty_ak}</div>
+    {starsze_ak}
     {wiecej_fb}
   </div>
 </section>""" if na else "")
@@ -1999,20 +2085,30 @@ class Budowa:
             nr += 1
         return wynik
 
-    def formularz_firm(self, strona):
+    def formularz_firm(self, strona, cel=None, temat=None, zrodlo=None, przycisk=None, plik=None, kotwica="wspolpraca",
+                       rodzaj=False, wiadomosc_podpowiedz=None, wiadomosc=""):
         """Formularz „Porozmawiajmy o współpracy” (FormSubmit, na skrzynkę klubu). strona: "glowna" albo "biznes".
         Pola wymagane: imię i nazwisko, firma, telefon, e-mail. Wiadomość nieobowiązkowa. Bez pakietów i cen."""
-        cel = C.KLUB["email"]
+        cel = cel or C.KLUB["email"]
         baza = C.KLUB["adres_strony"].rstrip("/") + "/"
-        adres_po = (baza if strona == "glowna" else baza + "biznes.html") + "?zgloszenie=wyslane#wspolpraca"
-        zrodlo = "strona główna" if strona == "glowna" else "strona dla firm (Volley & Biznes)"
+        plik = plik if plik is not None else ("" if strona == "glowna" else "biznes.html")
+        adres_po = baza + plik + "?zgloszenie=wyslane#" + kotwica
+        zrodlo = zrodlo or ("strona główna" if strona == "glowna" else "strona dla firm (Volley & Biznes)")
+        temat = temat or "Volley & Biznes – zgłoszenie: porozmawiajmy o współpracy"
+        przycisk = przycisk or "Porozmawiajmy o współpracy"
+        podpowiedz = wiadomosc_podpowiedz or "Czym się Państwo zajmują? Jakie cele ma firma? Co Państwa interesuje?"
+        pole_rodzaj = ("""
+    <fieldset class="ak-form__pole ak-form__pole--szer gl-form__rodzaj"><legend>Interesuje nas współpraca <small>(można zaznaczyć obie)</small></legend>
+      <label><input type="checkbox" name="Rodzaj współpracy" value="finansowa"> finansowa</label>
+      <label><input type="checkbox" name="Rodzaj współpracy" value="barterowa"> barterowa (produkty lub usługi)</label>
+    </fieldset>""" if rodzaj else "")
         odp = (getattr(C, "STRONA_GLOWNA_C", {}) or {}).get("odpowiedz_firmom")
         sukces = (f"Dziękujemy za kontakt. Skontaktujemy się z Państwem {e(odp)}." if odp
                   else "Dziękujemy za kontakt. Odezwiemy się najszybciej, jak to możliwe.")
         return f"""
 <form class="ak-form sp-form gl-form" action="https://formsubmit.co/{e(cel)}" method="POST" data-zapis
       data-endpoint="https://formsubmit.co/ajax/{e(cel)}" data-awaria="napisz do nas: {e(cel)}" novalidate>
-  <input type="hidden" name="_subject" value="Volley & Biznes – zgłoszenie: porozmawiajmy o współpracy">
+  <input type="hidden" name="_subject" value="{e(temat)}">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_next" value="{adres_po}">
   <input type="hidden" name="Źródło zgłoszenia" value="{zrodlo}">
@@ -2027,12 +2123,12 @@ class Budowa:
     <label class="ak-form__pole"><span>E-mail *</span>
       <input type="email" name="email" required maxlength="80" autocomplete="email" placeholder="np. biuro@firma.pl" data-blad="Wpisz poprawny adres e-mail, np. biuro@firma.pl."></label>
     <label class="ak-form__pole ak-form__pole--szer"><span>Wiadomość <small>(nieobowiązkowo)</small></span>
-      <textarea name="Wiadomość" rows="3" maxlength="800" placeholder="Czym się Państwo zajmują? Jakie cele ma firma? Co Państwa interesuje?"></textarea></label>
+      <textarea name="Wiadomość" rows="3" maxlength="800" placeholder="{e(podpowiedz)}">{e(wiadomosc)}</textarea></label>{pole_rodzaj}
   </div>
   <label class="ak-form__zgoda"><input type="checkbox" name="Zgoda na kontakt" value="tak" required data-blad="Zaznacz zgodę na kontakt.">
     <span>Wyrażam zgodę na kontakt w sprawie współpracy. Administratorem danych jest {e(C.KLUB['nazwa_prawna'])}, {e(C.KLUB['adres'])}.
     <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</span></label>
-  <button class="btn btn--zolty ak-form__wyslij" type="submit">Porozmawiajmy o współpracy</button>
+  <button class="btn btn--zolty ak-form__wyslij" type="submit">{e(przycisk)}</button>
   <p class="ak-form__status" role="status" aria-live="polite"></p>
 </form>
 <div class="ak-form-dziekujemy" hidden tabindex="-1">
@@ -2054,7 +2150,50 @@ class Budowa:
                 "pkt": w.get("pkt") if w else None, "stan": stan,
                 "kadra": sum(1 for z in C.KADRA if z["druzyna"] == GLOWNA)}
         # Strona główna: podstawowy układ (2. liga | Akademia). Wariant C (strona_glowna_c) zostaje w szablonach.
-        zapisz("index.html", S.strona_podstawowa("", self.wersja))
+        lider = next((w.get("lp") for w in self.tabela() if w.get("nasz")), None) == 1
+        zapisz("index.html", S.strona_podstawowa("", self.wersja, self.mecz_partnera, lider))
+
+    def partner_akademii(self):
+        """partner-akademii.html – „Dołącz do nas jako partner Akademii”: krótko o Akademii, współpraca finansowa
+        i barterowa, formularz (zgłoszenia na C.EMAIL_PARTNERZY)."""
+        PA = getattr(C, "PARTNER_AKADEMII", None) or {}
+        A = C.AKADEMIA
+        poziom = next((x for x in C.POZIOMY_WSPOLPRACY if x["nazwa"] == "Partner Akademii"), None)
+        formularz = self.formularz_firm("biznes", cel=getattr(C, "EMAIL_PARTNERZY", None),
+                                        temat="Partner Akademii – zgłoszenie ze strony", zrodlo="przycisk „partner Akademii”",
+                                        przycisk="Wyślij – czekamy na kontakt", plik="partner-akademii.html",
+                                        kotwica="formularz", rodzaj=True,
+                                        wiadomosc_podpowiedz="Czym zajmuje się firma? Jaką formę wsparcia Państwo rozważają?")
+        def tresc(p):
+            formy = "".join(f'<li><strong>{S.e(t)}</strong><span>{S.e(o)}</span></li>' for t, o in PA.get("formy", []))
+            propozycje = ""
+            if poziom:
+                pozycje = "".join(f"<li>{S.e(x)}</li>" for x in poziom["korzysci"] + poziom["dzialania"])
+                propozycje = f"""<div class="pa-blok"><h2>Co możemy zaproponować</h2><ul class="pa-lista">{pozycje}</ul>
+  <p class="pa-przypis">Dokładny zakres dopasujemy do Państwa firmy.</p></div>"""
+            return f"""
+{S.plakat_podstrony(p, 'Partner Akademii', 'Potrzebujemy Twojego kontaktu')}
+<section class="sekcja pa"><div class="kontener pa__siatka">
+  <div class="pa__tekst">
+    <p class="pa__wstep">{S.e(PA.get("wstep", ""))}</p>
+    <a class="btn btn--zolty pa__do-formularza" href="#formularz">Zostaw kontakt →</a>
+    <div class="pa-blok"><h2>Akademia Siatkówki Volley</h2>
+      <p>Treningi siatkówki dla dziewcząt z klas 3–6 w hali przy PSP nr 3 w Kobyłce, prowadzone przez zawodniczkę 2. ligi kobiet.
+      <a href="{p}akademia.html">Więcej o Akademii</a>.</p></div>
+    <div class="pa-blok"><h2>Jaka współpraca nas interesuje</h2><ul class="pa-formy">{formy}</ul></div>
+    {propozycje}
+  </div>
+  <div class="pa__formularz" id="formularz">
+    <h2>Zostaw kontakt</h2>
+    <p>Odezwiemy się, żeby porozmawiać o szczegółach.</p>
+    {formularz}
+  </div>
+</div></section>"""
+        self.strona("partner-akademii.html", "Partner Akademii",
+                    "Dołącz do nas jako partner Akademii Siatkówki Volley w Kobyłce. Szukamy firm do współpracy "
+                    "finansowej lub barterowej – zostaw kontakt, szczegóły ustalimy wspólnie.",
+                    tresc, aktywna="akademia.html",
+                    pelny="Partner Akademii Siatkówki Volley – współpraca | Volley Kobyłka")
 
     # --- POZNAJ MNIE (strona każdej zawodniczki z odpowiedziami na pytania) ---------
     def ciekawostka(self, p, kadra):
@@ -2241,7 +2380,16 @@ class Budowa:
         kadra = sum(1 for z in C.KADRA if z["druzyna"] == GLOWNA)
         zapisz("biznes.html", S.strona_biznes("", self.wersja, self.partnerzy_trzy_pietra(""), self.formularz_firm("biznes"),
                                               len(C.SPONSORZY), kadra,
-                                              next((w["lp"] for w in self.tabela() if w.get("nasz")), None)))
+                                              next((w["lp"] for w in self.tabela() if w.get("nasz")), None),
+                                              self.mecz_partnera,
+                                              self.formularz_firm("biznes", cel=getattr(C, "EMAIL_PARTNERZY", None),
+                                                                  temat="Partner meczu – zgłoszenie ze strony",
+                                                                  zrodlo="przycisk „partner meczu”", przycisk="Wyślij zgłoszenie",
+                                                                  kotwica="partner-meczu-formularz",
+                                                                  wiadomosc=(f'Chcemy zostać partnerem meczu z {self.mecz_partnera["strony"][1]["nazwa"]} '
+                                                                             f'({S.data_pl(self.mecz_partnera["data"], z_rokiem=False)}).')
+                                                                  if self.mecz_partnera else "Chcemy zostać partnerem meczu domowego.")))
+        self.partner_akademii()
         # stary adres strony dla firm → przekierowanie na biznes.html (bez wpisu w mapie strony)
         baza = C.KLUB["adres_strony"].rstrip("/") + "/"
         przekierowanie = f"""<!doctype html>

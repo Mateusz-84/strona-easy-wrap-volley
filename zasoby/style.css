@@ -2095,29 +2095,6 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .bz-przyklad__foto{width:100%;height:auto;border-radius:14px;display:block}
 .bz-przyklad__liczby strong{font-weight:800}
 
-/* Strona główna – podstawowy układ z przyciskami (zapis do Akademii, partner meczu) */
-.wybor--podstawowa{position:relative}
-.wybor--podstawowa .wybor__pole{cursor:pointer}
-.wybor__link{color:inherit;text-decoration:none}
-.wybor__link::after{content:"";position:absolute;inset:0;z-index:0}
-.wybor__link:focus-visible{outline:none}
-.wybor__pole:has(.wybor__link:focus-visible){outline:3px solid #FFD65A;outline-offset:-6px}
-.wybor__pole:hover .wybor__strzalka{background:#fff;color:var(--granat);transform:translateX(4px)}
-.wybor__pole:hover .wybor__logo{transform:scale(1.06) rotate(-2deg)}
-.wybor__cta{position:relative;z-index:1;margin-top:8px;font-size:16px;padding:14px 22px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
-.wybor__partner{position:relative;z-index:2;justify-self:center;align-self:center;margin:-26px auto;max-width:calc(100% - 32px);text-align:center;
-  font-size:15px;padding:14px 22px;box-shadow:0 12px 30px rgba(0,0,0,.35);border:2px solid #FFD65A}
-@media (min-width:760px){
-  .wybor--podstawowa .wybor__pole{padding-bottom:110px}
-  .wybor__partner{position:absolute;left:50%;bottom:calc(var(--dol-wybor,96px) + 28px);transform:translateX(-50%);margin:0;white-space:nowrap}
-}
-@media (max-width:759px){
-  .wybor--podstawowa{grid-template-rows:auto auto auto auto auto}
-  .wybor__partner{grid-row:2;margin:-24px auto;}
-  .wybor--podstawowa .wybor__pole--akademia{grid-row:3;padding-top:52px}
-  .wybor--podstawowa .wybor__pole--druzyna{grid-row:1;padding-bottom:52px}
-}
-
 /* biznes.html – Partner meczu */
 .bz-pm{padding:56px 0;background:#FFF8E1}
 .bz-pm__siatka{display:grid;gap:28px;align-items:start;grid-template-columns:1fr}
@@ -2127,4 +2104,73 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .bz-pm__lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .bz-pm__lista li{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid rgba(0,0,0,.08);display:grid;gap:4px}
 .bz-pm__lista strong{font-size:1.05rem}
-@media (max-width:759px){.wybor__cta{font-size:14px;padding:13px 18px;letter-spacing:.02em}.wybor__partner{font-size:14px;padding:13px 18px}}
+.bz-pm__mecz{margin:0 0 22px;padding:14px 16px;border-left:4px solid var(--granat,#0B2A5B);background:#fff;border-radius:0 12px 12px 0;line-height:1.45}
+.bz-pm__mecz span{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+.bz-pm__mecz strong{display:block;font-size:1.15rem}
+
+/* Partner meczu: na telefonie najpierw korzyści, potem cena i przycisk; na komputerze lista w prawej kolumnie */
+.bz-pm__lista--telefon{margin:0 0 22px}
+@media(min-width:860px){.bz-pm__lista--telefon{display:none}}
+@media(max-width:859px){.bz-pm__lista--komputer{display:none}}
+
+/* Strona główna – podstawowy układ (2. liga | Akademia): w każdym polu przycisk główny + drugi */
+.wybor--podstawowa .wybor__pole{cursor:pointer}
+.wybor__link{color:inherit;text-decoration:none}
+.wybor__link::after{content:"";position:absolute;inset:0;z-index:0}
+.wybor__link:focus-visible{outline:none}
+.wybor__pole:has(.wybor__link:focus-visible){outline:3px solid #FFD65A;outline-offset:-6px}
+.wybor--podstawowa .wybor__pole:hover .wybor__logo{transform:scale(1.04) rotate(-2deg)}
+.wybor__pole--akademia .wybor__opis{opacity:1;text-shadow:0 1px 8px rgba(8,40,90,.45)}
+.wybor__przyciski{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px}
+.wybor__cta{font-size:16px;padding:14px 24px;min-height:52px;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.wybor__cta:hover,.wybor__cta:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.32)}
+.wybor__partner{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;padding:10px 24px;
+  border-radius:999px;text-align:center;text-decoration:none;background:#fff;color:var(--granat);box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s}
+.wybor__partner:hover,.wybor__partner:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.38)}
+.wybor__partner-glowny{font-weight:800;font-size:16px;letter-spacing:.05em;text-transform:uppercase;line-height:1.2}
+.wybor__partner-mecz{font-size:13.5px;font-weight:600;letter-spacing:.02em;color:#3c5a85;line-height:1.3}
+.wybor__drugi{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;color:#fff;font-weight:700;font-size:15px;letter-spacing:.04em;
+  text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.55)}
+.wybor__drugi:hover,.wybor__drugi:focus-visible{text-decoration-color:#FFD65A;color:#fff}
+@media (max-width:899px){
+  .wybor--podstawowa{min-height:0}
+  .wybor--podstawowa .wybor__pole{padding:28px 16px 32px;gap:8px}
+  .wybor--podstawowa .wybor__logo{height:clamp(72px,12vh,120px)}
+  .wybor--podstawowa .wybor__logo--okragle{width:clamp(72px,12vh,120px);height:auto}
+  .wybor--podstawowa .wybor__nazwa{font-size:clamp(34px,9.5vw,60px)}
+  .wybor--podstawowa .wybor__opis{font-size:13px;letter-spacing:.16em}
+  .wybor__cta{font-size:14px;padding:13px 18px;letter-spacing:.03em}
+  .wybor__partner{padding:9px 18px}.wybor__partner-glowny{font-size:14px}.wybor__partner-mecz{font-size:12.5px}
+  .wybor__drugi{font-size:13px}
+}
+
+/* biznes.html – formularz partnera meczu */
+.bz-pm__formularz{grid-column:1/-1;background:#fff;border-radius:18px;padding:24px;border:1px solid rgba(0,0,0,.08);scroll-margin-top:84px}
+.bz-pm__formularz h3{margin:0 0 4px;font-size:1.4rem}
+.bz-pm__formularz > p{margin:0 0 16px}
+/* partner-akademii.html */
+.pa__siatka{display:grid;gap:36px;grid-template-columns:1fr}
+@media(min-width:900px){.pa__siatka{grid-template-columns:1.05fr 1fr;align-items:start}}
+.pa__wstep{font-size:1.25rem;line-height:1.5;margin:0 0 24px;font-weight:600}
+.pa-blok{margin:0 0 26px}.pa-blok h2{font-size:1.6rem;margin:0 0 10px}
+.pa-formy{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pa-formy li{border-left:4px solid #FFD65A;background:#fff;border-radius:0 12px 12px 0;padding:14px 16px;display:grid;gap:4px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.pa-lista{margin:0;padding-left:20px;display:grid;gap:6px}
+.pa-przypis{font-size:.9rem;opacity:.75;margin-top:8px}
+.pa__formularz{background:#fff;border-radius:18px;padding:24px;border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 30px rgba(0,0,0,.06);scroll-margin-top:84px}
+@media(min-width:900px){.pa__formularz{position:sticky;top:96px}}
+.pa__formularz h2{margin:0 0 4px}
+.gl-form__rodzaj{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.gl-form__rodzaj legend{font-weight:700;margin-bottom:6px;padding:0}
+.gl-form__rodzaj label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.gl-form__rodzaj input{width:20px;height:20px}
+.bz-poziom__link{display:inline-block;margin-top:12px;font-weight:700;color:var(--granat,#0B2A5B);text-underline-offset:4px}
+.ak-starsze{margin-top:18px}.ak-starsze summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ak-starsze ul{margin:6px 0 0;padding-left:18px;display:grid;gap:8px}.ak-starsze time{opacity:.7;margin-right:6px;font-size:.9em}
+.pa__formularz .gl-form,.bz-pm__formularz .gl-form{box-shadow:none;background:none;padding:0;border:0}
+.wybor--podstawowa .wybor__seo{padding:22px 16px 4px}
+.wybor--podstawowa .wybor__seo p{max-width:980px;margin:0 auto;font-size:13px;line-height:1.55}
+.wybor--podstawowa .wybor__seo a{color:inherit;text-underline-offset:3px}
+.wybor__seo-h{font-family:var(--font-tresc);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;color:#FFD65A}
+.pa__do-formularza{margin:0 0 26px}
+@media(min-width:900px){.pa__do-formularza{display:none}}

@@ -1322,3 +1322,19 @@ window.vkLicznik = (function () {
     window.zdarzenieKlubu('klik_cta_wspolpraca', { strona: location.pathname, miejsce: a.getAttribute('data-cel-akcji') || 'przycisk-przyklejony' });
   });
 })();
+
+
+/* Przycisk z data-wiadomosc (np. „Zostań partnerem meczu”): wpisuje gotową wiadomość do pustego pola formularza
+   i ustawia kursor w pierwszym polu – mniej pisania dla firmy. */
+(function () {
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-wiadomosc]');
+    if (!a) return;
+    var cel = document.querySelector(a.getAttribute('href'));
+    if (!cel) return;
+    var pole = cel.querySelector('textarea[name="Wiadomość"]');
+    if (pole && !pole.value.trim()) pole.value = a.getAttribute('data-wiadomosc');
+    var pierwsze = cel.querySelector('input:not([type=hidden]):not(.ukryte)');
+    if (pierwsze) setTimeout(function () { try { pierwsze.focus({ preventScroll: true }); } catch (e) { pierwsze.focus(); } }, 450);
+  });
+})();
