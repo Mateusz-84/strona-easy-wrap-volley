@@ -2662,9 +2662,10 @@ na nasz serwer – usunięcie posta na Facebooku usuwa go też ze strony przy na
 i stosuje standardowe klauzule umowne. Zasady: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub Privacy Statement</a>.</li>
 <li><strong>Poczta e-mail – Simply.com</strong> (Simply.com A/S, Dania). Wiadomości wysłane na adresy Klubu w domenie
 volleykobylka.pl są przechowywane na serwerach Simply.com w Unii Europejskiej.</li>
-<li><strong>Formularz zapisu na trening próbny – FormSubmit</strong> (formsubmit.co). Dane wpisane w formularzu zapisu
-do Akademii (imię i rok urodzenia dziecka, telefon i e-mail rodzica, dodatkowe informacje) są przesyłane przez ten serwis
-e-mailem na adres Akademii. Serwis nie ustawia cookies na naszej stronie.</li>
+<li><strong>Formularze na stronie – FormSubmit</strong> (formsubmit.co). Dane wpisane w formularzu zapisu
+do Akademii (imię i rok urodzenia dziecka, telefon i e-mail rodzica, dodatkowe informacje) oraz w formularzach dla firm
+i partnerów (imię i nazwisko, firma, telefon, e-mail, wiadomość) są przesyłane przez ten serwis e-mailem na adresy Klubu.
+Serwis nie ustawia cookies na naszej stronie.</li>
 <li><strong>Formularze Google</strong> – jeśli zgłoszenie odbywa się przez formularz, wczytuje się on dopiero po kliknięciu przycisku.
 Wtedy Google przetwarza dane wpisane w formularzu i może użyć własnych plików cookies (<a href="https://policies.google.com/privacy?hl=pl" rel="noopener" target="_blank">zasady Google</a>).</li>
 <li><strong>Licznik wyświetleń</strong> – przy wejściu na stronę przeglądarka wysyła jedno zapytanie do serwisu Abacus
