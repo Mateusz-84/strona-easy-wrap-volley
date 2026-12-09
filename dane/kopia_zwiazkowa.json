@@ -52,7 +52,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-08T16:23",
+  "pobrano": "2026-12-09T02:46",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -173,8 +173,8 @@
    },
    {
     "data": "2026-12-12",
-    "godzina": null,
-    "godzina_pewna": false,
+    "godzina": "17:00",
+    "godzina_pewna": true,
     "gosc": "MOS Wola AZS Warszawa",
     "gospodarz": "EASY WRAP Volley Kobyłka",
     "id": "/system/mecz/212/",
