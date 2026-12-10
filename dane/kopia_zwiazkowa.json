@@ -57,7 +57,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-10T10:26",
+  "pobrano": "2026-12-10T23:25",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -1071,8 +1071,8 @@
    },
    {
     "data": "2026-12-12",
-    "godzina": null,
-    "godzina_pewna": false,
+    "godzina": "17:00",
+    "godzina_pewna": true,
     "gosc": "AZS Warszawa",
     "gospodarz": "EASY WRAP Volley Kobyłka"
    },
