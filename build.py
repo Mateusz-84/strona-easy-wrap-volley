@@ -1047,7 +1047,7 @@ class Budowa:
                 continue
             loga = ""
             for s in lista:
-                wnetrze = S.img(p, s.get("logo"), s["nazwa"], "logo-sp__img") or f"<span>{e(s['nazwa'])}</span>"
+                wnetrze = S.img(p, s.get("logo"), s["nazwa"], "logo-sp__img", sizes="140px") or f"<span>{e(s['nazwa'])}</span>"
                 tag = (f'a href="{e(s["www"])}" target="_blank" rel="noopener" title="{e(s["nazwa"])}"'
                        if s.get("www") else f'div title="{e(s["nazwa"])}"')
                 loga += f'<{tag} class="logo-sp">{wnetrze}</{tag.split()[0]}>'
@@ -1159,7 +1159,7 @@ class Budowa:
                 for s in C.SZTAB if s["druzyna"] == GLOWNA)
             dg = C.DRUZYNY[GLOWNA]
             return f"""
-{S.plakat_podstrony(p, dg['nazwa'], dg['liga'], dg.get('zdjecie') or 'druzyny')}
+{S.plakat_podstrony(p, 'Kadra ' + dg['nazwa'], dg['liga'] + ' · sezon 2026/27', dg.get('zdjecie') or 'druzyny')}
 <section class="sekcja" aria-labelledby="kadra-tytul">
   <div class="kontener">
     {S.naglowek_sekcji('Kadra', '2026/27', id_='kadra-tytul')}
@@ -1176,10 +1176,34 @@ class Budowa:
     # --- AKTUALNOŚCI -------------------------------------------------------
     def aktualnosci(self):
         def lista(p):
-            karty = "".join(S.karta_newsa(p, n, i == 0) for i, n in enumerate(self.newsy))
+            # Modernizacja 2026-12: wyróżniony najnowszy wpis, filtry kategorii, karty ze zdjęciem u góry, „Pokaż starsze”
+            from collections import Counter
+            ile = Counter(n["kategoria"] for n in self.newsy)
+            filtry = (f'<button type="button" class="an-filtr" data-filtr="" aria-pressed="true">Wszystkie <span>{len(self.newsy)}</span></button>'
+                      + "".join(f'<button type="button" class="an-filtr" data-filtr="{e(k.lower())}" aria-pressed="false">{e(k)} <span>{v}</span></button>'
+                                for k, v in ile.most_common())
+                      + f'<a class="an-filtr an-filtr--link" href="{p}akademia.html#aktualnosci">Akademia ↗</a>')
+            pierwszy = self.newsy[0] if self.newsy else None
+            wyr = ""
+            if pierwszy:
+                d = date.fromisoformat(pierwszy["data"])
+                foto = S.img(p, pierwszy.get("zdjecie"), "", "an-wyr__img", lazy=False)
+                zaj = f'<span class="an-wyr__zaj">{e(pierwszy["zajawka"])}</span>' if pierwszy.get("zajawka") else ""
+                wyr = (f'<a class="an-wyr" href="{p}aktualnosci/{e(pierwszy["adres"])}.html" data-kategoria="{e(pierwszy["kategoria"].lower())}">'
+                       f'<span class="an-wyr__foto">{foto}</span><span class="an-wyr__tekst"><span class="nv__meta"><span class="nv__kat">'
+                       f'{e(pierwszy["kategoria"])}</span><time datetime="{d.isoformat()}">{e(S.data_pl(d))}</time></span>'
+                       f'<span class="an-wyr__tytul">{e(pierwszy["tytul"])}</span>'
+                       f'{zaj}'
+                       f'<span class="an-wyr__czytaj">Czytaj →</span></span></a>')
+            karty = "".join(S.karta_newsa_v(p, n) for n in self.newsy[1:])
             return f"""
 {S.plakat_podstrony(p, 'Aktualności', 'Z życia klubu', 'aktualnosci')}
-<section class="sekcja"><div class="kontener"><div class="newsy newsy--wszystkie">{karty}</div></div></section>"""
+<section class="sekcja an"><div class="kontener">
+  {wyr}
+  <div class="an-filtry" role="group" aria-label="Kategorie aktualności">{filtry}</div>
+  <div class="an-siatka" data-an-lista>{karty}</div>
+  <p class="an-wiecej"><button type="button" class="btn btn--granat" data-an-wiecej hidden>Pokaż starsze wpisy</button></p>
+</div></section>"""
         self.strona("aktualnosci.html", "Aktualności", "Aktualności klubu Easy Wrap Volley Kobyłka.", lista)
 
         for i, n in enumerate(self.newsy):
@@ -1281,7 +1305,7 @@ class Budowa:
             kontakt += f'<a class="ak-kontakt__mail" href="mailto:{e(k["email"])}">{e(k["email"])}</a>'
         fb = (f'<a class="btn btn--fb" href="{e(A["facebook"])}" target="_blank" rel="noopener">Akademia na Facebooku ↗</a>'
               if A.get("facebook") else "")
-        logo = (f'<img class="ak-hero__logo" src="img/{e(A["logo"])}" alt="Logo Akademii Siatkówki Volley" width="320" height="320">'
+        logo_male = (f'<img class="ak-hero__logo-male" src="img/{e(A["logo"])}" alt="Logo Akademii Siatkówki Volley" width="72" height="72">'
                 if S.jest_plik(A.get("logo")) else "")
         om = A["ochrona_maloletnich"]
         dokument = f'<a class="btn btn--obrys" href="img/{e(om["dokument"])}">Pełne Standardy Ochrony Małoletnich (PDF)</a>' if S.jest_plik(om.get("dokument")) else ""
@@ -1336,20 +1360,14 @@ class Budowa:
 </section>""" if G.get("link") else "")
         ceny_zapis = " lub ".join(f'{c["cena"].replace(" / mies.", "")}' for c in A.get("cennik", []))
         cena_linia = (f"Pierwszy trening jest bezpłatny, potem {e(ceny_zapis)} miesięcznie." if ceny_zapis else "")
-        sekcja_zapisow = f"""<section class="sekcja ak-sekcja ak-sekcja--zapis" id="zapisy" aria-labelledby="zapisy-tytul">
-  <div class="kontener ak-zapis">
-    <div>
-      <p class="ak-zapis__znaczek">Pierwszy trening gratis</p>
-      <h2 class="ak-h2" id="zapisy-tytul">Umów bezpłatny trening próbny</h2>
-      <p class="ak-wstep">Zostaw kontakt, a zaproponujemy termin: wtorek lub czwartek, 16:15, hala przy PSP nr 3 w Kobyłce.</p>
-      <ul class="ak-zapis__punkty">
-        <li><strong>Bezpłatnie, bez zobowiązań.</strong> Umowę podpisujemy na miejscu, w hali – dopiero wtedy, gdy córka będzie chciała trenować siatkówkę.</li>
-        {f'<li><strong>Jasna cena.</strong> {cena_linia}</li>' if cena_linia else ''}
-        <li><strong>Dla dziewcząt z klas 3–6.</strong> Jeśli córka jest młodsza lub starsza, i tak zostaw zgłoszenie – napiszemy, co możemy zaproponować.</li>
-      </ul>
-    </div>
-    <div>
+        karta_zapisu = f"""<div class="ak-hero__formularz ak-sekcja--zapis" id="zapisy" role="region" aria-label="Zapis na bezpłatny trening próbny">
+    <p class="ak-zapis__znaczek">Pierwszy trening gratis</p>
     {formularz}
+    <ul class="ak-zapis__punkty ak-hero__punkty">
+      <li><strong>Bezpłatnie, bez zobowiązań.</strong> Umowę podpisujemy na miejscu, w hali – dopiero wtedy, gdy córka będzie chciała trenować siatkówkę.</li>
+      {f'<li><strong>Jasna cena.</strong> {cena_linia}</li>' if cena_linia else ''}
+      <li><strong>Dla dziewcząt z klas 3–6.</strong> Jeśli córka jest młodsza lub starsza, i tak zostaw zgłoszenie – napiszemy, co możemy zaproponować.</li>
+    </ul>
     <div class="formularz__ramka" data-formularz-ramka></div>
     <details class="ak-rodo" id="rodo">
       <summary>Kto przetwarza dane ze zgłoszenia? (RODO)</summary>
@@ -1360,31 +1378,32 @@ class Budowa:
       Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, sprzeciwu oraz skargi do Prezesa UODO.
       Więcej: <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</p>
     </details>
-    </div>
-  </div>
-</section>"""
+  </div>"""
         tresc = f"""
-<section class="ak-hero" id="o-akademii" aria-labelledby="ak-tytul">
+<section class="ak-hero ak-hero--z-formularzem" id="o-akademii" aria-labelledby="ak-tytul">
   <div class="kontener ak-hero__uklad">
-    <div>
-      <p class="ak-nad">Akademia Siatkówki Volley · Kobyłka</p>
-      <h1 class="ak-tytul" id="ak-tytul">{e(A['haslo'])}</h1>
-      <p class="ak-opis">Siatkówka dla dziewcząt z klas 3–6 w Kobyłce. Zacznij od jednego, bezpłatnego treningu próbnego z zawodniczką 2. ligi kobiet.</p>
-      <div class="ak-przyciski"><a class="btn btn--ak" href="#zapisy">{e(cta)}</a></div>
-      <p class="ak-mikrotekst">Bezpłatnie, bez zobowiązań · oddzwonimy w ciągu 24 godzin</p>
-      {ak_zaufanie}
+    <div class="ak-hero__lewa">
+      <div class="ak-hero__gora">{logo_male}<h1 class="ak-nad ak-nad--h1" id="ak-tytul">Akademia Siatkówki w Kobyłce<span> – siatkówka dla dziewcząt z klas 3–6</span></h1></div>
+      <p class="ak-tytul">{e(A['haslo'])}</p>
+      <p class="ak-opis">Zacznij od jednego, bezpłatnego treningu próbnego z zawodniczką 2. ligi kobiet.</p>
       <ul class="ak-fakty">{hero_fakty}</ul>
+      {ak_zaufanie}
       {f'<p class="ak-hero__tel">Wolisz porozmawiać? <a href="tel:{S.tel_link(k["telefon"])}">Zadzwoń: {e(k["telefon"])}</a></p>' if k.get("telefon") else ''}
-      <p class="ak-hero__male">Na trening wystarczy strój sportowy, buty halowe i butelka wody.</p>
     </div>
-    {logo}
+    {karta_zapisu}
   </div>
   {f'<div class="kontener">{sekcja_grupy}</div>' if sekcja_grupy else ''}
 </section>
-
-{sekcja_zapisow}
 {self.ak_korzysci()}
 {self.ak_start()}
+{self.ak_wybor_klasy(A)}
+<section class="sekcja ak-sekcja" id="cennik" aria-labelledby="cennik-tytul">
+  <div class="kontener">
+    <h2 class="ak-h2" id="cennik-tytul">Cennik</h2>
+    <ul class="ak-ceny">{cennik}</ul>
+    <p class="ak-przypis">Opłata miesięczna. Pierwszy trening jest bezpłatny – po wcześniejszym zapisie.</p>
+  </div>
+</section>
 {self.ak_cta(1)}
 {f"""
 <section class="sekcja ak-sekcja" id="trenerzy" aria-labelledby="trenerzy-tytul">
@@ -1406,14 +1425,6 @@ class Budowa:
 </section>
 {S.faq_html(pytania_ak, "Pytania", "rodziców", "faq--akademia", widoczne=8)}
 {self.ak_cta(3)}
-{self.ak_wybor_klasy(A)}
-<section class="sekcja ak-sekcja" id="cennik" aria-labelledby="cennik-tytul">
-  <div class="kontener">
-    <h2 class="ak-h2" id="cennik-tytul">Cennik</h2>
-    <ul class="ak-ceny">{cennik}</ul>
-    <p class="ak-przypis">Opłata miesięczna. Pierwszy trening jest bezpłatny – po wcześniejszym zapisie.</p>
-  </div>
-</section>
 <section class="sekcja sekcja--ochrona" id="ochrona" aria-labelledby="ochrona-tytul">
   <div class="kontener ochrona">
     <div class="ochrona__ikona" aria-hidden="true">
@@ -1440,7 +1451,7 @@ class Budowa:
                      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zadzwoń</a>'
                      if tel else '<a class="ak-pasek__plan" href="#plan">Plan treningów</a>')
                   + '</nav>')
-        html = S.uklad_akademii("Siatkówka w Kobyłce dla dzieci – Akademia Siatkówki Volley",
+        html = S.uklad_akademii("Akademia Siatkówki Kobyłka – treningi siatkówki dla dziewcząt",
                                 "Treningi siatkówki dla dziewcząt z klas 3–6 w Kobyłce, blisko Wołomina, Marek i Radzymina: "
                                 "wt. i czw. 16:15–17:45. Pierwszy trening gratis – zapisz córkę.",
                                 tresc, p, self.wersja, aktualnosci=bool(na))
@@ -2038,7 +2049,7 @@ class Budowa:
                 continue
             loga = ""
             for s in lista:
-                wnetrze = S.img(p, s.get("logo"), s["nazwa"], "gl-logo__img") or f"<span>{e(s['nazwa'])}</span>"
+                wnetrze = S.img(p, s.get("logo"), s["nazwa"], "gl-logo__img", sizes="160px") or f"<span>{e(s['nazwa'])}</span>"
                 if s.get("www"):
                     loga += (f'<a class="gl-logo" href="{e(s["www"])}" target="_blank" rel="noopener" '
                              f'aria-label="{e(s["nazwa"])} – strona partnera (nowa karta)" data-podpis="Odwiedź stronę partnera ↗">{wnetrze}</a>')
@@ -2115,7 +2126,11 @@ class Budowa:
                 "kadra": sum(1 for z in C.KADRA if z["druzyna"] == GLOWNA)}
         # Strona główna: podstawowy układ (2. liga | Akademia). Wariant C (strona_glowna_c) zostaje w szablonach.
         lider = next((w.get("lp") for w in self.tabela() if w.get("nasz")), None) == 1
-        zapisz("index.html", S.strona_podstawowa("", self.wersja, self.mecz_partnera, lider))
+        # Modernizacja 2026-12: plansze + sekcje pod spodem
+        kadra = sorted([z for z in C.KADRA if z["druzyna"] == GLOWNA], key=lambda z: (not z.get("kapitan"), z["numer"]))
+        zapisz("index.html", S.strona_glowna_v2(
+            "", self.wersja, self.najblizszy, self.mecz_partnera, lider, w, self.tabela(),
+            self.rozegrane[-1] if self.rozegrane else None, kadra, self.newsy[:3], opis_druzyny))
 
     def partner_akademii(self):
         """partner-akademii.html – „Dołącz do nas jako partner Akademii”: krótko o Akademii, współpraca finansowa
@@ -3082,6 +3097,10 @@ def main():
     zapisz(f"{INDEXNOW_KLUCZ}.txt", INDEXNOW_KLUCZ)
 
     nm = b.najblizszy
+    # Mniejsze wersje zdjęć do srcset (po zbudowaniu wszystkich stron – wtedy wiadomo, których potrzeba)
+    ile = S.generuj_warianty(WYJSCIE)
+    if ile:
+        print(f"  Mniejsze wersje zdjęć: {ile}")
     print(f"\nGotowe! Strona jest w folderze: {WYJSCIE}")
     print(f"  Meczów: {len(b.mecze)}, aktualności: {len(b.newsy)}")
     if nm:

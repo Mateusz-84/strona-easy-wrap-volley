@@ -152,12 +152,73 @@ def src_img(p, sciezka):
     return f"{p}img/{sciezka}" + (f"?v={v}" if v else "")
 
 
-def img(p, sciezka, alt, klasa="", lazy=True):
-    """Znacznik <img> albo pusty tekst, gdy pliku nie ma (wtedy CSS pokaże grafikę zastępczą)."""
+# Mniejsze wersje zdjęć (srcset): przeglądarka pobiera rozmiar pasujący do miejsca na ekranie.
+#   Tylko zmniejszanie (bez poprawiania twarzy). Pliki powstają przy budowaniu w strona/img/_w<szer>/…
+#   Bez biblioteki Pillow strona buduje się jak dawniej – bez srcset.
+_SZEROKOSCI = (120, 240, 360, 480, 640)
+_ROZMIARY = {}
+WARIANTY = set()        # (ścieżka, szerokość) do wygenerowania po skopiowaniu img/
+
+
+def _szerokosc(sciezka):
+    if sciezka not in _ROZMIARY:
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(FOLDER, "img", sciezka)) as im:
+                _ROZMIARY[sciezka] = im.width
+        except Exception:
+            _ROZMIARY[sciezka] = 0
+    return _ROZMIARY[sciezka]
+
+
+def srcset(p, sciezka, sizes):
+    """' srcset=… sizes=…' dla zdjęcia z img/ albo pusty tekst (brak Pillow, za mały plik, SVG)."""
+    if not sizes or not jest_plik(sciezka) or not sciezka.lower().endswith((".webp", ".jpg", ".jpeg", ".png")):
+        return ""
+    w = _szerokosc(sciezka)
+    mniejsze = [x for x in _SZEROKOSCI if x < w * 0.85]
+    if not w or not mniejsze:
+        return ""
+    v = wersja_pliku(sciezka)
+    sufiks = f"?v={v}" if v else ""
+    czesci = []
+    for x in mniejsze:
+        WARIANTY.add((sciezka, x))
+        czesci.append(f"{p}img/_w{x}/{sciezka}{sufiks} {x}w")
+    czesci.append(f"{src_img(p, sciezka)} {w}w")
+    return f' srcset="{e(", ".join(czesci))}" sizes="{e(sizes)}"'
+
+
+def generuj_warianty(wyjscie):
+    """Po skopiowaniu img/ do strony: zapisz mniejsze wersje zdjęć użytych z srcset."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return 0
+    ile = 0
+    for sciezka, x in sorted(WARIANTY):
+        cel = os.path.join(wyjscie, "img", f"_w{x}", sciezka)
+        if os.path.isfile(cel):
+            continue
+        try:
+            with Image.open(os.path.join(FOLDER, "img", sciezka)) as im:
+                h = round(im.height * x / im.width)
+                mala = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB").resize((x, h), Image.LANCZOS)
+                os.makedirs(os.path.dirname(cel), exist_ok=True)
+                mala.save(cel, "WEBP", quality=82, method=6)
+                ile += 1
+        except Exception as blad:
+            print("  Uwaga: nie udało się zmniejszyć", sciezka, blad)
+    return ile
+
+
+def img(p, sciezka, alt, klasa="", lazy=True, sizes=None):
+    """Znacznik <img> albo pusty tekst, gdy pliku nie ma (wtedy CSS pokaże grafikę zastępczą).
+    sizes – szerokość na ekranie (np. "(max-width: 599px) 60vw, 290px"): dodaje mniejsze wersje zdjęcia."""
     if not jest_plik(sciezka):
         return ""
     ladowanie = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'<img class="{klasa}" src="{e(src_img(p, sciezka))}" alt="{e(alt)}"{ladowanie}>'
+    return f'<img class="{klasa}" src="{e(src_img(p, sciezka))}"{srcset(p, sciezka, sizes)} alt="{e(alt)}"{ladowanie}>'
 
 
 def inicjaly(nazwa):
@@ -264,7 +325,7 @@ def prezentuje(sekcja, p):
     """„Prezentowane przez [sponsor]” – jeśli w SPONSORZY ustawiono "prezentuje"."""
     for s in C.SPONSORZY.values():
         if s.get("prezentuje") == sekcja:
-            logo = img(p, s.get("logo"), s["nazwa"], "prezentuje__logo") or f"<strong>{e(s['nazwa'])}</strong>"
+            logo = img(p, s.get("logo"), s["nazwa"], "prezentuje__logo", sizes="60px") or f"<strong>{e(s['nazwa'])}</strong>"
             return f'<div class="prezentuje">Prezentowane przez {logo}</div>'
     return ""
 
@@ -425,42 +486,13 @@ def uklad(tytul, opis, tresc, aktywna, p, belka_html, wersja, pelny=None):
     return f"""{glowa(pelny_tytul, opis, p, wersja)}
 <body class="strefa-druzyna">
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
-<div class="belka belka--przejscie"><div class="kontener">
-  <a class="belka__wroc" href="{p or './'}">← volleykobylka.pl</a>
-  <a class="belka__druga" href="{p}akademia.html">Akademia Siatkówki Volley<span class="belka__dopisek"> – siatkówka w Kobyłce dla dzieci</span> ↗</a>
-</div></div>
 {belka_html}
-<header class="naglowek">
-  <div class="kontener">
-    <a class="logo" href="{p}{START_DRUZYNY}">{logo_druzyny(p)}<span class="logo__tekst">{e(C.KLUB['nazwa_krotka'])}<small>Kobyłka</small></span></a>
-    <button class="app-przycisk" type="button" data-instaluj data-aplikacja hidden aria-label="Zainstaluj aplikację Volley Kobyłka" title="Zainstaluj aplikację"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg><span class="app-przycisk__tekst">Aplikacja</span></button>
-    <button class="czcionka-przycisk" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
-    <button class="menu-przycisk" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><span class="ukryte">Menu</span></button>
-    <nav class="menu" id="menu" aria-label="Menu główne"><ul>{menu}<li class="menu__app" data-aplikacja hidden><a href="#" data-instaluj>Pobierz aplikację na telefon</a></li></ul></nav>
-  </div>
-</header>
+{naglowek_klubu(p, aktywna)}
 <main id="tresc">
 {tresc}
 </main>
 {dolny_pasek(p, aktywna)}
-<footer class="stopka">
-  <div class="kontener">
-    <div class="stopka__kolumny">
-      <div><h2>{e(C.KLUB['nazwa'])}</h2><p>{e(C.KLUB['nazwa_prawna'])}<br>{e(C.KLUB['adres'])}</p></div>
-      <div><h2>Kontakt</h2><p><a href="mailto:{e(C.KLUB['email'])}">{e(C.KLUB['email'])}</a>{f"<br>{e(C.KLUB['telefon'])}" if C.KLUB.get('telefon') else ''}</p></div>
-      <div><h2>Obserwuj</h2><ul class="stopka__social">{social_linki("stopka", True)}</ul></div>
-      <div><h2>Na skróty</h2><ul>
-        {skroty}
-        <li><a href="{p}biznes.html">Dla firm</a></li>
-        <li><a href="{p}akademia.html">Akademia Siatkówki Volley →</a></li>
-        <li><a href="{p}akademia.html#ochrona">Ochrona małoletnich</a></li></ul></div>
-    </div>
-    {APLIKACJA_HTML}{przyjaciele_html()}<p class="stopka__lokalnie">{TEKST_LOKALNY}</p>
-    <div class="stopka__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])} · <a href="{p or './'}">volleykobylka.pl</a></span>
-      {licznik_html()}
-      <a href="{p}polityka-prywatnosci.html">Polityka prywatności i cookies</a></div>
-  </div>
-</footer>
+{stopka_klubu(p, APLIKACJA_HTML + przyjaciele_html())}
 </body>
 </html>
 """
@@ -660,7 +692,7 @@ def _obraz_promocji(p, x):
         for k in ("easy-wrap", "miasto", "pit-radwar"):
             s = C.SPONSORZY.get(k)
             if s:
-                loga += img(p, s.get("logo"), "", "gl-www__logo") or ""
+                loga += img(p, s.get("logo"), "", "gl-www__logo", sizes="78px") or ""
         reszta = "".join('<span class="gl-www__kropka"></span>' for _ in range(5))
         return (f'<div class="gl-www" role="img" aria-label="{e(x["alt"])}"><div class="gl-www__pasek"><span></span><span></span><span></span>'
                 f'<em>volleykobylka.pl</em></div><div class="gl-www__tresc"><b>PARTNERZY</b><div class="gl-www__loga">{loga}</div>'
@@ -1195,7 +1227,7 @@ def hero(p, m):
     sponsor = ""
     s = C.SPONSORZY.get(m.get("sponsor_meczu") or "")
     if s:
-        logo = img(p, s.get("logo"), s["nazwa"], "logo-sponsora__img") or e(s["nazwa"])
+        logo = img(p, s.get("logo"), s["nazwa"], "logo-sponsora__img", sizes="80px") or e(s["nazwa"])
         sponsor = f'<div class="hero__sponsor">Partner meczu <span class="logo-sponsora">{logo}</span></div>'
 
     # Jeden główny przycisk, reszta jako lżejsze linki
@@ -1377,7 +1409,8 @@ def adres_profilu(z):
 
 
 def karta_zawodniczki(p, z):
-    zdjecie = img(p, z.get("zdjecie"), f"{z['imie']} {z['nazwisko']} – {z['pozycja'].lower()}, {C.KLUB['nazwa']}", "zawodniczka__foto")
+    zdjecie = img(p, z.get("zdjecie"), f"{z['imie']} {z['nazwisko']} – {z['pozycja'].lower()}, {C.KLUB['nazwa']}", "zawodniczka__foto",
+                  sizes="(max-width: 599px) 62vw, (max-width: 1023px) 34vw, 290px")
     if not zdjecie:  # NIGDY szara sylwetka – inicjały w barwach klubu
         zdjecie = f'<span class="zawodniczka__inicjaly" aria-hidden="true">{e(z["imie"][0] + z["nazwisko"][0])}</span>'
     szczegoly = []
@@ -1766,7 +1799,7 @@ def sciezka_druzyny(p, kadra, wiersz):
     html = "".join(f'<li class="sc__krok{" sc__krok--cel" if i == len(kroki) else ""}"><span class="sc__nr">{i:02d}</span>'
                    f'<h3>{t}</h3><p>{o}</p></li>' for i, (t, o) in enumerate(kroki, 1))
     portrety = "".join(
-        f'<li>{img(p, z["zdjecie"], z["imie"] + " " + z["nazwisko"], "sc__portret")}</li>'
+        f'<li>{img(p, z["zdjecie"], z["imie"] + " " + z["nazwisko"], "sc__portret", sizes="74px")}</li>'
         for z in kadra if jest_plik(z.get("zdjecie")))
     return f"""
 <section class="sekcja sc" id="sciezka" aria-labelledby="sciezka-tytul">
@@ -1839,6 +1872,365 @@ def strona_podstawowa(p, wersja, mecz_partnera=None, lider=False):
     <a href="{p}siatkowka-dla-dzieci-zielonka.html">Zielonki</a> i <a href="{p}siatkowka-dla-dzieci-radzymin.html">Radzymina</a>.</p></div>
   <p class="wybor__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}<a href="{p}terminarz.html">Terminarz</a><a href="{p}kontakt.html">Kontakt</a><a href="{p}polityka-prywatnosci.html">Polityka prywatności</a></p>
 </main>
+</body>
+</html>
+"""
+
+
+# =====================================================================
+# MODERNIZACJA 2026-12 (zaakceptowana 10.12.2026; cofnięcie: git revert commita „Modernizacja strony”)
+#   • jeden nagłówek klubu z prostym menu (strona główna i część drużyny)
+#   • nowa strona główna: plansze 2. liga | Akademia + sekcje pod spodem
+# =====================================================================
+MENU_GLOWNE = [
+    (START_DRUZYNY, "Drużyna"),
+    ("terminarz.html", "Terminarz i wyniki"),
+    ("akademia.html", "Akademia"),
+    ("aktualnosci.html", "Aktualności"),
+    ("biznes.html#partnerzy", "Partnerzy"),
+    ("kontakt.html", "Kontakt"),
+]
+# Druga linia menu na telefonie i w stopce
+MENU_DODATKOWE = [("druzyny.html", "Kadra"), ("o-klubie.html", "O klubie"), ("biznes.html", "Dla firm"),
+                  ("statystyki.html", "Statystyki")]
+
+
+def naglowek_klubu(p, aktywna=None):
+    """Nagłówek klubu: herb + „Volley Kobyłka” (→ strona główna), 6 pozycji menu, przycisk zapisu do Akademii.
+    Na telefonie: herb, przycisk menu; menu otwiera się na cały ekran (A+, aplikacja i social w środku)."""
+    pozycje = ""
+    for plik, nazwa in MENU_GLOWNE:
+        biezaca = ' aria-current="page"' if aktywna and plik.split("#")[0] == aktywna else ""
+        pozycje += f'<li><a href="{p}{plik}"{biezaca}>{e(nazwa)}</a></li>'
+    dodatkowe = "".join(f'<li><a href="{p}{plik}">{e(n)}</a></li>' for plik, n in MENU_DODATKOWE)
+    herb_k = (f'<img src="{p}img/{e(C.KLUB["herb"])}" alt="" width="40" height="48">' if jest_plik(C.KLUB["herb"])
+              else herb_nasz_svg("nk__herb"))
+    return f"""
+<header class="nk">
+  <div class="kontener nk__wnetrze">
+    <a class="nk__logo" href="{p or './'}" aria-label="Volley Kobyłka – strona główna">{herb_k}<span class="nk__nazwa">Volley<small>Kobyłka</small></span></a>
+    <nav class="nk__menu" id="menu" aria-label="Menu główne">
+      <ul class="nk__lista">{pozycje}</ul>
+      <div class="nk__panel">
+        <a class="btn btn--zolty nk__panel-cta" href="{p}akademia.html#zapisy">Zapisz córkę na darmowy trening próbny →</a>
+        <ul class="nk__dodatkowe">{dodatkowe}</ul>
+        <div class="nk__narzedzia">
+          <button class="czcionka-przycisk" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
+          <button class="nk__app" type="button" data-instaluj data-aplikacja hidden>Aplikacja na telefon</button>
+          <span class="nk__social">{social_linki("belka")}</span>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn--zolty nk__cta" href="{p}akademia.html#zapisy" data-cel-akcji="naglowek-zapis">Trening próbny gratis</a>
+    <button class="czcionka-przycisk nk__a" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
+    <button class="menu-przycisk nk__przycisk" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><span class="ukryte">Menu</span></button>
+  </div>
+</header>"""
+
+
+def stopka_klubu(p, dodatki=""):
+    """Wspólna stopka: klub, kontakt (bez wymyślonych numerów – tylko dane z content.py), hala, social, skróty."""
+    A = C.AKADEMIA
+    k = A.get("koordynator") or {}
+    rok = date.today().year
+    tel_ak = (f'<li>Akademia: <a href="tel:{e(k["telefon"].replace(" ", ""))}">{e(k["telefon"])}</a></li>'
+              if k.get("telefon") else "")
+    tel_klub = f'<li>Tel. <a href="tel:{e(C.KLUB["telefon"].replace(" ", ""))}">{e(C.KLUB["telefon"])}</a></li>' if C.KLUB.get("telefon") else ""
+    skroty = "".join(f'<li><a href="{p}{plik}">{e(n)}</a></li>' for plik, n in MENU_GLOWNE + MENU_DODATKOWE)
+    return f"""
+<footer class="sk">
+  <div class="kontener">
+    <div class="sk__kolumny">
+      <div class="sk__klub">
+        <p class="sk__nazwa">Volley Kobyłka</p>
+        <p>{e(C.KLUB['nazwa_prawna'])}<br>{e(C.KLUB['adres'])}</p>
+        <ul class="sk__social">{social_linki("stopka", True)}</ul>
+      </div>
+      <div><h2>Kontakt</h2><ul>
+        <li><a href="mailto:{e(C.KLUB['email'])}">{e(C.KLUB['email'])}</a></li>{tel_klub}
+        <li><a href="mailto:{e(k.get('email') or A.get('zapis_email') or '')}">{e(k.get('email') or A.get('zapis_email') or '')}</a></li>{tel_ak}
+        <li><a href="{p}kontakt.html">Wszystkie dane kontaktowe →</a></li></ul></div>
+      <div><h2>Hala</h2><ul>
+        <li>{e(C.HALA_DOMOWA['nazwa'])}</li><li>{e(C.HALA_DOMOWA['adres'])}</li>
+        <li><a href="{e(C.HALA_DOMOWA['mapa'])}" target="_blank" rel="noopener">Pokaż na mapie ↗</a></li></ul></div>
+      <div><h2>Na skróty</h2><ul class="sk__skroty">{skroty}</ul></div>
+    </div>
+    {dodatki}
+    <div class="sk__seo"><h2>Klub siatkarski w Kobyłce</h2>
+      <p>Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze
+      oraz Akademia Siatkówki Volley – szkółka siatkarska z treningami siatkówki dla dzieci (dziewczęta z klas 3–6).
+      Mecze i treningi odbywają się w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Na treningi zapraszamy też dzieci
+      z <a href="{p}siatkowka-dla-dzieci-wolomin.html">Wołomina</a>, <a href="{p}siatkowka-dla-dzieci-marki.html">Marek</a>,
+      <a href="{p}siatkowka-dla-dzieci-zielonka.html">Zielonki</a> i <a href="{p}siatkowka-dla-dzieci-radzymin.html">Radzymina</a>.</p></div>
+    <div class="sk__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}
+      <a href="{p}akademia.html#ochrona">Ochrona małoletnich</a><a href="{p}polityka-prywatnosci.html">Polityka prywatności i cookies</a></div>
+  </div>
+</footer>"""
+
+
+_DNI_MN = {"poniedziałek": "poniedziałki", "wtorek": "wtorki", "środa": "środy", "czwartek": "czwartki",
+           "piątek": "piątki", "sobota": "soboty", "niedziela": "niedziele"}
+
+
+def dni_mn(harmonogram):
+    """[{dzien: "wtorek"}, {dzien: "czwartek"}] → „wtorki i czwartki” (kolejność z harmonogramu, bez powtórzeń)."""
+    dni = []
+    for x in harmonogram:
+        d = _DNI_MN.get(x["dzien"].lower(), x["dzien"])
+        if d not in dni:
+            dni.append(d)
+    return " i ".join(dni)
+
+
+def gl2_mecz(p, m, mecz_partnera=None):
+    """Sekcja „Najbliższy mecz”: herby, data, hala, odliczanie i przyciski. Gospodarz pierwszy."""
+    if not m:
+        return ""
+    gosp, gosc = m["strony"]
+    d = m["data"]
+    kiedy = f'{DNI[d.weekday()]}, {data_pl(d, False)}'
+    miejsce = skrot_hali(m.get("hala")) or ("" if not m["u_siebie"] else C.HALA_DOMOWA["nazwa"])
+    adres = m.get("adres") or ("" if not m["u_siebie"] else C.HALA_DOMOWA["adres"])
+    mapa = ("https://www.google.com/maps/search/?api=1&query=" + "+".join(adres.split())) if adres else None
+    druz = lambda t: (f'<div class="gm__druzyna">{herb(p, t, "gm__herb")}<strong>{e(t.get("krotko") or t["nazwa"])}</strong></div>') if t else ""
+    start = iso_pl(d, m.get("godzina"))
+    licznik = (f'<div class="gm__licznik" data-odliczanie="{start}" aria-label="Do meczu zostało">'
+               '<span><b data-j="d">0</b>dni</span><span><b data-j="h">00</b>godz.</span>'
+               '<span><b data-j="m">00</b>min</span></div>') if m.get("godzina") else ""
+    przyciski = ""
+    if mapa:
+        przyciski += f'<a class="btn btn--obrys gm__btn" href="{e(mapa)}" target="_blank" rel="noopener">Dojazd ↗</a>'
+    przyciski += f'<a class="btn btn--obrys gm__btn" href="{p}terminarz.html#w-telefonie">Dodaj do kalendarza</a>'
+    if C.KLUB.get("wyniki_na_zywo"):
+        przyciski += f'<a class="btn btn--zolty gm__btn" href="{e(C.KLUB["wyniki_na_zywo"])}" target="_blank" rel="noopener">Wynik na żywo ↗</a>'
+    dom = ""
+    if mecz_partnera and mecz_partnera is not m:
+        mp = mecz_partnera
+        dom = (f'<p class="gm__dom">Najbliższy mecz w Kobyłce: <strong>{e(DNI[mp["data"].weekday()].lower())}, '
+               f'{e(data_pl(mp["data"], False))}{" · " + e(mp["godzina"]) if mp.get("godzina") else ""}</strong> – '
+               f'{e(mp["strony"][1].get("krotko") or mp["strony"][1]["nazwa"])}'
+               f'{" · wstęp wolny" if C.KLUB.get("wstep_wolny") else ""}. '
+               f'<a href="{p}biznes.html#partner-meczu">Zostań partnerem tego meczu →</a></p>')
+    elif m["u_siebie"] and C.KLUB.get("wstep_wolny"):
+        dom = '<p class="gm__dom">Gramy u siebie – <strong>wstęp wolny</strong>. Zapraszamy do hali!</p>'
+    return f"""
+<section class="gm" id="najblizszy-mecz" aria-labelledby="gm-tytul">
+  <div class="kontener">
+    <div class="gm__karta{' gm__karta--wyjazd' if not m['u_siebie'] else ''}">
+      <div class="gm__gora"><h2 class="gm__tytul" id="gm-tytul">Najbliższy mecz</h2>
+        <span class="gm__znacznik">{'U siebie' if m['u_siebie'] else 'Wyjazd'}</span>
+        <span class="gm__liga">{e(C.DRUZYNY['seniorki']['liga'])}</span></div>
+      <div class="gm__srodek">
+        {druz(gosp)}
+        <div class="gm__kiedy"><span class="gm__dzien">{e(kiedy)}</span><span class="gm__godz">{e(m.get('godzina') or 'godz. wkrótce')}</span>{licznik}</div>
+        {druz(gosc)}
+      </div>
+      {f'<p class="gm__miejsce">{e(miejsce)}{" · " + e(adres) if adres else ""}</p>' if miejsce or adres else ''}
+      <div class="gm__przyciski">{przyciski}</div>
+    </div>
+    {dom}
+  </div>
+</section>"""
+
+
+def gl2_druzyna(p, wiersz, tabela, ostatni, kadra, opis_druzyny):
+    """Sekcja drużyny na stronie głównej: liczby sezonu, początek tabeli, ostatni wynik i zdjęcia zawodniczek."""
+    liczby = ""
+    if wiersz:
+        w = wiersz
+        liczby = "".join(f'<li><strong>{e(v)}</strong><span>{e(t)}</span></li>' for v, t in [
+            (f'{w["lp"]}.', "miejsce"), (w["pkt"], "punktów"), (f'{w["zwyciestwa"]}/{w["mecze"]}', "wygranych"),
+            (f'{w["sety_plus"]}:{w["sety_minus"]}', "sety")])
+        liczby = f'<ul class="gd__liczby">{liczby}</ul>'
+    wiersze = ""
+    pokaz = tabela[:5]
+    if wiersz and wiersz not in pokaz:
+        pokaz = tabela[:4] + [wiersz]
+    for t in pokaz:
+        d = opis_druzyny(t["nazwa"])
+        wiersze += (f'<tr{" class=nasz" if t["nasz"] else ""}><td>{t["lp"]}</td><td><span class="tabela__druzyna">'
+                    f'{herb(p, d, "tabela__herb")}{e(d["krotko"])}</span></td><td>{t["mecze"]}</td><td class="pkt">{t["pkt"]}</td></tr>')
+    tab = (f'<table class="gd__tabela"><caption class="ukryte">Początek tabeli</caption><thead><tr><th scope="col">#</th>'
+           f'<th scope="col">Drużyna</th><th scope="col" title="Mecze">M</th><th scope="col">Pkt</th></tr></thead>'
+           f'<tbody>{wiersze}</tbody></table>') if wiersze else ""
+    ost = ""
+    if ostatni:
+        g, h = ostatni["strony"]
+        ost = (f'<div class="gd__ostatni"><span class="gd__ost-et{"" if ostatni["wygrana"] else " gd__ost-et--p"}">'
+               f'Ostatni mecz · {"wygrana" if ostatni["wygrana"] else "porażka"}</span>'
+               f'<strong class="gd__ost-wynik">{e(ostatni["wynik"])}</strong>'
+               f'<span class="gd__ost-pary">{e(g["krotko"])} – {e(h["krotko"])}</span>{sety_html(ostatni)}</div>')
+    zdjecia = "".join(
+        f'<li><a href="{p}{adres_profilu(z)}">{img(p, z["zdjecie"], "", "gd__foto", sizes="(max-width: 899px) 46vw, 200px")}'
+        f'<span class="gd__nr">{z["numer"]}</span><span class="gd__imie">{e(z["imie"])} <b>{e(z["nazwisko"])}</b></span>'
+        f'<span class="gd__poz">{e(z.get("pozycja") or "")}</span></a></li>'
+        for z in kadra[:6] if jest_plik(z.get("zdjecie")))
+    return f"""
+<section class="gd" id="druzyna" aria-labelledby="gd-tytul">
+  <div class="kontener">
+    <div class="gd__naglowek"><p class="gd__nad">2. liga kobiet · sezon 2026/27</p>
+      <h2 class="gd__tytul" id="gd-tytul">Easy Wrap Volley <span>Kobyłka</span></h2>
+      <a class="gd__link" href="{p}{START_DRUZYNY}">Strona drużyny →</a></div>
+    <div class="gd__siatka">
+      <div class="gd__panel">{liczby}{tab}<a class="gd__link-tab" href="{p}terminarz.html#tabela">Pełna tabela i terminarz →</a></div>
+      {ost}
+    </div>
+    {f'<ul class="gd__kadra">{zdjecia}</ul>' if zdjecia else ''}
+    <p class="gd__cta"><a class="btn btn--granat" href="{p}druzyny.html">Poznaj całą kadrę →</a></p>
+  </div>
+</section>"""
+
+
+def gl2_akademia(p):
+    """Sekcja Akademii na stronie głównej – fakty z content.AKADEMIA, trenerka, zapis i telefon."""
+    A = C.AKADEMIA
+    h = A.get("harmonogram") or []
+    dni = dni_mn(h)
+    godz = f'{h[0]["od"]}–{h[0]["do"]}' if h else ""
+    tr = (A.get("trenerzy") or [{}])[0]
+    k = A.get("koordynator") or {}
+    ceny = A.get("cennik") or []
+    od = min((c["cena"] for c in ceny), key=lambda s: int("".join(ch for ch in s if ch.isdigit()) or 0)) if ceny else None
+    fakty = [("Dla kogo", "dziewczęta z klas 3–6"), ("Kiedy", f"{dni}, {godz}" if dni else ""),
+             ("Gdzie", "hala przy PSP nr 3 w Kobyłce"), ("Start", "pierwszy trening gratis")]
+    if od:
+        fakty.append(("Cena", f"od {od}"))
+    fakty_html = "".join(f'<li><span>{e(a)}</span><strong>{e(b)}</strong></li>' for a, b in fakty if b)
+    trenerka = ""
+    if tr.get("imie"):
+        foto = img(p, tr.get("zdjecie"), "", "ga__trenerka-foto") if jest_plik(tr.get("zdjecie")) else ""
+        trenerka = (f'<figure class="ga__trenerka">{foto}<figcaption><strong>{e(tr["imie"])} {e(tr["nazwisko"])}</strong>'
+                    f'<span>prowadzi zajęcia · rozgrywająca Easy Wrap Volley w 2. lidze</span></figcaption></figure>')
+    logo = (f'<img class="ga__logo" src="{p}img/{e(A["logo"])}" alt="" width="120" height="120" loading="lazy">'
+            if jest_plik(A.get("logo")) else "")
+    tel = (f'<a class="btn btn--obrys btn--jasny" href="tel:{e(k["telefon"].replace(" ", ""))}">Zadzwoń: {e(k["telefon"])}</a>'
+           if k.get("telefon") else "")
+    return f"""
+<section class="ga" id="akademia" aria-labelledby="ga-tytul">
+  <div class="kontener ga__siatka">
+    <div class="ga__tekst">
+      <div class="ga__nad">{logo}<p>Akademia Siatkówki Volley</p></div>
+      <h2 class="ga__tytul" id="ga-tytul">Siatkówka dla dziewcząt <span>w Kobyłce</span></h2>
+      <p class="ga__opis">Pierwsze odbicia, gry i drużyna. Zajęcia prowadzi zawodniczka, która sama gra w 2. lidze.
+      Zacznij od jednego, bezpłatnego treningu próbnego.</p>
+      <ul class="ga__fakty">{fakty_html}</ul>
+      <div class="ga__przyciski"><a class="btn btn--zolty" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-ak-zapis">Zapisz córkę na darmowy trening próbny →</a>{tel}</div>
+      <a class="ga__link" href="{p}akademia.html">Wszystko o Akademii: cennik, plan, FAQ →</a>
+    </div>
+    {trenerka}
+  </div>
+</section>"""
+
+
+def karta_newsa_v(p, n, folder="aktualnosci"):
+    """Karta aktualności w pionie: zdjęcie u góry (całe, bez ucinania napisów z grafik), kategoria, data, tytuł."""
+    d = date.fromisoformat(n["data"])
+    foto = (img(p, n.get("zdjecie"), "", "nv__img", sizes="(max-width: 639px) 112px, (max-width: 899px) 50vw, (max-width: 1199px) 33vw, 390px")
+            if jest_plik(n.get("zdjecie")) else "")
+    if not foto:
+        foto = f'<img class="nv__herb" src="{p}img/herby/easy-wrap-volley.webp" alt="" loading="lazy">'
+    return (f'<a class="nv" href="{p}{folder}/{e(n["adres"])}.html" data-kategoria="{e(n["kategoria"].lower())}">'
+            f'<span class="nv__foto">{foto}</span><span class="nv__tekst"><span class="nv__meta"><span class="nv__kat">{e(n["kategoria"])}</span>'
+            f'<time datetime="{d.isoformat()}">{e(data_pl(d))}</time></span><h3 class="nv__tytul">{e(n["tytul"])}</h3></span></a>')
+
+
+def gl2_newsy(p, newsy):
+    if not newsy:
+        return ""
+    return f"""
+<section class="gn" aria-labelledby="gn-tytul">
+  <div class="kontener">
+    <div class="gn__naglowek"><h2 class="gn__tytul" id="gn-tytul">Aktualności</h2><a class="gd__link" href="{p}aktualnosci.html">Wszystkie aktualności →</a></div>
+    <div class="gn__siatka">{''.join(karta_newsa_v(p, n) for n in newsy)}</div>
+  </div>
+</section>"""
+
+
+def gl2_partnerzy(p):
+    """Pas partnerów: Partner Główny większy, reszta w równych kafelkach (bez powtórzeń)."""
+    tyt = [s for s in C.SPONSORZY.values() if s["poziom"] == "tytularny"]
+    reszta = [s for s in C.SPONSORZY.values() if s["poziom"] != "tytularny"]
+    def logo(s, kl):
+        wn = img(p, s.get("logo"), s["nazwa"], "gp__img", sizes="320px" if "duze" in kl else "110px") or f"<span>{e(s['nazwa'])}</span>"
+        if s.get("www"):
+            return f'<a class="{kl}" href="{e(s["www"])}" target="_blank" rel="noopener" title="{e(s["nazwa"])}">{wn}</a>'
+        return f'<span class="{kl}" title="{e(s["nazwa"])}">{wn}</span>'
+    return f"""
+<section class="gp" id="partnerzy" aria-labelledby="gp-tytul">
+  <div class="kontener">
+    <div class="gn__naglowek"><h2 class="gn__tytul" id="gp-tytul">Partnerzy klubu</h2><a class="gd__link" href="{p}biznes.html">Dołącz do partnerów →</a></div>
+    <div class="gp__uklad">
+      <div class="gp__glowny"><span class="gp__et">Partner Główny</span>{''.join(logo(s, 'gp__logo gp__logo--duze') for s in tyt)}</div>
+      <div class="gp__siatka">{''.join(logo(s, 'gp__logo') for s in reszta)}</div>
+    </div>
+  </div>
+</section>"""
+
+
+def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=None, tabela=(), ostatni=None,
+                     kadra=(), newsy=(), opis_druzyny=None):
+    """volleykobylka.pl – strona główna: plansze 2. liga | Akademia (układ wybrany przez klub) + sekcje pod spodem."""
+    A = C.AKADEMIA
+    logo_ak = (f'<img class="w2__logo-ak" src="{p}img/{e(A["logo"])}" alt="" width="200" height="200">'
+               if jest_plik(A.get("logo")) else "")
+    mp = opis_meczu_partnera(mecz_partnera)
+    kogo = "do lidera" if lider else "do nas"
+    tekst_partnera = (f'<span class="wybor__partner-glowny">Dołącz {kogo} jako partner meczu →</span>'
+                      + (f'<span class="wybor__partner-mecz">z {e(mp["krotko"])} · {e(mp["dzien"].lower())}, {e(mp["data"])}</span>' if mp else ""))
+    # Zdjęcie zawodniczki na planszy drużyny: codziennie inna zawodniczka z kadry (bez JS, bez podwójnego pobierania).
+    #   Prawdziwe zdjęcia z sesji – tylko wycięte tło, bez zmian twarzy.
+    z_foto = [z for z in kadra if jest_plik(z.get("zdjecie"))]
+    postacie = ""
+    if z_foto:
+        z = z_foto[date.today().toordinal() % len(z_foto)]
+        postacie = (f'<img class="w2__postac" src="{src_img(p, z["zdjecie"])}" alt="" width="368" height="450" fetchpriority="high">'
+                    f'<span class="w2__podpis">#{z["numer"]} {e(z["imie"])} {e(z["nazwisko"])}</span>')
+    znaczek = (f'Lider 2. ligi kobiet · grupa 2' if lider else C.DRUZYNY['seniorki']['liga'])
+    h = A.get("harmonogram") or []
+    witryna = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Volley Kobyłka",
+                          "alternateName": ["KS Volley Kobyłka", C.KLUB["nazwa_prawna"], "Easy Wrap Volley Kobyłka"],
+                          "url": C.KLUB["adres_strony"].rstrip("/") + "/", "inLanguage": "pl-PL"}, ensure_ascii=False)
+    return f"""{glowa("Volley Kobyłka – klub siatkarski: 2. liga kobiet i Akademia",
+                 "Volley Kobyłka – klub siatkarski w Kobyłce: Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki "
+                 "dla dziewcząt z klas 3–6. Pierwszy trening gratis. Hala przy PSP nr 3 w Kobyłce.", p, wersja)}
+<body class="strefa-glowna">
+<script type="application/ld+json">{witryna}</script>
+<a class="przeskocz" href="#tresc">Przejdź do treści</a>
+{naglowek_klubu(p, "")}
+<main id="tresc">
+  <h1 class="ukryte">Volley Kobyłka – klub siatkarski w Kobyłce: Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki Volley</h1>
+  <section class="w2" aria-label="Wybierz: drużyna albo Akademia">
+    <div class="w2__pole w2__pole--druzyna">
+      <div class="w2__tresc">
+        <span class="w2__znaczek">{e(znaczek)}</span>
+        <a class="w2__nazwa" href="{p}{START_DRUZYNY}">Easy Wrap Volley<small>Kobyłka</small></a>
+        <p class="w2__opis">Siatkarki z Kobyłki. Mecze w hali przy PSP nr 3{' – wstęp wolny' if C.KLUB.get('wstep_wolny') else ''}.</p>
+        <span class="w2__przyciski">
+          <a class="wybor__partner" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">{tekst_partnera}</a>
+          <a class="wybor__drugi" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze, tabela i drużyna →</a>
+        </span>
+      </div>
+      <div class="w2__postacie" aria-hidden="true">{postacie}</div>
+    </div>
+    <div class="w2__pole w2__pole--akademia">
+      <div class="w2__tresc">
+        <span class="w2__ak-gora">{logo_ak}<span class="w2__znaczek w2__znaczek--ak">Pierwszy trening gratis</span></span>
+        <a class="w2__nazwa" href="{p}akademia.html">Akademia Siatkówki<small>Volley</small></a>
+        <p class="w2__opis">Siatkówka dla dziewcząt z klas 3–6{(', ' + dni_mn(h) + ' ' + h[0]["od"]) if h else ''}.</p>
+        <span class="w2__przyciski">
+          <a class="btn btn--zolty wybor__cta" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-zapis">Zapisz córkę na darmowy trening próbny →</a>
+          <a class="wybor__drugi" href="{p}partner-akademii.html" data-cel-akcji="glowna-partner-akademii">Dołącz do nas jako partner Akademii →</a>
+        </span>
+      </div>
+    </div>
+  </section>
+  {gl2_mecz(p, m, mecz_partnera)}
+  {gl2_druzyna(p, wiersz, list(tabela), ostatni, list(kadra), opis_druzyny) if opis_druzyny else ''}
+  {gl2_akademia(p)}
+  {gl2_newsy(p, list(newsy))}
+  {gl2_partnerzy(p)}
+</main>
+{stopka_klubu(p)}
 </body>
 </html>
 """

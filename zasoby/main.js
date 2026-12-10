@@ -67,6 +67,9 @@ window.vkLicznik = (function () {
   var menu = document.getElementById('menu');
   if (przycisk && menu) {
     var ustawMenu = function (otwarte) {
+      // Menu na cały ekran zaczyna się tuż pod nagłówkiem (nad nagłówkiem bywa pasek meczu)
+      var nag = przycisk.closest('header');
+      if (otwarte && nag) document.documentElement.style.setProperty('--nk-dol', Math.round(nag.getBoundingClientRect().bottom) + 'px');
       menu.classList.toggle('otwarte', otwarte);
       document.body.classList.toggle('menu-otwarte', otwarte);   // tło się nie przewija
       przycisk.setAttribute('aria-expanded', otwarte);
@@ -1209,7 +1212,13 @@ window.vkLicznik = (function () {
       '<span><b>Volley Kobyłka</b> jako aplikacja na telefonie</span>' +
       '<button type="button" class="aplikacja-pasek__tak">Pobierz</button>' +
       '<button type="button" class="aplikacja-pasek__nie" aria-label="Nie teraz">×</button>';
-    document.body.appendChild(p);
+    // Podpowiedź nie zasłania pierwszego ekranu (nagłówka i przycisków) – pojawia się dopiero po przewinięciu
+    var pokazPasek = function () {
+      if (window.scrollY < window.innerHeight * 0.9) return;
+      window.removeEventListener('scroll', pokazPasek);
+      document.body.appendChild(p);
+    };
+    window.addEventListener('scroll', pokazPasek, { passive: true });
     p.querySelector('.aplikacja-pasek__tak').addEventListener('click', function () { instaluj(); p.hidden = true; zapisz('vk-app-odlozono', String(Date.now())); });
     p.querySelector('.aplikacja-pasek__nie').addEventListener('click', function () { p.hidden = true; zapisz('vk-app-odlozono', String(Date.now())); });
   }
@@ -1337,4 +1346,48 @@ window.vkLicznik = (function () {
     var pierwsze = cel.querySelector('input:not([type=hidden]):not(.ukryte)');
     if (pierwsze) setTimeout(function () { try { pierwsze.focus({ preventScroll: true }); } catch (e) { pierwsze.focus(); } }, 450);
   });
+})();
+
+/* =====================================================================
+   MODERNIZACJA 2026-12: odliczanie do najbliższego meczu (sekcja na stronie głównej)
+   ===================================================================== */
+(function () {
+  document.querySelectorAll('[data-odliczanie]').forEach(function (el) {
+    var cel = new Date(el.getAttribute('data-odliczanie')).getTime();
+    if (isNaN(cel)) { el.hidden = true; return; }
+    var dwa = function (n) { return (n < 10 ? '0' : '') + n; };
+    function tik() {
+      var r = cel - Date.now();
+      if (r <= 0) { el.hidden = true; return; }
+      el.querySelector('[data-j="d"]').textContent = Math.floor(r / 864e5);
+      el.querySelector('[data-j="h"]').textContent = dwa(Math.floor(r % 864e5 / 36e5));
+      el.querySelector('[data-j="m"]').textContent = dwa(Math.floor(r % 36e5 / 6e4));
+    }
+    tik();
+    setInterval(tik, 30000);
+  });
+})();
+
+/* MODERNIZACJA 2026-12: aktualności – filtr kategorii i „Pokaż starsze” (bez JS widać wszystkie wpisy) */
+(function () {
+  var lista = document.querySelector('[data-an-lista]');
+  if (!lista) return;
+  var karty = Array.prototype.slice.call(lista.querySelectorAll('.nv'));
+  var wiecej = document.querySelector('[data-an-wiecej]');
+  var filtr = '', limit = 12;
+  function pokaz() {
+    var pasujace = karty.filter(function (k) { return !filtr || k.getAttribute('data-kategoria') === filtr; });
+    karty.forEach(function (k) { k.hidden = true; });
+    pasujace.forEach(function (k, i) { k.hidden = i >= limit; });
+    if (wiecej) wiecej.hidden = pasujace.length <= limit;
+  }
+  document.querySelectorAll('.an-filtr[data-filtr]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filtr = b.getAttribute('data-filtr'); limit = 12;
+      document.querySelectorAll('.an-filtr[data-filtr]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      pokaz();
+    });
+  });
+  if (wiecej) wiecej.addEventListener('click', function () { limit += 12; pokaz(); });
+  pokaz();
 })();
