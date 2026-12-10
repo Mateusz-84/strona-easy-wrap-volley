@@ -2591,3 +2591,5 @@ body.menu-otwarte .dolny-pasek,body.menu-otwarte .aplikacja-pasek{display:none}
 .ak-hero__punkty{margin:16px 4px 6px;font-size:16px}
 .ak-hero__punkty li{color:rgba(255,255,255,.92)}
 .ak-hero__punkty strong{color:var(--ak-zolty)}
+/* Nagłówek klubu: między 1024 a 1179 px menu jest jeszcze schowane – przycisk menu musi być widoczny */
+@media (min-width:1024px) and (max-width:1179px){.nk .menu-przycisk{display:grid}}
