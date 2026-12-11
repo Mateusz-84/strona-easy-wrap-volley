@@ -57,7 +57,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-10T23:25",
+  "pobrano": "2026-12-11T15:53",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -286,14 +286,14 @@
     },
     {
      "lp": 3,
-     "male_minus": 907,
-     "male_plus": 1039,
-     "mecze": 12,
+     "male_minus": 1000,
+     "male_plus": 1134,
+     "mecze": 13,
      "nasz": false,
      "nazwa": "TECHBAU Orlęta Raszyn",
-     "pkt": 27,
-     "sety_minus": 14,
-     "sety_plus": 31,
+     "pkt": 28,
+     "sety_minus": 17,
+     "sety_plus": 33,
      "zwyciestwa": 9
     },
     {
@@ -334,15 +334,15 @@
     },
     {
      "lp": 7,
-     "male_minus": 995,
-     "male_plus": 950,
-     "mecze": 12,
+     "male_minus": 1090,
+     "male_plus": 1043,
+     "mecze": 13,
      "nasz": false,
      "nazwa": "Libero VIP Gwarant Aleksandrów Łódzki",
-     "pkt": 17,
-     "sety_minus": 24,
-     "sety_plus": 20,
-     "zwyciestwa": 6
+     "pkt": 19,
+     "sety_minus": 26,
+     "sety_plus": 23,
+     "zwyciestwa": 7
     },
     {
      "lp": 8,
@@ -807,6 +807,12 @@
      "gosc": "EASY WRAP Volley Kobyłka",
      "gospodarz": "AZS AWF Varsovia",
      "wynik": "3:2"
+    },
+    {
+     "data": "2026-12-05",
+     "gosc": "Libero VIP Gwarant Aleksandrów Łódzki",
+     "gospodarz": "TECHBAU Orlęta Raszyn",
+     "wynik": "2:3"
     },
     {
      "data": "2026-12-05",
