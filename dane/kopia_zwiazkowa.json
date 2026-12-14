@@ -57,7 +57,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-14T05:58",
+  "pobrano": "2026-12-14T23:18",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -187,8 +187,8 @@
    },
    {
     "data": "2026-12-19",
-    "godzina": null,
-    "godzina_pewna": false,
+    "godzina": "18:00",
+    "godzina_pewna": true,
     "gosc": "EASY WRAP Volley Kobyłka",
     "gospodarz": "TPS Bielsk Podlaski",
     "id": "/system/mecz/221/",
