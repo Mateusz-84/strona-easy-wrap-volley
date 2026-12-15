@@ -7,7 +7,7 @@
 #   • dodatkowo na serwer FTP – tylko gdy wpiszesz dane FTP (sekrety).
 #
 #  Kiedy działa:
-#   • co 2 godziny (od rana do północy),
+#   • według harmonogramu poniżej (GitHub często opóźnia lub pomija część uruchomień),
 #   • po każdej zmianie plików w repozytorium (np. edycji content.py),
 #   • ręcznie: zakładka Actions → „Aktualizacja strony” → Run workflow.
 #

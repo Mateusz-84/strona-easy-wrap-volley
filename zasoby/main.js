@@ -295,8 +295,41 @@ window.vkLicznik = (function () {
             return stan[k] !== 'wszystkie' && m.dataset[k] !== stan[k];
           });
         });
+        lista.dispatchEvent(new Event("mecze-zmiana"));
       });
     });
+  });
+
+  /* ---------------------------------------------------------------
+     TERMINARZ NA TELEFONIE: w każdej liście widać 5 meczów,
+     resztę odsłania przycisk (bez JavaScriptu widać wszystkie)
+     --------------------------------------------------------------- */
+  document.querySelectorAll(".mecze--siatka").forEach(function (lista) {
+    var ILE = 5, telefon = window.matchMedia("(max-width:599px)"), rozwiniete = false;
+    var karty = lista.querySelectorAll(".mecz");
+    if (karty.length <= ILE) return;
+    var pasek = document.createElement("p"), b = document.createElement("button");
+    pasek.className = "mecze__wiecej"; b.type = "button"; b.className = "btn btn--granat";
+    pasek.appendChild(b); lista.after(pasek);
+    function pokaz() {
+      var nr = 0;
+      karty.forEach(function (m) {
+        if (!m.hidden) nr++;
+        m.classList.toggle("mecz--nadmiar", telefon.matches && !rozwiniete && !m.hidden && nr > ILE);
+      });
+      pasek.hidden = !telefon.matches || rozwiniete || nr <= ILE;
+      b.textContent = "Pokaż wszystkie mecze (" + nr + ")";
+    }
+    b.addEventListener("click", function () {
+      var pierwsza = lista.querySelector(".mecz--nadmiar");
+      rozwiniete = true; pokaz();
+      var link = pierwsza && pierwsza.querySelector("a");
+      if (link) link.focus({ preventScroll: true });      // klawiatura: dalej od pierwszej odsłoniętej karty
+    });
+    var grupa = lista.closest("[data-filtrowanie]");
+    if (grupa) grupa.addEventListener("mecze-zmiana", pokaz);
+    telefon.addEventListener("change", pokaz);
+    pokaz();
   });
 
   /* ---------------------------------------------------------------

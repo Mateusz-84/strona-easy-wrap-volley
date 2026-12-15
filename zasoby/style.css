@@ -36,6 +36,10 @@
   --r-m:18px;               /* średnie: karty, tabele, kafelki */
   --r-l:28px;               /* duże: panele, plakaty, bloki */
   --r-pill:999px;           /* pigułka: przyciski, filtry, etykiety */
+  /* Tło pól Akademii z białym i żółtym tekstem. Nie rozjaśniaj: przy jaśniejszym niebieskim
+     żółte napisy stają się nieczytelne (wymagany kontrast 4,5:1). Poświata zostaje w samym rogu. */
+  --ak-tlo:radial-gradient(38% 34% at 100% 0%,rgba(255,214,90,.08) 0,transparent 100%),linear-gradient(160deg,#17549F 0%,#14509A 50%,#0F4288 100%);
+  --ak-tlo-baner:radial-gradient(34% 60% at 100% 0%,rgba(255,214,90,.08) 0,transparent 100%),linear-gradient(135deg,#0E3C8C,#17549F);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
@@ -791,7 +795,7 @@ a.logo-sp:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--blek
 .wybor__pole{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:36px 20px;text-align:center;text-decoration:none;overflow:hidden;isolation:isolate;transition:flex-grow .4s}
 .wybor__pole::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paski);opacity:.9}
 .wybor__pole--druzyna{background:var(--tlo-granat);color:#fff}
-.wybor__pole--akademia{background:radial-gradient(70% 80% at 80% 15%,rgba(255,214,90,.35) 0,transparent 60%),linear-gradient(160deg,#3F9BFF 0%,#1C6FD1 55%,#1257A8 100%);color:#fff}
+.wybor__pole--akademia{background:var(--ak-tlo);color:#fff}
 .wybor__logo{height:clamp(110px,22vh,220px);width:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35));transition:transform .35s}
 .wybor__logo--okragle{width:clamp(110px,22vh,220px);height:auto;border-radius:50%}
 .wybor__nazwa{font-family:var(--font-naglowki);font-size:clamp(40px,7vw,76px);line-height:.88;letter-spacing:.01em}
@@ -834,7 +838,7 @@ a.logo-sp:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--blek
 .btn--ak{background:var(--ak-zolty);color:var(--ak-ciemny)}
 .btn--jasny{color:#fff}
 .btn--fb{background:#0B5FCC;color:#fff}
-.ak-hero{background:radial-gradient(60% 70% at 85% 20%,rgba(255,214,90,.28) 0,transparent 60%),linear-gradient(160deg,#3F9BFF 0%,var(--ak) 55%,var(--ak-ciemny) 100%);color:#fff;padding:40px 0 48px;border-radius:0 0 var(--r-l) var(--r-l);position:relative;overflow:hidden}
+.ak-hero{background:var(--ak-tlo);color:#fff;padding:40px 0 48px;border-radius:0 0 var(--r-l) var(--r-l);position:relative;overflow:hidden}
 .ak-hero::before{content:"";position:absolute;inset:0;background:var(--paski);pointer-events:none}
 .ak-hero .kontener{position:relative}
 .ak-hero__uklad{display:grid;gap:28px;align-items:center}
@@ -1344,7 +1348,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
   display:grid;place-items:center;font-family:var(--font-naglowki);font-size:28px;line-height:1}
 .ak-sciezka h3{font-size:32px;line-height:1;color:var(--ak-ciemny,#0E3C8C);margin:4px 0 8px}
 .ak-sciezka p{margin:0;font-size:17px;line-height:1.55}
-.ak-sciezka__cel{background:linear-gradient(135deg,#0E3C8C,#1C6FD1)!important;color:#fff}
+.ak-sciezka__cel{background:linear-gradient(135deg,#0E3C8C,#1857A6)!important;color:#fff}
 .ak-sciezka__cel h3{color:var(--zolty)}
 .ak-sciezka__cel .ak-sciezka__nr{background:var(--zolty);color:#0E3C8C}
 .ak-sciezka__link{display:inline-block;margin-top:12px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
@@ -1430,7 +1434,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .art-zrodla p{margin:0}
 .art-autor__nad{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#1C6FD1;margin:0 0 4px}
 .art-autor p{margin:0}
-.ak-ramka{background:linear-gradient(135deg,#0E3C8C,#1C6FD1);color:#fff;border-radius:22px;padding:24px 22px;margin:28px 0}
+.ak-ramka{background:linear-gradient(135deg,#0E3C8C,#1857A6);color:#fff;border-radius:22px;padding:24px 22px;margin:28px 0}
 .ak-ramka__nad{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:var(--zolty);margin:0}
 .ak-ramka h2{color:#fff;font-size:34px;margin:6px 0 8px}
 .ak-ramka p{margin:0}
@@ -1496,7 +1500,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .ak-korzysc h3{font-size:26px;line-height:1.05;color:var(--ak-ciemny,#0E3C8C);margin:0 0 6px}
 .ak-korzysc p{margin:0;font-size:16.5px;line-height:1.5}
 .ak-korzysci__dopisek{font-size:19px;font-weight:600;color:var(--ak-ciemny,#0E3C8C);margin:22px 0 10px}
-.ak-cta{background:linear-gradient(135deg,#0E3C8C,#1C6FD1);color:#fff;padding:34px 0}
+.ak-cta{background:linear-gradient(135deg,#0E3C8C,#1857A6);color:#fff;padding:34px 0}
 .ak-cta__tytul{font-family:var(--font-naglowki);font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;color:#fff}
 .ak-cta__tekst{font-size:18px;max-width:60ch;margin:0 0 10px}
 .ak-cta .btn--obrys{color:#fff;border-color:rgba(255,255,255,.7)}
@@ -1538,7 +1542,7 @@ html.szybko :is(.hero,.ak-hero,.wybor) *:not(.sw):not(.sw *){animation-delay:0s!
 .ak-lokalna__blok .ak-kroki li{padding:12px 12px 12px 64px}
 
 /* Baner Akademii na stronach drużyny */
-.ak-baner{background:radial-gradient(70% 90% at 90% 10%,rgba(255,214,90,.28) 0,transparent 60%),linear-gradient(135deg,#0E3C8C,#1C6FD1);color:#fff;padding:40px 0}
+.ak-baner{background:var(--ak-tlo-baner);color:#fff;padding:40px 0}
 .ak-baner__wnetrze{display:grid;gap:20px;align-items:center}
 .ak-baner__nad{margin:0 0 6px;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#FFD65A}
 .ak-baner__tytul{font-family:var(--font-naglowki);font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;color:#fff}
@@ -2176,7 +2180,7 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){.pa__do-formularza{display:none}}
 
 /* Akademia: wyeksponowany formularz zapisu (zaraz po pierwszym ekranie) */
-.ak-sekcja--zapis{background:linear-gradient(135deg,var(--ak-ciemny) 0%,var(--ak) 100%);color:#fff;position:relative;overflow:hidden}
+.ak-sekcja--zapis{background:linear-gradient(135deg,var(--ak-ciemny) 0%,#1857A6 100%);color:#fff;position:relative;overflow:hidden}
 .ak-sekcja--zapis::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);pointer-events:none}
 .ak-sekcja--zapis .kontener{position:relative}
 .ak-sekcja--zapis .ak-h2{color:#fff}
@@ -2302,14 +2306,14 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .w2__pole{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:30px 20px 0}
 .w2__pole::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paski)}
 .w2__pole--druzyna{background:var(--tlo-granat)}
-.w2__pole--akademia{background:radial-gradient(70% 80% at 80% 15%,rgba(255,214,90,.35) 0,transparent 60%),linear-gradient(160deg,#3F9BFF 0%,#1C6FD1 55%,#1257A8 100%);padding-bottom:36px}
+.w2__pole--akademia{background:var(--ak-tlo);padding-bottom:36px}
 .w2__tresc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .w2__znaczek{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
   padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
 .w2__pole--druzyna .w2__znaczek::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--zolty);box-shadow:0 0 0 4px rgba(255,199,44,.25)}
 .w2__znaczek--ak{background:#FFD65A;color:#0F3E80;border-color:#FFD65A}
 .w2__nazwa{font-family:var(--font-naglowki);font-size:clamp(50px,13.5vw,96px);line-height:.84;color:#fff;text-decoration:none;letter-spacing:.01em;text-shadow:0 4px 24px rgba(0,20,60,.35)}
-.w2__nazwa small{display:block;font-size:.5em;letter-spacing:.16em;color:var(--blekit);margin-top:4px}
+.w2__nazwa small{display:block;font-size:.5em;letter-spacing:.16em;color:#45BBEF;margin-top:4px}
 .w2__pole--akademia .w2__nazwa small{color:#FFD65A}
 .w2__opis{margin:0;font-size:18px;line-height:1.35;max-width:34ch;color:rgba(255,255,255,.9)}
 .w2__przyciski{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:4px}
@@ -2422,7 +2426,7 @@ a.gl-logo:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 }
 
 /* ---------- Akademia na stronie głównej ---------- */
-.ga{margin-top:44px;padding:44px 0;color:#fff;background:radial-gradient(60% 70% at 85% 10%,rgba(255,214,90,.3) 0,transparent 60%),linear-gradient(160deg,#3F9BFF 0%,#1C6FD1 55%,#1257A8 100%);position:relative;isolation:isolate;overflow:hidden}
+.ga{margin-top:44px;padding:44px 0;color:#fff;background:var(--ak-tlo);position:relative;isolation:isolate;overflow:hidden}
 .ga::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paski)}
 .ga__siatka{display:grid;gap:26px;align-items:center}
 .ga__nad{display:flex;align-items:center;gap:12px;margin-bottom:10px}
@@ -2593,3 +2597,23 @@ body.menu-otwarte .dolny-pasek,body.menu-otwarte .aplikacja-pasek{display:none}
 .ak-hero__punkty strong{color:var(--ak-zolty)}
 /* Nagłówek klubu: między 1024 a 1179 px menu jest jeszcze schowane – przycisk menu musi być widoczny */
 @media (min-width:1024px) and (max-width:1179px){.nk .menu-przycisk{display:grid}}
+
+/* ---------------------------------------------------------------
+   POPRAWKI 14.12.2026 – czytelność i wygoda na telefonie
+   --------------------------------------------------------------- */
+/* Terminarz: filtry w jednej linii z resztą strony, dzień tygodnia odsunięty od napisu nad nim */
+@media (max-width:599px){.terminarz-pasek .filtry{padding-inline:0;flex-wrap:wrap}}
+.mecz__data{padding-top:10px}
+.mecz__data .dz{line-height:1.15}
+/* Terminarz na telefonie: najpierw kilka kart, reszta po „Pokaż wszystkie” (main.js) */
+.mecz--nadmiar{display:none}
+.mecze__wiecej{margin:14px 0 0;text-align:center}
+.mecze__wiecej[hidden]{display:none}
+/* Nazwy drużyn i linki w stopce: wyższe pole dotyku, wygląd bez zmian */
+.link-druzyny{display:inline-block;padding:4px 0;margin:-4px 0}
+.sk ul a:not([href^="mailto"]){display:inline-block;padding:3px 0}
+.sk ul{gap:2px}
+/* Najmniejsze napisy: nie mniej niż 12 px */
+.licznik small,.gl-www__pasek em,.gl-www__tresc b,.gm__licznik span{font-size:12px}
+@media (max-width:767px){.kadra--siatka .zawodniczka__poz{font-size:12px}}
+.zawodniczka__kluby-tyt,.zawodniczka__kluby ul{font-size:max(12px,.88em)}

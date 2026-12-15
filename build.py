@@ -2815,6 +2815,10 @@ def newsy_z_fb(posty, kategoria):
         if str(post.get("id", "")).split("_")[-1] in ukryte:
             continue                                  # post schowany ręcznie w content.py
         opis = zrodla.oczysc_opis(post.get("opis"), nazwy, C.POSTY_FB.get("usun_hashtagi", True))
+        # Stary formularz Google w dawnych postach → obecny formularz zapisu na stronie
+        stary = C.AKADEMIA.get("formularz_google")
+        if stary and C.AKADEMIA.get("zapis_email"):
+            opis = opis.replace(stary, C.KLUB["adres_strony"].rstrip("/") + "/akademia.html#zapisy")
         tytul, tresc, zajawka = zrodla.podziel_post(opis)
         if not tytul:
             continue

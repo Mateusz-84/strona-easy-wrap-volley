@@ -26,8 +26,10 @@ Na co dzień edytujesz **jeden plik: `content.py`**.
 - **Tabela 2. ligi kobiet (grupa 2), wyniki i sety** pobierają się same z PZPS
   (`sedziowie.pzps.pl`).
 - **Hala i adres** najbliższych meczów pobierają się z PZPS.
-- Robi to **GitHub Actions** – automatycznie co 2 godziny, po każdej Twojej
-  zmianie oraz na żądanie. Zbudowana strona sama trafia na **GitHub Pages**
+- Robi to **GitHub Actions** – automatycznie kilka razy na dobę, po każdej
+  Twojej zmianie oraz na żądanie. Darmowy GitHub często opóźnia lub pomija zaplanowane
+  uruchomienia (bywa 1–3 na dobę), więc wynik meczu może pojawić się po kilku godzinach.
+  Chcesz od razu? Zakładka **Actions** → „Aktualizacja strony” → **Run workflow**. Zbudowana strona sama trafia na **GitHub Pages**
   (darmowo) i – gdy wpiszesz dane FTP – także na Twój serwer.
 - Jeśli strona związku nie działa albo zmieni wygląd, używana jest **ostatnia
   dobra kopia** danych (`dane/kopia_zwiazkowa.json`). Strona klubu nigdy nie
