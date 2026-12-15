@@ -5,3 +5,5 @@ __pycache__/
 # Pliki robocze (podgląd lokalny, makieta)
 .claude/
 makieta/
+# Dziennik cogodzinnych aktualizacji z tego komputera
+aktualizacja-z-komputera.log

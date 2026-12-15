@@ -100,6 +100,18 @@ Czerwony ✗ → kliknij w niego i przeczytaj, który krok się nie udał.
 > po każdej zmianie u związków – nowy termin, godzina, wynik). Po przerwie letniej sprawdź zakładkę Actions
 > i w razie potrzeby kliknij **Enable workflow**.
 
+### 2.4. Częstsze aktualizacje z Twojego komputera – STAN: włączone 15.12.2026
+GitHub sam uruchamia aktualizację tylko 1–3 razy na dobę. Dlatego Twój komputer
+**co godzinę od 8:07 do 23:07** prosi GitHuba o aktualizację (zadanie
+„Aktualizacja strony volleykobylka co godzine” w Harmonogramie zadań Windows).
+Wynik meczu trafia na stronę najpóźniej ok. godzinę po wpisaniu go do systemu PZPS –
+**o ile komputer jest włączony**. Gdy jest wyłączony, działa tylko harmonogram GitHuba.
+
+- Co się działo: plik `aktualizacja-z-komputera.log` w folderze projektu.
+- Ponowne włączenie (np. na nowym komputerze): dwuklik w `WLACZ AKTUALIZACJE CO GODZINE.bat`.
+  Wymaga zalogowanego GitHub CLI (`gh auth login`).
+- Wyłączenie: `powershell -File aktualizacja-z-komputera.ps1 -Wylacz`.
+
 ---
 
 ## 3. Edycja treści – najprościej przez przeglądarkę
@@ -381,12 +393,14 @@ Bez tokenu strona pokazuje ostatnio zapisane posty (`dane/aktualnosci_fb_*.json`
 
 ## 10. Podgląd na własnym komputerze (opcjonalnie)
 
-1. Zainstaluj Pythona **3.12 lub nowszego** z <https://www.python.org/downloads/>.
-   Przy instalacji zaznacz **„Add python.exe to PATH”**.
+1. Python 3.12 jest już zainstalowany (15.12.2026) razem z bibliotekami `pillow` i `tzdata`.
+   Na nowym komputerze: zainstaluj Pythona **3.12 lub nowszego** z <https://www.python.org/downloads/>
+   (zaznacz **„Add python.exe to PATH”**), potem `py -m pip install pillow tzdata`
+   (`tzdata` to strefy czasowe – na Windowsie bez niej budowanie się nie uda).
 2. W folderze projektu kliknij w pasek adresu Eksploratora, wpisz `cmd` i Enter.
 3. Wpisz polecenie:
    ```bash
-   python build.py
+   py build.py
    ```
 4. Otwórz plik `strona/index.html` w przeglądarce.
 
@@ -394,8 +408,8 @@ Jeśli będziesz pobierać nowe herby na swoim komputerze, zainstaluj raz
 bibliotekę do zmniejszania obrazków poleceniem `pip install pillow`. Bez niej
 herb zapisze się w pełnym, dużym rozmiarze. Na GitHubie Pillow instaluje się sam.
 
-Bez internetu (z ostatnią kopią danych): `python build.py --bez-internetu`.
-Sam test pobierania ze związków: `python zrodla.py`.
+Bez internetu (z ostatnią kopią danych): `py build.py --bez-internetu`.
+Sam test pobierania ze związków: `py zrodla.py`.
 
 ---
 
