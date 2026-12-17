@@ -54,10 +54,15 @@
    "adres": "Kobyłka, ul. ks. Marcina Załuskiego 57",
    "godzina": null,
    "hala": "Hala Sportowa przy PSP nr 3 w Kobyłce"
+  },
+  "/system/mecz/232/": {
+   "adres": "ul. Rzemieślnicza 6, 62-800 Kalisz",
+   "godzina": null,
+   "hala": "Hala Sportowa Olimpia"
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-16T20:53",
+  "pobrano": "2026-12-17T02:22",
   "pzps_lista": [
    {
     "data": "2026-09-26",
