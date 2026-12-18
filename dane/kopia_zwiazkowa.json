@@ -62,7 +62,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-18T20:39",
+  "pobrano": "2026-12-19T00:33",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -315,27 +315,27 @@
     },
     {
      "lp": 5,
-     "male_minus": 1269,
-     "male_plus": 1320,
-     "mecze": 14,
+     "male_minus": 1074,
+     "male_plus": 1180,
+     "mecze": 15,
      "nasz": false,
-     "nazwa": "AZS AWF Varsovia",
+     "nazwa": "MAPEI BARYCZ Janków Przygodzki",
      "pkt": 27,
-     "sety_minus": 25,
-     "sety_plus": 36,
+     "sety_minus": 22,
+     "sety_plus": 31,
      "zwyciestwa": 9
     },
     {
      "lp": 6,
-     "male_minus": 992,
-     "male_plus": 1088,
-     "mecze": 14,
+     "male_minus": 1361,
+     "male_plus": 1402,
+     "mecze": 15,
      "nasz": false,
-     "nazwa": "MAPEI BARYCZ Janków Przygodzki",
-     "pkt": 24,
-     "sety_minus": 21,
-     "sety_plus": 28,
-     "zwyciestwa": 8
+     "nazwa": "AZS AWF Varsovia",
+     "pkt": 27,
+     "sety_minus": 28,
+     "sety_plus": 37,
+     "zwyciestwa": 9
     },
     {
      "lp": 7,
@@ -914,6 +914,12 @@
      "gosc": "MUKS Krótka",
      "gospodarz": "MAPEI BARYCZ Janków Przygodzki",
      "wynik": "3:0"
+    },
+    {
+     "data": "2026-12-18",
+     "gosc": "AZS AWF Varsovia",
+     "gospodarz": "MAPEI BARYCZ Janków Przygodzki",
+     "wynik": "3:1"
     }
    ],
    "wyniki": {
