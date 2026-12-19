@@ -2146,12 +2146,20 @@ def gl2_newsy(p, newsy):
 </section>"""
 
 
+def opis_partnera(s):
+    """Krótki podpis pod logo partnera (rola i adres), np. partner treningowy w Kobyłce."""
+    czesci = "".join(f"<span>{e(x)}</span>" for x in (s.get("opis"), s.get("adres")) if x)
+    return f'<span class="logo-opis">{czesci}</span>'
+
+
 def gl2_partnerzy(p):
     """Pas partnerów: Partner Główny większy, reszta w równych kafelkach (bez powtórzeń)."""
     tyt = [s for s in C.SPONSORZY.values() if s["poziom"] == "tytularny"]
     reszta = [s for s in C.SPONSORZY.values() if s["poziom"] != "tytularny"]
     def logo(s, kl):
         wn = img(p, s.get("logo"), s["nazwa"], "gp__img", sizes="320px" if "duze" in kl else "110px") or f"<span>{e(s['nazwa'])}</span>"
+        if s.get("opis") or s.get("adres"):
+            wn += opis_partnera(s)
         if s.get("www"):
             return f'<a class="{kl}" href="{e(s["www"])}" target="_blank" rel="noopener" title="{e(s["nazwa"])}">{wn}</a>'
         return f'<span class="{kl}" title="{e(s["nazwa"])}">{wn}</span>'

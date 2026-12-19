@@ -402,6 +402,10 @@ SPONSORZY = {
     "sp3":        {"nazwa": "SP nr 3 im. Karola Wojtyły w Kobyłce", "poziom": "partner", "logo": "sponsorzy/sp3.webp", "www": "https://sp3kobylka.pl", "prezentuje": None},
     "osir":       {"nazwa": "OSiR „Wicher” w Kobyłce", "poziom": "partner", "logo": "sponsorzy/osir.webp", "www": "https://www.facebook.com/p/OSiR-Wicher-w-Koby%C5%82ce-61577562620462/", "prezentuje": None},
     "osp":        {"nazwa": "OSP Kobyłka", "poziom": "partner", "logo": "sponsorzy/osp.webp", "www": "https://www.facebook.com/ospkobylka", "prezentuje": None},
+    # Partner treningowy. Własnego profilu klubu w Kobyłce nie ma – link do profilu sieci na Facebooku (ten sam podaje xtremefitness.pl)
+    "xtreme":     {"nazwa": "Xtreme Fitness Gyms Kobyłka", "poziom": "partner", "logo": "sponsorzy/xtreme-fitness.webp",
+                   "www": "https://www.facebook.com/xtremefitnessgyms", "prezentuje": None,
+                   "opis": "Partner treningowy", "adres": "ul. Przyjacielska 47, Kobyłka (Smart Park)"},
 }
 
 # Byli sponsorzy – nie pokazują się nigdzie na stronie; nazwy służą tylko do wycinania
@@ -409,7 +413,7 @@ SPONSORZY = {
 BYLI_SPONSORZY = ["Fitness Klub ZDROFIT", "Zdrofit"]
 # Inne zapisy nazw partnerów, jakie pojawiają się w postach FB (pomagają wyciąć listę sponsorów bez kreski)
 NAZWY_PARTNEROW_W_POSTACH = ["Fizjoterapia i Kosmetologia", "Salon Okien i Drzwi", "Transport Osobowy",
-                             "Studio Reklamy", "OSiR Wicher w Kobyłce", "Radio FAMA Wołomin 94,7 FM", "PIT-RADWAR S.A."]
+                             "Studio Reklamy", "Xtreme Fitness Gyms", "OSiR Wicher w Kobyłce", "Radio FAMA Wołomin 94,7 FM", "PIT-RADWAR S.A."]
 
 # Licznik wyświetleń w stopce (darmowy serwis Abacus, bez konta i bez cookies).
 #   wlaczony: False – licznik znika ze strony.

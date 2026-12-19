@@ -577,6 +577,51 @@ def daty_zmian_stron(strony):
     return daty
 
 
+
+def przekierowania_starych_adresow(wyjscie):
+    """Adresy, które kiedyś były na stronie, a już ich nie ma (np. po zmianie tytułu posta na FB zmienia się adres
+    aktualności), dostają stronę z przekierowaniem zamiast błędu 404 w Google.
+    Lista wszystkich opublikowanych adresów: dane/opublikowane.json (bot zapisuje ją w repozytorium)."""
+    plik = os.path.join(FOLDER, "dane", "opublikowane.json")
+    try:
+        znane = set(json.load(open(plik, encoding="utf-8")))
+    except Exception:
+        znane = set()
+    teraz = set(STRONY_HTML)
+    baza = C.KLUB["adres_strony"].rstrip("/") + "/"
+    ile = 0
+    for stary in sorted(znane - teraz):
+        if os.path.isfile(os.path.join(wyjscie, stary)) or stary.count("/") > 1:
+            continue
+        folder = stary.rsplit("/", 1)[0] if "/" in stary else ""
+        nazwa = stary.rsplit("/", 1)[-1]
+        cel = None
+        # ta sama data w tym samym folderze (wpis z FB po zmianie tytułu) → nowy adres wpisu
+        if folder and re.match(r"\d{4}-\d{2}-\d{2}-", nazwa):
+            kandydaci = [s for s in teraz if s.startswith(folder + "/" + nazwa[:11])]
+            if len(kandydaci) == 1:
+                cel = kandydaci[0]
+        if not cel:
+            cel = {"aktualnosci": "aktualnosci.html", "akademia-aktualnosci": "akademia.html#aktualnosci",
+                   "mecze": "terminarz.html", "zawodniczki": "druzyny.html", "poradnik": "akademia.html"}.get(folder, "index.html")
+        wzgl = ("../" if folder else "") + cel
+        html_ = (f'<!doctype html>\n<html lang="pl"><head><meta charset="utf-8"><title>Przeniesiono – Volley Kobyłka</title>\n'
+                 f'<meta name="robots" content="noindex, follow"><link rel="canonical" href="{baza}{cel}">\n'
+                 f'<meta http-equiv="refresh" content="0; url={wzgl}">\n'
+                 f'<script>location.replace({json.dumps(wzgl)});</script></head>\n'
+                 f'<body><p>Ta strona ma nowy adres: <a href="{wzgl}">{baza}{cel}</a>.</p></body></html>\n')
+        sciezka = os.path.join(wyjscie, stary)
+        os.makedirs(os.path.dirname(sciezka), exist_ok=True)
+        with open(sciezka, "w", encoding="utf-8", newline="\n") as f:
+            f.write(html_)
+        ile += 1
+    try:
+        with open(plik, "w", encoding="utf-8") as f:
+            json.dump(sorted(znane | teraz), f, ensure_ascii=False, indent=0)
+    except OSError:
+        pass
+    return ile
+
 def zglos_indexnow(adresy):
     """Po każdej przebudowie zgłasza Bingowi (i innym wyszukiwarkom IndexNow) strony, których treść się zmieniła.
     Odciski stron trzymane w dane/indexnow.json (repozytorium zapamiętuje je między przebudowami)."""
@@ -1050,6 +1095,8 @@ class Budowa:
                 wnetrze = S.img(p, s.get("logo"), s["nazwa"], "logo-sp__img", sizes="140px") or f"<span>{e(s['nazwa'])}</span>"
                 tag = (f'a href="{e(s["www"])}" target="_blank" rel="noopener" title="{e(s["nazwa"])}"'
                        if s.get("www") else f'div title="{e(s["nazwa"])}"')
+                if s.get("opis") or s.get("adres"):   # np. partner treningowy z adresem
+                    wnetrze += S.opis_partnera(s)
                 loga += f'<{tag} class="logo-sp">{wnetrze}</{tag.split()[0]}>'
             bloki += (f'<div class="poziom"><div class="poziom__nazwa">{nazwa}</div>'
                       f'<div class="loga loga--{klucze[-1]}">{loga}</div></div>')
@@ -3073,6 +3120,9 @@ def main():
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + wpisy + "</urlset>\n")
     zglos_indexnow([adres_pelny(s_) for s_ in lista_map])
+    ile_p = przekierowania_starych_adresow(WYJSCIE)
+    if ile_p:
+        print(f"  Przekierowania ze starych adresów: {ile_p}")
     b.statystyki(sorted(set(STRONY_HTML)))   # po mapie strony – statystyki nie trafiają do Google
     # Ikona strony: favicon.ico w katalogu głównym (przeglądarki i Google szukają jej tam) + manifest
     if os.path.isfile(os.path.join(FOLDER, "img", "favicon.ico")):
