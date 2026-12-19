@@ -62,7 +62,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-19T11:38",
+  "pobrano": "2026-12-19T16:49",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -363,6 +363,18 @@
     },
     {
      "lp": 9,
+     "male_minus": 1265,
+     "male_plus": 1208,
+     "mecze": 15,
+     "nasz": false,
+     "nazwa": "PGE LTS Legionovia Legionowo II",
+     "pkt": 18,
+     "sety_minus": 33,
+     "sety_plus": 24,
+     "zwyciestwa": 6
+    },
+    {
+     "lp": 10,
      "male_minus": 1256,
      "male_plus": 1213,
      "mecze": 14,
@@ -371,18 +383,6 @@
      "pkt": 15,
      "sety_minus": 35,
      "sety_plus": 24,
-     "zwyciestwa": 5
-    },
-    {
-     "lp": 10,
-     "male_minus": 1223,
-     "male_plus": 1133,
-     "mecze": 14,
-     "nasz": false,
-     "nazwa": "PGE LTS Legionovia Legionowo II",
-     "pkt": 15,
-     "sety_minus": 33,
-     "sety_plus": 21,
      "zwyciestwa": 5
     },
     {
@@ -399,13 +399,13 @@
     },
     {
      "lp": 12,
-     "male_minus": 1129,
-     "male_plus": 782,
-     "mecze": 14,
+     "male_minus": 1204,
+     "male_plus": 824,
+     "mecze": 15,
      "nasz": false,
      "nazwa": "MKS Kalisz II",
      "pkt": 0,
-     "sety_minus": 42,
+     "sety_minus": 45,
      "sety_plus": 4,
      "zwyciestwa": 0
     }
@@ -920,6 +920,12 @@
      "gosc": "AZS AWF Varsovia",
      "gospodarz": "MAPEI BARYCZ Janków Przygodzki",
      "wynik": "3:1"
+    },
+    {
+     "data": "2026-12-19",
+     "gosc": "PGE LTS Legionovia Legionowo 2",
+     "gospodarz": "MKS Kalisz II",
+     "wynik": "0:3"
     }
    ],
    "wyniki": {
