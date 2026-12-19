@@ -62,7 +62,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-19T20:44",
+  "pobrano": "2026-12-19T23:56",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -267,38 +267,38 @@
    "tabela": [
     {
      "lp": 1,
-     "male_minus": 954,
-     "male_plus": 1179,
-     "mecze": 14,
-     "nasz": true,
-     "nazwa": "EASY WRAP Volley Kobyłka",
-     "pkt": 34,
-     "sety_minus": 13,
-     "sety_plus": 38,
-     "zwyciestwa": 11
+     "male_minus": 1217,
+     "male_plus": 1328,
+     "mecze": 15,
+     "nasz": false,
+     "nazwa": "TPS Bielsk Podlaski",
+     "pkt": 35,
+     "sety_minus": 19,
+     "sety_plus": 39,
+     "zwyciestwa": 12
     },
     {
      "lp": 2,
-     "male_minus": 1129,
-     "male_plus": 1242,
-     "mecze": 14,
-     "nasz": false,
-     "nazwa": "TPS Bielsk Podlaski",
-     "pkt": 32,
-     "sety_minus": 18,
-     "sety_plus": 36,
+     "male_minus": 1040,
+     "male_plus": 1267,
+     "mecze": 15,
+     "nasz": true,
+     "nazwa": "EASY WRAP Volley Kobyłka",
+     "pkt": 34,
+     "sety_minus": 16,
+     "sety_plus": 39,
      "zwyciestwa": 11
     },
     {
      "lp": 3,
-     "male_minus": 1117,
-     "male_plus": 1226,
-     "mecze": 14,
+     "male_minus": 1220,
+     "male_plus": 1336,
+     "mecze": 15,
      "nasz": false,
      "nazwa": "SMS Ostrów Łaskovia Łask",
-     "pkt": 28,
-     "sety_minus": 20,
-     "sety_plus": 33,
+     "pkt": 29,
+     "sety_minus": 23,
+     "sety_plus": 35,
      "zwyciestwa": 10
     },
     {
@@ -387,15 +387,15 @@
     },
     {
      "lp": 11,
-     "male_minus": 1124,
-     "male_plus": 997,
-     "mecze": 14,
+     "male_minus": 1234,
+     "male_plus": 1100,
+     "mecze": 15,
      "nasz": false,
      "nazwa": "MUKS Krótka",
-     "pkt": 12,
-     "sety_minus": 33,
-     "sety_plus": 16,
-     "zwyciestwa": 3
+     "pkt": 14,
+     "sety_minus": 35,
+     "sety_plus": 19,
+     "zwyciestwa": 4
     },
     {
      "lp": 12,
@@ -923,9 +923,21 @@
     },
     {
      "data": "2026-12-19",
+     "gosc": "SMS Ostrów Łaskovia Łask",
+     "gospodarz": "MUKS Krótka",
+     "wynik": "3:2"
+    },
+    {
+     "data": "2026-12-19",
      "gosc": "PGE LTS Legionovia Legionowo 2",
      "gospodarz": "MKS Kalisz II",
      "wynik": "0:3"
+    },
+    {
+     "data": "2026-12-19",
+     "gosc": "EASY WRAP Volley Kobyłka",
+     "gospodarz": "TPS Bielsk Podlaski",
+     "wynik": "3:1"
     }
    ],
    "wyniki": {
@@ -1063,6 +1075,16 @@
       "25:19"
      ],
      "wynik": "3:0"
+    },
+    "/system/mecz/221/": {
+     "data": "2026-12-19",
+     "sety": [
+      "25:20",
+      "25:23",
+      "11:25",
+      "25:20"
+     ],
+     "wynik": "3:1"
     }
    }
   },
