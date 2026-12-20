@@ -108,8 +108,50 @@ def _zawin(tekst, font, szer):
     return linie + [ak]
 
 
+def _loga_partnerow(sciezka_img):
+    """Loga z content.SPONSORZY w kolejności ze strony: [rząd głównych, rząd partnerów]."""
+    try:
+        import content as C
+    except Exception:
+        return [], []
+    def wczytaj(s):
+        sc = os.path.join(sciezka_img, s.get("logo") or "")
+        if not s.get("logo") or not os.path.isfile(sc):
+            return None
+        try:
+            im = Image.open(sc).convert("RGBA")
+            bb = im.getbbox()
+            return im.crop(bb) if bb else im
+        except Exception:
+            return None
+    lista = list(C.SPONSORZY.values())
+    glowni = [wczytaj(x) for x in lista if x["poziom"] in ("tytularny", "strategiczny", "techniczny")]
+    reszta = [wczytaj(x) for x in lista if x["poziom"] not in ("tytularny", "strategiczny", "techniczny")]
+    return [x for x in glowni if x], [x for x in reszta if x]
+
+
+def _rzad_logo(im, loga, y, wys, x0, x1, odstep=26):
+    """Wkleja loga w jednym rzędzie, wyśrodkowane w pionie w pasie [y, y+wys], zmieszczone w szerokości x0–x1."""
+    if not loga:
+        return
+    def skaluj(l, h):
+        k = min(h / l.height, (h * 3.2) / l.width)
+        return l.resize((max(1, int(l.width * k)), max(1, int(l.height * k))), Image.LANCZOS)
+    h = wys
+    while h > 20:
+        gotowe = [skaluj(l, h) for l in loga]
+        if sum(g.width for g in gotowe) + odstep * (len(gotowe) - 1) <= x1 - x0:
+            break
+        h -= 2
+    x = x0 + (x1 - x0 - (sum(g.width for g in gotowe) + odstep * (len(gotowe) - 1))) // 2
+    for g in gotowe:
+        im.paste(g, (x, y + (wys - g.height) // 2), g)
+        x += g.width + odstep
+
+
 def grafika_wyniku(m, sciezka_img, liga, dni, miesiace, dopisek=None, inicjaly=None):
-    """Tworzy obraz wyniku meczu `m` (słownik meczu z build.py). Zwraca obiekt PIL.Image."""
+    """Tworzy obraz wyniku meczu `m` (słownik meczu z build.py). Zwraca obiekt PIL.Image.
+    Na dole biały pas z logami sponsorów i partnerów (z content.SPONSORZY)."""
     gosp, gosc = m["strony"]
     wyjazd = not m.get("u_siebie")
     tekst = GRANAT_C if wyjazd else BIALY
@@ -122,62 +164,73 @@ def grafika_wyniku(m, sciezka_img, liga, dni, miesiace, dopisek=None, inicjaly=N
     # Plakietka wygrana/porażka
     wygrana = m.get("wygrana")
     etykieta = "WYGRANA!" if wygrana else "PORAŻKA"
-    fe = barlow(42)
-    sz = int(fe.getlength(etykieta)) + 64
+    fe = barlow(38)
+    sz = int(fe.getlength(etykieta)) + 60
     x0 = (W - sz) // 2
     if wygrana:
-        dw.rounded_rectangle([x0, 196, x0 + sz, 260], radius=32, fill=(GRANAT_C if wyjazd else ZOLTY) + (255,))
+        dw.rounded_rectangle([x0, 160, x0 + sz, 216], radius=28, fill=(GRANAT_C if wyjazd else ZOLTY) + (255,))
     else:
-        dw.rounded_rectangle([x0, 196, x0 + sz, 260], radius=32, outline=polprzezr + (200,), width=3)
+        dw.rounded_rectangle([x0, 160, x0 + sz, 216], radius=28, outline=polprzezr + (200,), width=3)
 
     # Sety – półprzezroczyste „chipy”
     sety = m.get("sety") or []
-    fs = barlow(46)
-    szer = [int(fs.getlength(x)) + 48 for x in sety]
-    xs = (W - (sum(szer) + 16 * max(0, len(sety) - 1))) // 2
+    fs = barlow(42)
+    szer = [int(fs.getlength(x)) + 44 for x in sety]
+    xs = (W - (sum(szer) + 14 * max(0, len(sety) - 1))) // 2
     pozycje = []
     for s, sw in zip(sety, szer):
-        dw.rounded_rectangle([xs, 960, xs + sw, 1030], radius=18, fill=polprzezr + (38,), outline=polprzezr + (90,), width=2)
+        dw.rounded_rectangle([xs, 790, xs + sw, 852], radius=16, fill=polprzezr + (38,), outline=polprzezr + (90,), width=2)
         pozycje.append((xs + sw // 2, s))
-        xs += sw + 16
-    dw.line([(90, 1180), (W - 90, 1180)], fill=polprzezr + (80,), width=2)
+        xs += sw + 14
     im = Image.alpha_composite(im, warstwa)
     d = ImageDraw.Draw(im)
 
-    d.text((W // 2, 112), "WYNIK MECZU", font=bebas(150), fill=tekst, anchor="mm")
-    d.text((W // 2, 229), etykieta, font=fe, anchor="mm",
+    d.text((W // 2, 92), "WYNIK MECZU", font=bebas(132), fill=tekst, anchor="mm")
+    d.text((W // 2, 189), etykieta, font=fe, anchor="mm",
            fill=(BIALY if wyjazd else GRANAT_C) if wygrana else tekst)
 
     # Herby i nazwy – gospodarz po lewej
     for i, s in enumerate((gosp, gosc)):
         cx = 280 if i == 0 else W - 280
-        h = _herb(s, 240, sciezka_img, inicjaly)
-        _cien(im, h, (cx - h.width // 2, 300 + (240 - h.height) // 2))
+        h = _herb(s, 200, sciezka_img, inicjaly)
+        _cien(im, h, (cx - h.width // 2, 245 + (200 - h.height) // 2))
         d = ImageDraw.Draw(im)
-        fn = bebas(60)
-        for j, linia in enumerate(_zawin(s["krotko"], fn, 480)[:2]):
-            d.text((cx, 590 + j * 58), linia, font=fn, fill=tekst, anchor="mm")
+        fn = bebas(52)
+        for j, linia in enumerate(_zawin(s["krotko"], fn, 470)[:2]):
+            d.text((cx, 490 + j * 50), linia, font=fn, fill=tekst, anchor="mm")
 
     # Wynik
     a, b = m["wynik"].split(":")
-    fw = bebas(300)
-    d.text((W // 2, 805), ":", font=bebas(190), fill=akcent, anchor="mm")
-    d.text((W // 2 - 64, 810), a, font=fw, fill=tekst, anchor="rm")
-    d.text((W // 2 + 64, 810), b, font=fw, fill=tekst, anchor="lm")
+    fw = bebas(250)
+    d.text((W // 2, 660), ":", font=bebas(160), fill=akcent, anchor="mm")
+    d.text((W // 2 - 56, 665), a, font=fw, fill=tekst, anchor="rm")
+    d.text((W // 2 + 56, 665), b, font=fw, fill=tekst, anchor="lm")
 
     for x, s in pozycje:
-        d.text((x, 995), s, font=fs, fill=tekst, anchor="mm")
+        d.text((x, 821), s, font=fs, fill=tekst, anchor="mm")
 
     dz = m["data"]
-    d.text((W // 2, 1080), f"{dni[dz.weekday()].upper()}, {dz.day} {miesiace[dz.month - 1].upper()} {dz.year}",
-           font=barlow(44), fill=tekst, anchor="mm")
-    d.text((W // 2, 1132), liga.upper(), font=barlow(34, False), fill=tekst, anchor="mm")
+    d.text((W // 2, 900), f"{dni[dz.weekday()].upper()}, {dz.day} {miesiace[dz.month - 1].upper()} {dz.year}",
+           font=barlow(40), fill=tekst, anchor="mm")
+    d.text((W // 2, 944), liga.upper(), font=barlow(30, False), fill=tekst, anchor="mm")
     stopka = "EASY WRAP VOLLEY KOBYŁKA  ·  VOLLEYKOBYLKA.PL"
     if m.get("mvp"):
         stopka = f"MVP: {m['mvp'].upper()}  ·  VOLLEYKOBYLKA.PL"
-    d.text((W // 2, 1232), stopka, font=barlow(36), fill=tekst, anchor="mm")
+    d.text((W // 2, 990), stopka, font=barlow(32), fill=tekst, anchor="mm")
+
+    # Pas sponsorów i partnerów
+    py0, py1 = 1030, 1300 if dopisek else 1318
+    panel = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(panel).rounded_rectangle([36, py0, W - 36, py1], radius=26, fill=(255, 255, 255, 255))
+    im = Image.alpha_composite(im, panel)
+    glowni, reszta = _loga_partnerow(sciezka_img)
+    pol = (len(reszta) + 1) // 2
+    _rzad_logo(im, glowni, py0 + 18, 92, 70, W - 70, odstep=40)
+    _rzad_logo(im, reszta[:pol], py0 + 124, 62, 70, W - 70, odstep=30)
+    _rzad_logo(im, reszta[pol:], py0 + 194, 62, 70, W - 70, odstep=30)
+    d = ImageDraw.Draw(im)
     if dopisek:
-        d.text((W // 2, 1300), dopisek, font=barlow(26, False), fill=tekst, anchor="mm")
+        d.text((W // 2, 1326), dopisek, font=barlow(24, False), fill=tekst, anchor="mm")
     return im.convert("RGB")
 
 
