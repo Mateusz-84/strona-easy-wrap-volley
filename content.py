@@ -404,7 +404,7 @@ SPONSORZY = {
     "osp":        {"nazwa": "OSP Kobyłka", "poziom": "partner", "logo": "sponsorzy/osp.webp", "www": "https://www.facebook.com/ospkobylka", "prezentuje": None},
     # Partner treningowy. Własnego profilu klubu w Kobyłce nie ma – link do profilu sieci na Facebooku (ten sam podaje xtremefitness.pl)
     "xtreme":     {"nazwa": "Xtreme Fitness Gyms Kobyłka", "poziom": "partner", "logo": "sponsorzy/xtreme-fitness.webp",
-                   "www": "https://www.facebook.com/xtremefitnessgyms", "prezentuje": None,
+                   "www": "https://www.facebook.com/xfgkobylkaprzyjacielska", "prezentuje": None,
                    "opis": "Partner treningowy", "adres": "ul. Przyjacielska 47, Kobyłka (Smart Park)"},
 }
 
