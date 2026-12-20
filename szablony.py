@@ -2233,9 +2233,9 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
     </div>
   </section>
   {gl2_mecz(p, m, mecz_partnera)}
+  {gl2_newsy(p, list(newsy))}
   {gl2_druzyna(p, wiersz, list(tabela), ostatni, list(kadra), opis_druzyny) if opis_druzyny else ''}
   {gl2_akademia(p)}
-  {gl2_newsy(p, list(newsy))}
   {gl2_partnerzy(p)}
 </main>
 {stopka_klubu(p)}
