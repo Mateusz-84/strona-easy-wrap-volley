@@ -2628,3 +2628,7 @@ body.menu-otwarte .dolny-pasek,body.menu-otwarte .aplikacja-pasek{display:none}
 @media (min-width:900px){.gp__uklad{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr)}.gp__siatka>*{min-width:0}}
 .gp__logo:has(.logo-opis),.logo-sp:has(.logo-opis){text-decoration:none}
 .gp__logo:has(.logo-opis) .gp__img,.logo-sp:has(.logo-opis) .logo-sp__img{width:100%;height:44px;max-width:100%;object-fit:contain}
+.art-lokalnie{background:#F3F6FB;border-radius:16px;padding:16px 20px;margin:24px 0;font-size:15px;line-height:1.55}
+.art-lokalnie h2{font-size:20px;margin:0 0 6px}
+.artykul__kontener .faq .kontener{padding:0;max-width:none}
+.artykul__kontener .faq{padding:24px 0}

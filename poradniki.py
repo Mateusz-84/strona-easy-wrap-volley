@@ -48,8 +48,9 @@ składach, bo wtedy każda zawodniczka często dotyka piłki. Więcej o tym prze
     {
         "adres": "minisiatkowka-dwojki-trojki-czworki",
         "tytul": "Minisiatkówka dla dzieci – zasady: dwójki, trójki, czwórki",
-        "opis": "Zasady minisiatkówki prosto: ile dzieci gra w dwójkach, trójkach i czwórkach, jak duże jest boisko "
-                "i gdzie dziewczynki grają pierwsze turnieje. Poradnik dla rodziców.",
+        "title_seo": "Minisiatkówka – zasady gry: dwójki, trójki, czwórki",
+        "opis": "Minisiatkówka w pigułce: ile dzieci gra w dwójkach, trójkach i czwórkach, jakie jest boisko i gdzie "
+                "dziewczynki grają pierwsze turnieje. Prosto, dla rodziców.",
         "zajawka": "Czym różnią się dwójki, trójki i czwórki i dlaczego dzieci grają w małych składach.",
         "data": "2026-11-15",
         "tresc": """
@@ -84,7 +85,28 @@ i czwórkach, a w całej Polsce odbywają się turnieje w ramach programu Kinder
 <h2>Minisiatkówka w Akademii Siatkówki Volley</h2>
 <p>Na treningach Akademii dużo gramy w małych składach. Dziewczynki uczą się podstaw na małym boisku, a potem stopniowo
 przechodzą do gry w większych drużynach. Pełny plan treningów znajdziesz na <a href="../akademia.html#plan">stronie Akademii</a>.</p>
+
+<h2>Minisiatkówka w skrócie</h2>
+<ul>
+  <li><strong>dwójki</strong> – 2 na 2, najmniejsze boisko, każda zawodniczka gra w każdej akcji,</li>
+  <li><strong>trójki</strong> – 3 na 3, większe pole, pojawiają się pierwsze role na boisku,</li>
+  <li><strong>czwórki</strong> – 4 na 4, ostatni krok przed siatkówką sześcioosobową,</li>
+  <li><strong>przepisy na dany sezon</strong> – wymiary boiska, wysokość siatki i kategorie wiekowe podaje regulamin
+  Mazowieckiego Wojewódzkiego Związku Piłki Siatkowej (link w źródłach poniżej).</li>
+</ul>
 """,
+        "faq": [
+            ("Co to jest minisiatkówka?",
+             "Siatkówka dopasowana do dzieci: mniejsze boisko, mniej zawodniczek w drużynie i prostsze zasady, "
+             "dzięki czemu dziecko częściej dotyka piłki."),
+            ("Czym różnią się dwójki, trójki i czwórki?",
+             "Liczbą zawodniczek z każdej drużyny na boisku (2, 3 lub 4) i wielkością boiska. Każdy etap przybliża dzieci do siatkówki sześcioosobowej."),
+            ("Kto organizuje rozgrywki minisiatkówki na Mazowszu?",
+             "Mazowiecki Wojewódzki Związek Piłki Siatkowej. Regulamin na dany sezon określa wymiary boiska, wysokość siatki i składy."),
+            ("Gdzie w okolicy Kobyłki dziewczynka może zacząć minisiatkówkę?",
+             'W Akademii Siatkówki Volley w Kobyłce – treningi dla dziewcząt z klas 3–6. Szczegóły na '
+             '<a href="../siatkowka-dla-dzieci-kobylka.html">stronie treningów w Kobyłce</a>.'),
+        ],
         "zrodla": [
             ("Regulamin rozgrywek minisiatkówki, sezon 2025/2026 – Mazowiecki Wojewódzki Związek Piłki Siatkowej",
              "https://mwzps.pl/wp-content/uploads/2026/01/Regulamin-rozgrywek-minisiatkowki-sezon-2025-2026.pdf"),
@@ -93,8 +115,9 @@ przechodzą do gry w większych drużynach. Pełny plan treningów znajdziesz na
     {
         "adres": "jakie-buty-do-siatkowki-dla-dziecka",
         "tytul": "Buty do siatkówki dla dziewczynki – jakie wybrać?",
-        "opis": "Jakie buty kupić córce na treningi siatkówki? Buty halowe czy do biegania, jaki rozmiar i czy potrzebne są "
-                "nakolanniki. Praktyczny poradnik dla rodziców.",
+        "title_seo": "Buty do siatkówki dla dzieci i dziewczynki – jak wybrać?",
+        "opis": "Buty do siatkówki dla dziewczynki: halowe czy siatkarskie, jak zmierzyć stopę i dobrać rozmiar, "
+                "na co patrzeć w sklepie i kiedy wymienić. Poradnik dla rodziców.",
         "zajawka": "Buty halowe czy biegowe, jaki rozmiar i czy potrzebne są nakolanniki.",
         "data": "2026-11-15",
         "tresc": """
@@ -117,6 +140,24 @@ na parkiecie, dlatego w wielu halach takie buty są niemile widziane.</p>
   <li>przed palcami powinno zostać około 1 cm zapasu – na szerokość kciuka,</li>
   <li>pięta nie może wysuwać się z buta przy chodzeniu i podskokach.</li>
 </ul>
+
+<h2>Jak zmierzyć stopę dziecka w domu?</h2>
+<ol>
+  <li>połóż kartkę na podłodze przy ścianie,</li>
+  <li>niech córka stanie na kartce w skarpetce, piętą przy ścianie, z ciężarem na obu nogach,</li>
+  <li>zaznacz koniec najdłuższego palca i zmierz odległość od ściany,</li>
+  <li>zmierz obie stopy – liczy się dłuższa,</li>
+  <li>do wyniku dodaj około 1 cm zapasu i porównaj z tabelą rozmiarów producenta (rozmiary różnią się między markami).</li>
+</ol>
+
+<h2>Buty siatkarskie dla dzieci – od kiedy?</h2>
+<p>Buty siatkarskie w rozmiarach dziecięcych są w sprzedaży, ale na pierwsze miesiące treningów nie są konieczne.
+Dobrze dopasowane buty halowe spełnią swoje zadanie. Po buty siatkarskie warto sięgnąć, gdy córka trenuje regularnie,
+dużo skacze albo gra już w rozgrywkach.</p>
+
+<h2>Buty do siatkówki dziewczęce i chłopięce – czy się różnią?</h2>
+<p>Przy wyborze liczą się te same cechy: płaska, przyczepna podeszwa, stabilna pięta i właściwy rozmiar. Wiele modeli
+dziecięcych to modele uniseks. Kolor ma znaczenie tylko dla córki – a buty, które się podobają, chętniej zakłada się na trening.</p>
 
 <h2>Czy buty muszą być za kostkę?</h2>
 <p>Nie. Na początek w zupełności wystarczą zwykłe, dobrze dopasowane buty halowe. Specjalistyczne buty siatkarskie
@@ -153,6 +194,16 @@ wymienić, gdy podeszwa się wyślizgała i przestała trzymać parkiet albo gdy
   <li>bluzę na powrót do domu – po treningu łatwo się przeziębić.</li>
 </ul>
 """,
+        "faq": [
+            ("Jakie buty do siatkówki dla dziewczynki na początek?",
+             "Zwykłe buty halowe z płaską, gumową, jasną podeszwą („non-marking”), dobrze trzymające piętę, z około 1 cm zapasu przed palcami."),
+            ("Czy dziecko może grać w siatkówkę w butach do biegania?",
+             "Lepiej nie. Wysoka, miękka podeszwa biegówek nie stabilizuje stopy przy ruchach w bok i lądowaniu po skoku."),
+            ("Czy trzeba kupić buty siatkarskie?",
+             "Na start nie. Buty siatkarskie warto rozważyć, gdy córka trenuje regularnie i dużo skacze."),
+            ("Jak dobrać rozmiar butów do siatkówki dla dziecka?",
+             "Zmierz dłuższą stopę w skarpetce, dodaj około 1 cm zapasu i sprawdź tabelę rozmiarów konkretnego producenta."),
+        ],
         "zrodla": [],
     },
     {

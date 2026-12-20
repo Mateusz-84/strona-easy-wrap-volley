@@ -1755,7 +1755,8 @@ class Budowa:
                     if trener.get("zdjecie") and S.jest_plik(trener["zdjecie"]) else "")
             poradniki = "".join(f'<li><a href="akademia-poradnik/{y["adres"]}.html">{e(y["tytul"])}</a></li>'
                                 for y in PR.PORADNIKI if y["adres"] in ("pierwszy-trening-siatkowki", "ile-kosztuje-siatkowka-dla-dziecka",
-                                                                         "od-ilu-lat-siatkowka-dla-dziewczynki", "jakie-buty-do-siatkowki-dla-dziecka"))
+                                                                         "od-ilu-lat-siatkowka-dla-dziewczynki", "jakie-buty-do-siatkowki-dla-dziecka",
+                                                                         "minisiatkowka-dwojki-trojki-czworki"))
             return (f'<div class="ak-lokalna__blok"><h2>Plan treningów i cennik</h2>'
                     f'<table class="ak-lokalna__tabela"><caption>Treningi dla dziewcząt z klas 3–6, hala przy PSP nr 3 w Kobyłce</caption>'
                     f'<tbody>{plan}</tbody></table>'
@@ -2069,6 +2070,14 @@ class Budowa:
   <div class="kontener artykul__kontener">
     <div class="artykul__tresc">{x['tresc']}</div>
     {f'<aside class="art-zrodla"><h2>Źródła</h2><ol>{zrodla}</ol></aside>' if zrodla else ''}
+    {S.faq_html(x["faq"], "Pytania", "rodziców", "faq--akademia") if x.get("faq") else ""}
+    <aside class="art-lokalnie"><h2>Treningi siatkówki dla dziewcząt w okolicy</h2>
+      <p>Akademia Siatkówki Volley trenuje dziewczynki z klas 3–6 w Kobyłce. Sprawdź
+      <a href="{pp}siatkowka-dla-dzieci-kobylka.html">treningi siatkówki dla dziewczynek w Kobyłce</a>
+      albo <a href="{pp}akademia.html">plan zajęć i cennik Akademii</a>. Dojeżdżają do nas też dziewczynki z
+      <a href="{pp}siatkowka-dla-dzieci-wolomin.html">Wołomina</a>, <a href="{pp}siatkowka-dla-dzieci-marki.html">Marek</a>,
+      <a href="{pp}siatkowka-dla-dzieci-zielonka.html">Zielonki</a> i <a href="{pp}siatkowka-dla-dzieci-radzymin.html">Radzymina</a>.</p>
+    </aside>
     {self.ak_ramka_zapisow(A, pp)}
     <nav class="art-inne" aria-label="Inne poradniki"><h2>Inne poradniki</h2><ul>{inne}</ul></nav>
     <p><a class="sekcja__link" href="{pp}akademia.html#poradnik">← Wszystkie poradniki</a></p>
@@ -2078,8 +2087,9 @@ class Budowa:
             obraz = A.get("og_obraz")
             DODATKI_SEO[sciezka] = {"typ": "article", "data": x["data"],
                                     "ld": [self.ak_artykul_ld(sciezka, x["tytul"], x["opis"], x["data"], obraz,
-                                                              None, x.get("zrodla", []))]}
-            zapisz(sciezka, S.uklad_akademii(f"{x['tytul']} – Akademia Siatkówki Volley", x["opis"], tresc, pp,
+                                                              None, x.get("zrodla", []))]
+                                          + ([S.faq_ld(x["faq"])] if x.get("faq") else [])}
+            zapisz(sciezka, S.uklad_akademii(x.get("title_seo") or f"{x['tytul']} – Akademia Siatkówki Volley", x["opis"], tresc, pp,
                                              self.wersja, aktualnosci=True))
 
     # --- STRONA WYBORU (volleykobylka.pl) -----------------------------------
