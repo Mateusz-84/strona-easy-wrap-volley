@@ -62,7 +62,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-20T05:45",
+  "pobrano": "2026-12-20T11:43",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -339,14 +339,14 @@
     },
     {
      "lp": 7,
-     "male_minus": 1165,
-     "male_plus": 1095,
-     "mecze": 14,
+     "male_minus": 1254,
+     "male_plus": 1175,
+     "mecze": 15,
      "nasz": false,
      "nazwa": "Libero VIP Gwarant Aleksandrów Łódzki",
      "pkt": 19,
-     "sety_minus": 29,
-     "sety_plus": 23,
+     "sety_minus": 32,
+     "sety_plus": 24,
      "zwyciestwa": 7
     },
     {
@@ -363,6 +363,18 @@
     },
     {
      "lp": 9,
+     "male_minus": 1336,
+     "male_plus": 1302,
+     "mecze": 15,
+     "nasz": false,
+     "nazwa": "MOS Wola AZS Warszawa",
+     "pkt": 18,
+     "sety_minus": 36,
+     "sety_plus": 27,
+     "zwyciestwa": 6
+    },
+    {
+     "lp": 10,
      "male_minus": 1265,
      "male_plus": 1208,
      "mecze": 15,
@@ -372,18 +384,6 @@
      "sety_minus": 33,
      "sety_plus": 24,
      "zwyciestwa": 6
-    },
-    {
-     "lp": 10,
-     "male_minus": 1256,
-     "male_plus": 1213,
-     "mecze": 14,
-     "nasz": false,
-     "nazwa": "MOS Wola AZS Warszawa",
-     "pkt": 15,
-     "sety_minus": 35,
-     "sety_plus": 24,
-     "zwyciestwa": 5
     },
     {
      "lp": 11,
@@ -937,6 +937,12 @@
      "data": "2026-12-19",
      "gosc": "EASY WRAP Volley Kobyłka",
      "gospodarz": "TPS Bielsk Podlaski",
+     "wynik": "3:1"
+    },
+    {
+     "data": "2026-12-19",
+     "gosc": "Libero VIP Gwarant Aleksandrów Łódzki",
+     "gospodarz": "MOS Wola AZS Warszawa",
      "wynik": "3:1"
     }
    ],
