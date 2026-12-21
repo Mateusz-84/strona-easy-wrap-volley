@@ -1919,7 +1919,6 @@ def naglowek_klubu(p, aktywna=None, wybor=False):
     <nav class="nk__menu" id="menu" aria-label="Menu główne">
       <ul class="nk__lista">{pozycje}</ul>
       <div class="nk__panel">
-        <a class="btn btn--zolty nk__panel-cta" href="{p}terminarz.html">Terminarz meczów →</a>
         <ul class="nk__dodatkowe">{dodatkowe}</ul>
         <div class="nk__narzedzia">
           <button class="czcionka-przycisk" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
@@ -1928,7 +1927,6 @@ def naglowek_klubu(p, aktywna=None, wybor=False):
         </div>
       </div>
     </nav>
-    <a class="btn btn--zolty nk__cta" href="{p}terminarz.html" data-cel-akcji="naglowek-terminarz">Terminarz meczów</a>
     <button class="czcionka-przycisk nk__a" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
     <button class="menu-przycisk nk__przycisk" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><span class="ukryte">Menu</span></button>
   </div>
