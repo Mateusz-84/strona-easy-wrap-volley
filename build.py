@@ -832,6 +832,7 @@ class Budowa:
 {S.okienko_zapowiedzi(p, self.zapowiedz, C.ZAPOWIEDZ, self.najblizszy)}
 {S.hero_druzyny(p, self.najblizszy)}
 {self.wydarzenia_ld(tylko_najblizszy=True)}
+{S.gl2_newsy(p, newsy)}
 
 <section class="sekcja sekcja--biala" id="sklad" aria-labelledby="kadra-tytul">
   <div class="kontener">
@@ -1432,6 +1433,7 @@ class Budowa:
   </div>
   {f'<div class="kontener">{sekcja_grupy}</div>' if sekcja_grupy else ''}
 </section>
+{sekcja_aktualnosci}
 {self.ak_korzysci()}
 <section class="sekcja ak-sekcja ak-sekcja--biala" id="plan" aria-labelledby="plan-tytul">
   <div class="kontener">
@@ -1468,7 +1470,6 @@ class Budowa:
     </div>
   </div>
 </section>
-{sekcja_aktualnosci}
 {self.ak_poradnik_sekcja()}
 """
         DODATKI_SEO["akademia.html"] = {"ld": [S.faq_ld(pytania_ak)]}
