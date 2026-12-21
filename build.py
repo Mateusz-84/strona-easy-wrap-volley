@@ -1251,7 +1251,8 @@ class Budowa:
                 d = date.fromisoformat(n["data"])
                 # Zdjęcie newsa jest tłem nagłówka artykułu
                 foto = S.img(p, n.get("zdjecie"), n["tytul"], "plakat__foto-img", lazy=False)
-                inne = [x for x in self.newsy if x is not n][:2]
+                # Sąsiednie wpisy (nowszy i starszy) – każdy news ma kilka linków wewnętrznych (SEO)
+                inne = [self.newsy[j] for j in (i - 1, i + 1, i + 2) if 0 <= j < len(self.newsy) and j != i][:2]
                 return f"""
 <article class="artykul">
   <header class="plakat{' plakat--z-foto' if foto else ''}">
