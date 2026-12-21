@@ -2651,3 +2651,9 @@ body.menu-otwarte .dolny-pasek,body.menu-otwarte .aplikacja-pasek{display:none}
   .strefa-glowna .w2{grid-template-rows:none;min-height:calc(100svh - 76px)}
   .strefa-glowna .w2__pole{min-height:0}
 }
+/* Akademia po porządkach (21.12.2026) */
+.ak-h3{font-family:var(--font-naglowki);font-size:clamp(28px,6vw,40px);line-height:1;margin:36px 0 14px;color:var(--granat)}
+.ochrona__wiecej{margin-top:1.5rem}
+.ochrona__wiecej>summary{cursor:pointer;font-weight:800;color:#FFC72C;padding:12px 0;min-height:44px}
+.ochrona__wiecej .ochrona__dzieci{margin-top:.5rem}
+.ochrona__wiecej .ochrona__dzieci h3{display:none}

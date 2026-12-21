@@ -833,7 +833,6 @@ class Budowa:
 {S.hero_druzyny(p, self.najblizszy)}
 {self.wydarzenia_ld(tylko_najblizszy=True)}
 {self.przed_meczem(p)}
-{sponsorzy}
 
 <section class="sekcja sekcja--biala" id="sklad" aria-labelledby="kadra-tytul">
   <div class="kontener">
@@ -845,12 +844,6 @@ class Budowa:
   </div>
 </section>
 
-<section class="sekcja" id="sezon" aria-labelledby="sezon-tytul">
-  <div class="kontener">
-    {S.naglowek_sekcji('Sezon', '2026/27', p + 'terminarz.html', 'Terminarz i tabela', id_='sezon-tytul')}
-    {sezon}
-  </div>
-</section>
 <section class="sekcja" aria-labelledby="mecze-tytul">
   <div class="kontener" data-filtrowanie>
     {S.naglowek_sekcji('Mecze', 'i wyniki', p + 'terminarz.html', 'Pełny terminarz', id_='mecze-tytul')}
@@ -870,7 +863,8 @@ class Budowa:
       {S.tabela_html(p, self.tabela(), opis_druzyny, C.DRUZYNY[GLOWNA]['liga'], self.forma)}
     </div>
   </div>
-</section>"""
+</section>
+{sponsorzy}"""
         self.strona(S.START_DRUZYNY, C.KLUB["nazwa"], C.KLUB["opis"], tresc)
 
     def kafle(self, p):
@@ -1365,11 +1359,11 @@ class Budowa:
       </div>""" if punkty else "")
         na = self.newsy_akademii
         karty_ak = "".join(S.karta_newsa("", n, i == 0, "akademia-aktualnosci", A.get("logo") or "favicon.svg")
-                           for i, n in enumerate(na[:7]))
-        starsze_ak = ("<details class=\"ak-starsze\"><summary>Starsze wpisy (" + str(len(na) - 7) + ")</summary><ul>" + "".join(
+                           for i, n in enumerate(na[:3]))
+        starsze_ak = ("<details class=\"ak-starsze\"><summary>Starsze wpisy (" + str(len(na) - 3) + ")</summary><ul>" + "".join(
             f'<li><a href="akademia-aktualnosci/{e(n["adres"])}.html"><time datetime="{n["data"]}">'
-            f'{date.fromisoformat(n["data"]).strftime("%d.%m.%Y")}</time> {e(n["tytul"])}</a></li>' for n in na[7:])
-            + "</ul></details>") if len(na) > 7 else ""
+            f'{date.fromisoformat(n["data"]).strftime("%d.%m.%Y")}</time> {e(n["tytul"])}</a></li>' for n in na[3:])
+            + "</ul></details>") if len(na) > 3 else ""
         wiecej_fb = (f'<p class="ak-przypis"><a href="{e(A["facebook"])}" rel="noopener" target="_blank">'
                      f'Więcej na Facebooku Akademii ↗</a></p>' if A.get("facebook") else "")
         sekcja_aktualnosci = (f"""<section class="sekcja ak-sekcja" id="aktualnosci" aria-labelledby="ak-news-tytul">
@@ -1442,16 +1436,18 @@ class Budowa:
   {f'<div class="kontener">{sekcja_grupy}</div>' if sekcja_grupy else ''}
 </section>
 {self.ak_korzysci()}
-{self.ak_start()}
-{self.ak_wybor_klasy(A)}
-<section class="sekcja ak-sekcja" id="cennik" aria-labelledby="cennik-tytul">
+<section class="sekcja ak-sekcja ak-sekcja--biala" id="plan" aria-labelledby="plan-tytul">
   <div class="kontener">
-    <h2 class="ak-h2" id="cennik-tytul">Cennik</h2>
+    <h2 class="ak-h2" id="plan-tytul">Gdzie, kiedy i ile kosztuje</h2>
+    {plan_html}
+    <p class="ak-przypis">Treningi w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Trening trwa 90 minut.
+    {f'<a href="{e(mapa)}" rel="noopener" target="_blank">Trasa na mapie →</a>' if mapa else ''}</p>
+    <h3 class="ak-h3" id="cennik">Cennik</h3>
     <ul class="ak-ceny">{cennik}</ul>
     <p class="ak-przypis">Opłata miesięczna. Pierwszy trening jest bezpłatny – po wcześniejszym zapisie.</p>
+    <div class="ak-plan__dojazd">{self.ak_dojazd()}</div>
   </div>
 </section>
-{self.ak_cta(1)}
 {f"""
 <section class="sekcja ak-sekcja" id="trenerzy" aria-labelledby="trenerzy-tytul">
   <div class="kontener">
@@ -1459,19 +1455,8 @@ class Budowa:
     <div class="ak-trenerzy">{trenerzy}</div>
   </div>
 </section>""" if trenerzy else ''}
-{self.ak_dlaczego(A)}
 {sekcja_opinii}
-<section class="sekcja ak-sekcja ak-sekcja--biala" id="plan" aria-labelledby="plan-tytul">
-  <div class="kontener">
-    <h2 class="ak-h2" id="plan-tytul">Gdzie i kiedy trenujemy</h2>
-    {plan_html}
-    <p class="ak-przypis">Treningi w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Trening trwa 90 minut.
-    {f'<a href="{e(mapa)}" rel="noopener" target="_blank">Trasa na mapie →</a>' if mapa else ''}</p>
-    <div class="ak-plan__dojazd">{self.ak_dojazd()}</div>
-  </div>
-</section>
-{S.faq_html(pytania_ak, "Pytania", "rodziców", "faq--akademia", widoczne=8)}
-{self.ak_cta(3)}
+{S.faq_html(pytania_ak, "Pytania", "rodziców", "faq--akademia", widoczne=5)}
 <section class="sekcja sekcja--ochrona" id="ochrona" aria-labelledby="ochrona-tytul">
   <div class="kontener ochrona">
     <div class="ochrona__ikona" aria-hidden="true">
@@ -1482,22 +1467,15 @@ class Budowa:
       <p>{e(om['tekst'])}</p>
       <p>Kontakt w sprawie standardów: <a href="mailto:{e(om['osoba_kontaktowa'])}">{e(om['osoba_kontaktowa'])}</a></p>
       {dokument}
-      {dla_dzieci}
+      {f'<details class="ochrona__wiecej"><summary>Wersja dla dzieci – Twoje prawa w Klubie</summary>{dla_dzieci}</details>' if dla_dzieci else ''}
     </div>
   </div>
 </section>
 {sekcja_aktualnosci}
 {self.ak_poradnik_sekcja()}
-{self.ak_finał()}"""
+"""
         DODATKI_SEO["akademia.html"] = {"ld": [S.faq_ld(pytania_ak)]}
-        cel_zapisu = (f'href="{e(A["formularz_google"])}" rel="noopener" target="_blank"'
-                      if A.get("formularz_google") and not A.get("zapis_email") else 'href="#zapisy"')
-        tel = (A.get("koordynator") or {}).get("telefon")
-        tresc += (f'<nav class="ak-pasek" aria-label="Szybkie zapisy"><a class="ak-pasek__zapis" {cel_zapisu}>Umów bezpłatny trening próbny</a>'
-                  + (f'<a class="ak-pasek__tel" href="tel:{S.tel_link(tel)}" aria-label="Zadzwoń: {e(tel)}">'
-                     '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zadzwoń</a>'
-                     if tel else '<a class="ak-pasek__plan" href="#plan">Plan treningów</a>')
-                  + '</nav>')
+        # Przyklejony pasek zapisu daje już układ Akademii (szablony.uklad_akademii) – tu bez drugiego.
         html = S.uklad_akademii("Akademia Siatkówki Kobyłka – treningi siatkówki dla dziewcząt",
                                 "Treningi siatkówki dla dziewcząt z klas 3–6 w Kobyłce, blisko Wołomina, Marek i Radzymina: "
                                 "wt. i czw. 16:15–17:45. Pierwszy trening gratis – zapisz córkę.",
@@ -1609,8 +1587,6 @@ class Budowa:
     <h2 class="ak-h2" id="korzysci-tytul">Co zyska Twoja córka</h2>
     <p class="ak-wstep">Siatkówka to coś więcej niż sport. Oto, co córka wyniesie z treningów.</p>
     <ul class="ak-korzysci ak-korzysci--duze">{duze}</ul>
-    <p class="ak-korzysci__a-takze">A także</p>
-    <ul class="ak-korzysci">{male}</ul>
     <p class="ak-korzysci__dopisek">Córka nie musi umieć grać. Uczymy od podstaw – od pierwszych odbić po grę w minisiatkówkę.</p>
     <div class="ak-przyciski"><a class="btn btn--ak" href="#zapisy">{e(cta)}</a></div>
     <p class="ak-mikrotekst ak-mikrotekst--jasny">Bezpłatnie, bez zobowiązań</p>
