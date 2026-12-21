@@ -2215,8 +2215,8 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
         <a class="w2__nazwa" href="{p}{START_DRUZYNY}">Easy Wrap Volley<small>Kobyłka</small></a>
         <p class="w2__opis">Siatkarki z Kobyłki. Mecze w hali przy PSP nr 3{' – wstęp wolny' if C.KLUB.get('wstep_wolny') else ''}.</p>
         <span class="w2__przyciski">
-          <a class="wybor__partner" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">{tekst_partnera}</a>
-          <a class="wybor__drugi" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze, tabela i drużyna →</a>
+          <a class="btn btn--zolty wybor__cta" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze, tabela i drużyna →</a>
+          <a class="wybor__partner wybor__partner--maly" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">{tekst_partnera}</a>
         </span>
       </div>
       <div class="w2__postacie" aria-hidden="true">{postacie}</div>

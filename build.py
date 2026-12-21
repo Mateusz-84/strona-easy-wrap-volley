@@ -832,7 +832,6 @@ class Budowa:
 {S.okienko_zapowiedzi(p, self.zapowiedz, C.ZAPOWIEDZ, self.najblizszy)}
 {S.hero_druzyny(p, self.najblizszy)}
 {self.wydarzenia_ld(tylko_najblizszy=True)}
-{self.przed_meczem(p)}
 
 <section class="sekcja sekcja--biala" id="sklad" aria-labelledby="kadra-tytul">
   <div class="kontener">
@@ -1379,8 +1378,7 @@ class Budowa:
         cta = A.get("cta") or "Zapisz córkę"
         tr0 = (A.get("trenerzy") or [{}])[0]
         hero_fakty = "".join(f"<li>{e(x)}</li>" for x in [
-            "Wtorki i czwartki, 16:15–17:45", "Hala przy PSP nr 3, ul. Załuskiego 57",
-            "Prowadzi zawodniczka 2. ligi kobiet" if tr0.get("imie") else None] if x)
+            "Wt. i czw., 16:15–17:45", "Hala przy PSP nr 3 w Kobyłce"] if x)
         pytania_ak = self.faq_akademii()
         G = getattr(C, "OPINIE_GOOGLE", None) or {}
         ak_zaufanie = "".join(f"<li>{x}</li>" for x in [
@@ -1428,8 +1426,6 @@ class Budowa:
       <p class="ak-tytul">{e(A['haslo'])}</p>
       <p class="ak-opis">Zacznij od jednego, bezpłatnego treningu próbnego z zawodniczką 2. ligi kobiet.</p>
       <ul class="ak-fakty">{hero_fakty}</ul>
-      {ak_zaufanie}
-      {f'<p class="ak-hero__tel">Wolisz porozmawiać? <a href="tel:{S.tel_link(k["telefon"])}">Zadzwoń: {e(k["telefon"])}</a></p>' if k.get("telefon") else ''}
     </div>
     {karta_zapisu}
   </div>
