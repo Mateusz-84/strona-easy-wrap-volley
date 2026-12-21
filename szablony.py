@@ -1852,7 +1852,7 @@ def strona_podstawowa(p, wersja, mecz_partnera=None, lider=False):
     <span class="wybor__opis">2. liga siatkówki kobiet</span>
     <span class="wybor__przyciski">
       <a class="wybor__partner" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">{tekst_partnera}</a>
-      <a class="wybor__drugi" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze, tabela i drużyna →</a>
+      <a class="wybor__drugi" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze i drużyna →</a>
     </span>
   </div>
   <div class="wybor__pole wybor__pole--akademia">
@@ -2177,7 +2177,7 @@ def gl2_partnerzy(p):
 
 def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=None, tabela=(), ostatni=None,
                      kadra=(), newsy=(), opis_druzyny=None):
-    """volleykobylka.pl – strona główna: plansze 2. liga | Akademia (układ wybrany przez klub) + sekcje pod spodem."""
+    """volleykobylka.pl – strona główna = tylko wybór: Easy Wrap Volley (2. liga) albo Akademia (decyzja klubu, 21.12.2026)."""
     A = C.AKADEMIA
     logo_ak = (f'<img class="w2__logo-ak" src="{p}img/{e(A["logo"])}" alt="" width="200" height="200">'
                if jest_plik(A.get("logo")) else "")
@@ -2214,8 +2214,8 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
         <a class="w2__nazwa" href="{p}{START_DRUZYNY}">Easy Wrap Volley<small>Kobyłka</small></a>
         <p class="w2__opis">Siatkarki z Kobyłki. Mecze w hali przy PSP nr 3{' – wstęp wolny' if C.KLUB.get('wstep_wolny') else ''}.</p>
         <span class="w2__przyciski">
+          <a class="btn btn--zolty wybor__cta" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze i drużyna →</a>
           <a class="wybor__partner" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">{tekst_partnera}</a>
-          <a class="wybor__drugi" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze, tabela i drużyna →</a>
         </span>
       </div>
       <div class="w2__postacie" aria-hidden="true">{postacie}</div>
@@ -2226,17 +2226,11 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
         <a class="w2__nazwa" href="{p}akademia.html">Akademia Siatkówki<small>Volley</small></a>
         <p class="w2__opis">Siatkówka dla dziewcząt z klas 3–6{(', ' + dni_mn(h) + ' ' + h[0]["od"]) if h else ''}.</p>
         <span class="w2__przyciski">
-          <a class="btn btn--zolty wybor__cta" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-zapis">Zapisz córkę na darmowy trening próbny →</a>
-          <a class="wybor__drugi" href="{p}partner-akademii.html" data-cel-akcji="glowna-partner-akademii">Dołącz do nas jako partner Akademii →</a>
+          <a class="btn btn--zolty wybor__cta" href="{p}akademia.html" data-cel-akcji="glowna-zapis">Treningi i zapisy →</a>
         </span>
       </div>
     </div>
   </section>
-  {gl2_mecz(p, m, mecz_partnera)}
-  {gl2_newsy(p, list(newsy))}
-  {gl2_druzyna(p, wiersz, list(tabela), ostatni, list(kadra), opis_druzyny) if opis_druzyny else ''}
-  {gl2_akademia(p)}
-  {gl2_partnerzy(p)}
 </main>
 {stopka_klubu(p)}
 </body>

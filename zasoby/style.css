@@ -2632,3 +2632,22 @@ body.menu-otwarte .dolny-pasek,body.menu-otwarte .aplikacja-pasek{display:none}
 .art-lokalnie h2{font-size:20px;margin:0 0 6px}
 .artykul__kontener .faq .kontener{padding:0;max-width:none}
 .artykul__kontener .faq{padding:24px 0}
+
+/* Strona główna = sam wybór: dwie plansze na cały ekran (21.12.2026) */
+.strefa-glowna .w2{grid-template-rows:auto auto}
+.strefa-glowna .w2__pole{min-height:calc((100svh - 64px) / 2)}
+.strefa-glowna .w2__pole{display:flex;align-items:center}
+.strefa-glowna .w2__tresc{width:100%}
+.strefa-glowna .w2 .wybor__cta{margin-top:4px}
+@media (max-width:899px){
+  .strefa-glowna .w2__pole{padding:28px 20px}
+  .strefa-glowna .w2__pole--druzyna .w2__opis{display:block;max-width:22ch}
+  .strefa-glowna .w2__postacie{display:flex;position:absolute;right:-48px;bottom:0;height:88%;margin:0;z-index:1}
+  .strefa-glowna .w2__podpis{display:none}
+  .strefa-glowna .w2__pole--druzyna .w2__tresc{max-width:56%}
+  .strefa-glowna .w2__pole--druzyna .w2__opis{text-shadow:0 2px 10px rgba(0,20,60,.6)}
+}
+@media (min-width:900px){
+  .strefa-glowna .w2{grid-template-rows:none;min-height:calc(100svh - 76px)}
+  .strefa-glowna .w2__pole{min-height:0}
+}
