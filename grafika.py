@@ -130,23 +130,19 @@ def _loga_partnerow(sciezka_img):
     return [x for x in glowni if x], [x for x in reszta if x]
 
 
-def _rzad_logo(im, loga, y, wys, x0, x1, odstep=26):
-    """Wkleja loga w jednym rzędzie, wyśrodkowane w pionie w pasie [y, y+wys], zmieszczone w szerokości x0–x1."""
+def _rzad_logo(im, loga, y, wys, x0, x1, kolumny=None):
+    """Loga w równych komórkach (każde logo ma tyle samo miejsca, więc małe, kwadratowe znaki nie giną
+    obok szerokich napisów). Logo wpasowane w komórkę: do 90% szerokości i pełnej wysokości."""
     if not loga:
         return
-    def skaluj(l, h):
-        k = min(h / l.height, (h * 3.2) / l.width)
-        return l.resize((max(1, int(l.width * k)), max(1, int(l.height * k))), Image.LANCZOS)
-    h = wys
-    while h > 20:
-        gotowe = [skaluj(l, h) for l in loga]
-        if sum(g.width for g in gotowe) + odstep * (len(gotowe) - 1) <= x1 - x0:
-            break
-        h -= 2
-    x = x0 + (x1 - x0 - (sum(g.width for g in gotowe) + odstep * (len(gotowe) - 1))) // 2
-    for g in gotowe:
-        im.paste(g, (x, y + (wys - g.height) // 2), g)
-        x += g.width + odstep
+    n = kolumny or len(loga)
+    kom = (x1 - x0) / n
+    start = x0 + (x1 - x0 - kom * len(loga)) / 2
+    for i, l in enumerate(loga):
+        k = min(wys / l.height, kom * 0.86 / l.width)
+        g = l.resize((max(1, int(l.width * k)), max(1, int(l.height * k))), Image.LANCZOS)
+        cx = start + kom * i + kom / 2
+        im.paste(g, (int(cx - g.width / 2), int(y + (wys - g.height) / 2)), g)
 
 
 def grafika_wyniku(m, sciezka_img, liga, dni, miesiace, dopisek=None, inicjaly=None):
@@ -210,27 +206,27 @@ def grafika_wyniku(m, sciezka_img, liga, dni, miesiace, dopisek=None, inicjaly=N
         d.text((x, 821), s, font=fs, fill=tekst, anchor="mm")
 
     dz = m["data"]
-    d.text((W // 2, 900), f"{dni[dz.weekday()].upper()}, {dz.day} {miesiace[dz.month - 1].upper()} {dz.year}",
+    d.text((W // 2, 888), f"{dni[dz.weekday()].upper()}, {dz.day} {miesiace[dz.month - 1].upper()} {dz.year}",
            font=barlow(40), fill=tekst, anchor="mm")
-    d.text((W // 2, 944), liga.upper(), font=barlow(30, False), fill=tekst, anchor="mm")
+    d.text((W // 2, 930), liga.upper(), font=barlow(30, False), fill=tekst, anchor="mm")
     stopka = "EASY WRAP VOLLEY KOBYŁKA  ·  VOLLEYKOBYLKA.PL"
     if m.get("mvp"):
         stopka = f"MVP: {m['mvp'].upper()}  ·  VOLLEYKOBYLKA.PL"
-    d.text((W // 2, 990), stopka, font=barlow(32), fill=tekst, anchor="mm")
+    d.text((W // 2, 972), stopka, font=barlow(32), fill=tekst, anchor="mm")
 
     # Pas sponsorów i partnerów
-    py0, py1 = 1030, 1300 if dopisek else 1318
+    py0, py1 = 1006, 1306 if dopisek else 1322
     panel = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(panel).rounded_rectangle([36, py0, W - 36, py1], radius=26, fill=(255, 255, 255, 255))
+    ImageDraw.Draw(panel).rounded_rectangle([30, py0, W - 30, py1], radius=26, fill=(255, 255, 255, 255))
     im = Image.alpha_composite(im, panel)
     glowni, reszta = _loga_partnerow(sciezka_img)
     pol = (len(reszta) + 1) // 2
-    _rzad_logo(im, glowni, py0 + 18, 92, 70, W - 70, odstep=40)
-    _rzad_logo(im, reszta[:pol], py0 + 124, 62, 70, W - 70, odstep=30)
-    _rzad_logo(im, reszta[pol:], py0 + 194, 62, 70, W - 70, odstep=30)
+    _rzad_logo(im, glowni, py0 + 14, 100, 50, W - 50)
+    _rzad_logo(im, reszta[:pol], py0 + 124, 78, 50, W - 50, kolumny=max(pol, 1))
+    _rzad_logo(im, reszta[pol:], py0 + 210, 78, 50, W - 50, kolumny=max(pol, 1))
     d = ImageDraw.Draw(im)
     if dopisek:
-        d.text((W // 2, 1326), dopisek, font=barlow(24, False), fill=tekst, anchor="mm")
+        d.text((W // 2, 1328), dopisek, font=barlow(24, False), fill=tekst, anchor="mm")
     return im.convert("RGB")
 
 
