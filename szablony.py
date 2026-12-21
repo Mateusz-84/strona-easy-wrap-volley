@@ -2184,8 +2184,8 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
                if jest_plik(A.get("logo")) else "")
     mp = opis_meczu_partnera(mecz_partnera)
     kogo = "do lidera" if lider else "do nas"
-    tekst_partnera = (f'<span class="wybor__partner-glowny">Dołącz {kogo} jako partner meczu →</span>'
-                      + (f'<span class="wybor__partner-mecz">z {e(mp["krotko"])} · {e(mp["dzien"].lower())}, {e(mp["data"])}</span>' if mp else ""))
+    tekst_partnera = (f'<span class="wb__tekst">Partner meczu</span>'
+                      + (f'<span class="wb__pod">z {e(mp["krotko"])} · {e(mp["data"])}</span>' if mp else ""))
     # Zdjęcie zawodniczki na planszy drużyny: codziennie inna zawodniczka z kadry (bez JS, bez podwójnego pobierania).
     #   Prawdziwe zdjęcia z sesji – tylko wycięte tło, bez zmian twarzy.
     z_foto = [z for z in kadra if jest_plik(z.get("zdjecie"))]
@@ -2214,9 +2214,9 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
         <span class="w2__znaczek">{e(znaczek)}</span>
         <a class="w2__nazwa" href="{p}{START_DRUZYNY}">Easy Wrap Volley<small>Kobyłka</small></a>
         <p class="w2__opis">Siatkarki z Kobyłki. Mecze w hali przy PSP nr 3{' – wstęp wolny' if C.KLUB.get('wstep_wolny') else ''}.</p>
-        <span class="w2__przyciski">
-          <a class="btn btn--zolty wybor__cta" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze, tabela i drużyna →</a>
-          <a class="wybor__partner wybor__partner--maly" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">{tekst_partnera}</a>
+        <span class="wb">
+          <a class="wb__btn wb__btn--glowny" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna"><span class="wb__tekst">Mecze i drużyna</span><span class="wb__strzalka" aria-hidden="true">→</span></a>
+          <a class="wb__btn wb__btn--drugi" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu"><span class="wb__kol">{tekst_partnera}</span><span class="wb__strzalka" aria-hidden="true">→</span></a>
         </span>
       </div>
       <div class="w2__postacie" aria-hidden="true">{postacie}</div>
@@ -2226,9 +2226,9 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
         <span class="w2__ak-gora">{logo_ak}<span class="w2__znaczek w2__znaczek--ak">Pierwszy trening gratis</span></span>
         <a class="w2__nazwa" href="{p}akademia.html">Akademia Siatkówki<small>Volley</small></a>
         <p class="w2__opis">Siatkówka dla dziewcząt z klas 3–6{(', ' + dni_mn(h) + ' ' + h[0]["od"]) if h else ''}.</p>
-        <span class="w2__przyciski">
-          <a class="btn btn--zolty wybor__cta" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-zapis">Zapisz córkę na darmowy trening próbny →</a>
-          <a class="wybor__drugi" href="{p}partner-akademii.html" data-cel-akcji="glowna-partner-akademii">Dołącz do nas jako partner Akademii →</a>
+        <span class="wb">
+          <a class="wb__btn wb__btn--glowny" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-zapis"><span class="wb__tekst">Darmowy trening próbny</span><span class="wb__strzalka" aria-hidden="true">→</span></a>
+          <a class="wb__btn wb__btn--drugi" href="{p}partner-akademii.html" data-cel-akcji="glowna-partner-akademii"><span class="wb__kol"><span class="wb__tekst">Partner Akademii</span><span class="wb__pod">dla firm z okolicy</span></span><span class="wb__strzalka" aria-hidden="true">→</span></a>
         </span>
       </div>
     </div>
