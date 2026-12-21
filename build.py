@@ -1485,7 +1485,10 @@ class Budowa:
             pp = "../"
             foto = S.img(pp, n.get("zdjecie"), n["tytul"], "plakat__foto-img", lazy=False)
             d = date.fromisoformat(n["data"])
-            inne = "".join(S.karta_newsa(pp, x, False, "akademia-aktualnosci", herb_ak) for x in [x for x in na if x is not n][:2])
+            # Sąsiednie wpisy (nowszy i starszy) zamiast zawsze dwóch najnowszych – każdy wpis ma kilka linków wewnętrznych (SEO)
+            i_n = na.index(n)
+            sasiedzi = [na[j] for j in (i_n - 1, i_n + 1, i_n + 2) if 0 <= j < len(na) and j != i_n][:2]
+            inne = "".join(S.karta_newsa(pp, x, False, "akademia-aktualnosci", herb_ak) for x in sasiedzi)
             czytaj = (f'<section class="sekcja ak-sekcja"><div class="kontener"><h2 class="ak-h2">Czytaj też</h2>'
                       f'<div class="newsy">{inne}</div></div></section>' if inne else "") + self.ak_poradnik_sekcja(pp)
             naglowek = f'<div class="plakat__tlo">{foto}</div>' if foto else ""
