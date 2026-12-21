@@ -462,10 +462,11 @@ def dolny_pasek(p, aktywna):
         "mecze": '<path d="M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/>',
         "tabela": '<path d="M5 20V10M12 20V4M19 20v-7"/>',
         "kadra": '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.5-.2 4.4 1.3 5 4.3"/>',
+        "newsy": '<path d="M5 4h11v16H6a1 1 0 0 1-1-1Z"/><path d="M16 8h3v10a2 2 0 0 1-2 2h-1M8 8h5M8 12h5M8 16h3"/>',
         "akademia": '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c-3 2.5-3 14.5 0 17M3.8 10c4-1.5 12.4-1.5 16.4 0M5 16.5c4-2 10-2 14 0"/>',
     }
     pozycje = [("terminarz.html", "Mecze", "mecze"), ("terminarz.html#tabela", "Tabela", "tabela"),
-               ("druzyny.html", "Kadra", "kadra"), ("akademia.html", "Akademia", "akademia")]
+               ("druzyny.html", "Kadra", "kadra"), ("aktualnosci.html", "Newsy", "newsy")]
     linki = "".join(
         f'<a href="{p}{h}"{" aria-current=page" if h == aktywna else ""}>'
         f'<svg viewBox="0 0 24 24" aria-hidden="true">{ikony[i]}</svg><span>{n}</span></a>' for h, n, i in pozycje)
@@ -522,7 +523,6 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
 <div class="belka belka--akademia"><div class="kontener">
   <a class="belka__wroc" href="{p or './'}">← volleykobylka.pl</a>
-  <a class="belka__druga" href="{p}{START_DRUZYNY}">Easy Wrap Volley Kobyłka – 2. liga ↗</a>
 </div></div>
 <header class="naglowek naglowek--akademia">
   <div class="kontener">
@@ -1777,8 +1777,7 @@ def hero_druzyny(p, m):
     <span class="dh__etykieta">{e(C.DRUZYNY['seniorki']['liga'])} · sezon 2026/27</span>
     <h1 class="dh__tytul" id="hero-tytul">Easy Wrap<br>Volley Kobyłka</h1>
     <p class="dh__opis">Siatkarki z Kobyłki. Od pierwszego treningu do 2. ligi.</p>
-    <div class="dh__cta"><a class="btn btn--zolty" href="#sklad">Poznaj drużynę</a>
-      <a class="dh__link" href="{p}akademia.html">Poznaj Akademię →</a></div>
+    <div class="dh__cta"><a class="btn btn--zolty" href="#sklad">Poznaj drużynę</a></div>
   </div>
 </section>
 {pasek_meczu(p, m)}"""
@@ -1885,17 +1884,17 @@ def strona_podstawowa(p, wersja, mecz_partnera=None, lider=False):
 MENU_GLOWNE = [
     (START_DRUZYNY, "Drużyna"),
     ("terminarz.html", "Terminarz i wyniki"),
-    ("akademia.html", "Akademia"),
+    ("druzyny.html", "Kadra"),
     ("aktualnosci.html", "Aktualności"),
     ("biznes.html#partnerzy", "Partnerzy"),
     ("kontakt.html", "Kontakt"),
 ]
 # Druga linia menu na telefonie i w stopce
-MENU_DODATKOWE = [("druzyny.html", "Kadra"), ("o-klubie.html", "O klubie"), ("biznes.html", "Dla firm"),
+MENU_DODATKOWE = [("o-klubie.html", "O klubie"), ("biznes.html", "Dla firm"),
                   ("statystyki.html", "Statystyki")]
 
 
-def naglowek_klubu(p, aktywna=None):
+def naglowek_klubu(p, aktywna=None, wybor=False):
     """Nagłówek klubu: herb + „Volley Kobyłka” (→ strona główna), 6 pozycji menu, przycisk zapisu do Akademii.
     Na telefonie: herb, przycisk menu; menu otwiera się na cały ekran (A+, aplikacja i social w środku)."""
     pozycje = ""
@@ -1905,6 +1904,14 @@ def naglowek_klubu(p, aktywna=None):
     dodatkowe = "".join(f'<li><a href="{p}{plik}">{e(n)}</a></li>' for plik, n in MENU_DODATKOWE)
     herb_k = (f'<img src="{p}img/{e(C.KLUB["herb"])}" alt="" width="40" height="48">' if jest_plik(C.KLUB["herb"])
               else herb_nasz_svg("nk__herb"))
+    if wybor:
+        return f"""
+<header class="nk nk--wybor">
+  <div class="kontener nk__wnetrze">
+    <a class="nk__logo" href="{p or './'}" aria-label="Volley Kobyłka – strona główna">{herb_k}<span class="nk__nazwa">Volley<small>Kobyłka</small></span></a>
+    <button class="czcionka-przycisk nk__a" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
+  </div>
+</header>"""
     return f"""
 <header class="nk">
   <div class="kontener nk__wnetrze">
@@ -1912,7 +1919,7 @@ def naglowek_klubu(p, aktywna=None):
     <nav class="nk__menu" id="menu" aria-label="Menu główne">
       <ul class="nk__lista">{pozycje}</ul>
       <div class="nk__panel">
-        <a class="btn btn--zolty nk__panel-cta" href="{p}akademia.html#zapisy">Zapisz córkę na darmowy trening próbny →</a>
+        <a class="btn btn--zolty nk__panel-cta" href="{p}terminarz.html">Terminarz meczów →</a>
         <ul class="nk__dodatkowe">{dodatkowe}</ul>
         <div class="nk__narzedzia">
           <button class="czcionka-przycisk" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
@@ -1921,7 +1928,7 @@ def naglowek_klubu(p, aktywna=None):
         </div>
       </div>
     </nav>
-    <a class="btn btn--zolty nk__cta" href="{p}akademia.html#zapisy" data-cel-akcji="naglowek-zapis">Trening próbny gratis</a>
+    <a class="btn btn--zolty nk__cta" href="{p}terminarz.html" data-cel-akcji="naglowek-terminarz">Terminarz meczów</a>
     <button class="czcionka-przycisk nk__a" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
     <button class="menu-przycisk nk__przycisk" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><span class="ukryte">Menu</span></button>
   </div>
@@ -1948,7 +1955,6 @@ def stopka_klubu(p, dodatki=""):
       </div>
       <div><h2>Kontakt</h2><ul>
         <li><a href="mailto:{e(C.KLUB['email'])}">{e(C.KLUB['email'])}</a></li>{tel_klub}
-        <li><a href="mailto:{e(k.get('email') or A.get('zapis_email') or '')}">{e(k.get('email') or A.get('zapis_email') or '')}</a></li>{tel_ak}
         <li><a href="{p}kontakt.html">Wszystkie dane kontaktowe →</a></li></ul></div>
       <div><h2>Hala</h2><ul>
         <li>{e(C.HALA_DOMOWA['nazwa'])}</li><li>{e(C.HALA_DOMOWA['adres'])}</li>
@@ -1957,11 +1963,8 @@ def stopka_klubu(p, dodatki=""):
     </div>
     {dodatki}
     <div class="sk__seo"><h2>Klub siatkarski w Kobyłce</h2>
-      <p>Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze
-      oraz Akademia Siatkówki Volley – szkółka siatkarska z treningami siatkówki dla dzieci (dziewczęta z klas 3–6).
-      Mecze i treningi odbywają się w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57. Na treningi zapraszamy też dzieci
-      z <a href="{p}siatkowka-dla-dzieci-wolomin.html">Wołomina</a>, <a href="{p}siatkowka-dla-dzieci-marki.html">Marek</a>,
-      <a href="{p}siatkowka-dla-dzieci-zielonka.html">Zielonki</a> i <a href="{p}siatkowka-dla-dzieci-radzymin.html">Radzymina</a>.</p></div>
+      <p>Volley Kobyłka ({e(C.KLUB['nazwa_prawna'])}) to drużyna kobiet Easy Wrap Volley Kobyłka grająca w 2. lidze kobiet.
+      Mecze domowe odbywają się w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57 – wstęp wolny.</p></div>
     <div class="sk__dol"><span>© {rok} {e(C.KLUB['nazwa_prawna'])}</span>{licznik_html()}
       <a href="{p}akademia.html#ochrona">Ochrona małoletnich</a><a href="{p}polityka-prywatnosci.html">Polityka prywatności i cookies</a></div>
   </div>
@@ -2204,7 +2207,7 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
 <body class="strefa-glowna">
 <script type="application/ld+json">{witryna}</script>
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
-{naglowek_klubu(p, "")}
+{naglowek_klubu(p, "", wybor=True)}
 <main id="tresc">
   <h1 class="ukryte">Volley Kobyłka – klub siatkarski w Kobyłce: Easy Wrap Volley w 2. lidze kobiet i Akademia Siatkówki Volley</h1>
   <section class="w2" aria-label="Wybierz: drużyna albo Akademia">
@@ -2214,8 +2217,8 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
         <a class="w2__nazwa" href="{p}{START_DRUZYNY}">Easy Wrap Volley<small>Kobyłka</small></a>
         <p class="w2__opis">Siatkarki z Kobyłki. Mecze w hali przy PSP nr 3{' – wstęp wolny' if C.KLUB.get('wstep_wolny') else ''}.</p>
         <span class="w2__przyciski">
-          <a class="btn btn--zolty wybor__cta" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze i drużyna →</a>
           <a class="wybor__partner" href="{p}biznes.html#partner-meczu" data-cel-akcji="glowna-partner-meczu">{tekst_partnera}</a>
+          <a class="wybor__drugi" href="{p}{START_DRUZYNY}" data-cel-akcji="glowna-druzyna">Mecze, tabela i drużyna →</a>
         </span>
       </div>
       <div class="w2__postacie" aria-hidden="true">{postacie}</div>
@@ -2226,13 +2229,14 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
         <a class="w2__nazwa" href="{p}akademia.html">Akademia Siatkówki<small>Volley</small></a>
         <p class="w2__opis">Siatkówka dla dziewcząt z klas 3–6{(', ' + dni_mn(h) + ' ' + h[0]["od"]) if h else ''}.</p>
         <span class="w2__przyciski">
-          <a class="btn btn--zolty wybor__cta" href="{p}akademia.html" data-cel-akcji="glowna-zapis">Treningi i zapisy →</a>
+          <a class="btn btn--zolty wybor__cta" href="{p}akademia.html#zapisy" data-cel-akcji="glowna-zapis">Zapisz córkę na darmowy trening próbny →</a>
+          <a class="wybor__drugi" href="{p}partner-akademii.html" data-cel-akcji="glowna-partner-akademii">Dołącz do nas jako partner Akademii →</a>
         </span>
       </div>
     </div>
   </section>
 </main>
-{stopka_klubu(p)}
+<footer class="stopka-mini"><div class="kontener">© {date.today().year} {e(C.KLUB["nazwa_prawna"])} · <a href="{p}kontakt.html">Kontakt</a> · <a href="{p}polityka-prywatnosci.html">Polityka prywatności</a> · <a href="{p}akademia.html#ochrona">Ochrona małoletnich</a></div></footer>
 </body>
 </html>
 """

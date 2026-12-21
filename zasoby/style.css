@@ -2657,3 +2657,7 @@ body.menu-otwarte .dolny-pasek,body.menu-otwarte .aplikacja-pasek{display:none}
 .ochrona__wiecej>summary{cursor:pointer;font-weight:800;color:#FFC72C;padding:12px 0;min-height:44px}
 .ochrona__wiecej .ochrona__dzieci{margin-top:.5rem}
 .ochrona__wiecej .ochrona__dzieci h3{display:none}
+.stopka-mini{background:var(--granat-ciemny);color:rgba(255,255,255,.75);font-size:13px;padding:12px 0;text-align:center}
+.stopka-mini a{color:#fff;display:inline-block;padding:6px 2px}
+.nk--wybor .nk__wnetrze{justify-content:space-between}
+.nk--wybor .nk__a{display:inline-flex}
