@@ -2184,7 +2184,7 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
                if jest_plik(A.get("logo")) else "")
     mp = opis_meczu_partnera(mecz_partnera)
     kogo = "do lidera" if lider else "do nas"
-    tekst_partnera = (f'<span class="wb__tekst">Partner meczu</span>'
+    tekst_partnera = (f'<span class="wb__tekst">Zostań partnerem meczu</span>'
                       + (f'<span class="wb__pod">z {e(mp["krotko"])} · {e(mp["data"])}</span>' if mp else ""))
     # Zdjęcie zawodniczki na planszy drużyny: codziennie inna zawodniczka z kadry (bez JS, bez podwójnego pobierania).
     #   Prawdziwe zdjęcia z sesji – tylko wycięte tło, bez zmian twarzy.
