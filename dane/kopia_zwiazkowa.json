@@ -62,7 +62,7 @@
   }
  },
  "seniorki": {
-  "pobrano": "2026-12-22T07:32",
+  "pobrano": "2026-12-22T15:54",
   "pzps_lista": [
    {
     "data": "2026-09-26",
@@ -291,6 +291,18 @@
     },
     {
      "lp": 3,
+     "male_minus": 1178,
+     "male_plus": 1323,
+     "mecze": 15,
+     "nasz": false,
+     "nazwa": "TECHBAU Orlęta Raszyn",
+     "pkt": 31,
+     "sety_minus": 21,
+     "sety_plus": 37,
+     "zwyciestwa": 10
+    },
+    {
+     "lp": 4,
      "male_minus": 1220,
      "male_plus": 1336,
      "mecze": 15,
@@ -300,18 +312,6 @@
      "sety_minus": 23,
      "sety_plus": 35,
      "zwyciestwa": 10
-    },
-    {
-     "lp": 4,
-     "male_minus": 1098,
-     "male_plus": 1223,
-     "mecze": 14,
-     "nasz": false,
-     "nazwa": "TECHBAU Orlęta Raszyn",
-     "pkt": 28,
-     "sety_minus": 20,
-     "sety_plus": 34,
-     "zwyciestwa": 9
     },
     {
      "lp": 5,
@@ -351,14 +351,14 @@
     },
     {
      "lp": 8,
-     "male_minus": 1082,
-     "male_plus": 1040,
-     "mecze": 14,
+     "male_minus": 1182,
+     "male_plus": 1120,
+     "mecze": 15,
      "nasz": false,
      "nazwa": "ŁKS AZS UMED Łódź",
      "pkt": 18,
-     "sety_minus": 27,
-     "sety_plus": 23,
+     "sety_minus": 30,
+     "sety_plus": 24,
      "zwyciestwa": 6
     },
     {
@@ -932,6 +932,12 @@
      "gosc": "PGE LTS Legionovia Legionowo 2",
      "gospodarz": "MKS Kalisz II",
      "wynik": "0:3"
+    },
+    {
+     "data": "2026-12-19",
+     "gosc": "TECHBAU Orlęta Raszyn",
+     "gospodarz": "ŁKS AZS UMED Łódź",
+     "wynik": "1:3"
     },
     {
      "data": "2026-12-19",
