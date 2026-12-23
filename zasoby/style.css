@@ -2723,3 +2723,11 @@ body.strefa-glowna{min-height:100svh;display:flex;flex-direction:column}
 .kal-sub__wiecej>summary::-webkit-details-marker{display:none}
 .kal-sub__wiecej[open]>summary{display:none}
 .kal-sub__wiecej .kal-sub__przyciski{margin-top:4px}
+/* Karuzela kadry na telefonie: jawna wysokość kafelka liczona od szerokości karuzeli, ograniczona wysokością ekranu – cały kafelek widoczny */
+@media (max-width:767px){
+  .kadra:not(.kadra--siatka){container-type:inline-size;grid-auto-columns:64%;padding-bottom:20px;align-items:start}
+  .kadra:not(.kadra--siatka) .zawodniczka{aspect-ratio:auto;height:min(calc(64cqw * 4 / 3),calc(100svh - 190px))}
+  html[data-czcionka="1"] .kadra:not(.kadra--siatka) .zawodniczka{height:min(calc(64cqw * 4 / 3),calc((100svh - 190px) / 1.25))}
+  html[data-czcionka="2"] .kadra:not(.kadra--siatka) .zawodniczka{height:min(calc(64cqw * 4 / 3),calc((100svh - 190px) / 1.5))}
+  .kadra:not(.kadra--siatka) .zawodniczka__foto{height:88%}
+}
