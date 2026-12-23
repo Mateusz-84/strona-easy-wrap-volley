@@ -235,6 +235,7 @@ def skrot_hali(nazwa):
     if not nazwa:
         return ""
     n = nazwa.split(";")[0].strip()
+    n = n.replace("Hala Sportowa przy", "Hala przy").replace("hala sportowa przy", "hala przy")
     return n[:1].upper() + n[1:]
 
 
@@ -1160,6 +1161,7 @@ def subskrypcja_kalendarza(p, druzyna):
     return f"""<div class="kal-sub" id="w-telefonie">
   <div class="kal-sub__tekst"><h3>Terminarz w telefonie</h3>
   <p>Dodaj raz – wszystkie mecze pojawią się w Twoim kalendarzu, a zmiany godzin i wyniki zaktualizują się same.</p></div>
+  <details class="kal-sub__wiecej"><summary class="btn btn--zolty">Dodaj mecze do kalendarza</summary>
   <div class="kal-sub__przyciski">
     <a class="btn btn--zolty" href="{e(webcal)}">iPhone / iPad / Mac</a>
     <a class="btn btn--obrys" href="{e(google)}" target="_blank" rel="noopener">Google / Android</a>
@@ -1168,6 +1170,7 @@ def subskrypcja_kalendarza(p, druzyna):
   </div>
   <p class="kal-sub__przypis">Android: przycisk otwiera Kalendarz Google – potwierdź „Dodaj”. Jeśli meczów nie widać w telefonie:
   w aplikacji Kalendarz Google ☰ → Ustawienia → „Easy Wrap Volley – mecze” → włącz „Synchronizacja”.</p>
+  </details>
 </div>"""
 
 
@@ -1744,7 +1747,7 @@ def pasek_meczu(p, m):
     kiedy = f'{DNI[d.weekday()]}, {data_pl(d, False)}' + (f' · {m["godzina"]}' if m.get("godzina") else "")
     miejsce = skrot_hali(m.get("hala")) or ("" if not m["u_siebie"] else C.HALA_DOMOWA["nazwa"])
     adres = m.get("adres") or ("" if not m["u_siebie"] else C.HALA_DOMOWA["adres"])
-    gdzie = " · ".join(x for x in [miejsce, adres] if x)
+    gdzie = " · ".join(x for x in [miejsce, adres if not m["u_siebie"] else ""] if x)
     mapa = ("https://www.google.com/maps/search/?api=1&query=" + "+".join(adres.split())) if adres else None
     linki = ""
     if mapa:
@@ -2026,7 +2029,7 @@ def gl2_mecz(p, m, mecz_partnera=None):
         <div class="gm__kiedy"><span class="gm__dzien">{e(kiedy)}</span><span class="gm__godz">{e(m.get('godzina') or 'godz. wkrótce')}</span>{licznik}</div>
         {druz(gosc)}
       </div>
-      {f'<p class="gm__miejsce">{e(miejsce)}{" · " + e(adres) if adres else ""}</p>' if miejsce or adres else ''}
+      {f'<p class="gm__miejsce">{e(miejsce)}{" · " + e(adres) if adres and not m["u_siebie"] else ""}</p>' if miejsce or adres else ''}
       <div class="gm__przyciski">{przyciski}</div>
     </div>
     {dom}

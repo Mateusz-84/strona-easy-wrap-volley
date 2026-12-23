@@ -1150,7 +1150,6 @@ class Budowa:
       </div>
       <div class="filtry" role="group" aria-label="Pokaż w kalendarium">
         <button class="filtr filtr--mecz" aria-pressed="true" data-typ="mecz">Mecze</button>
-        <button class="filtr filtr--trening" aria-pressed="true" data-typ="trening">Treningi Akademii</button>
         <button class="filtr filtr--wydarzenie" aria-pressed="true" data-typ="wydarzenie">Wydarzenia</button>
       </div>
       <div class="kal__siatka" role="group" aria-label="Kalendarz miesiąca"></div>
@@ -1176,9 +1175,8 @@ class Budowa:
             zdarzenia.append({"d": w["data"], "g": w.get("godzina"), "typ": "wydarzenie",
                               "t": w["tytul"], "m": w.get("miejsce") or ""})
         dni = ["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"]
-        treningi = [{"dzien": dni.index(t["dzien"].lower()), "od": t["od"], "do": t["do"],
-                     "t": f"Trening: {t['grupa']}", "m": t.get("hala") or ""}
-                    for t in C.AKADEMIA.get("harmonogram", [])]
+        # Treningi Akademii nie trafiają do kalendarium 2. ligi – drużyna i Akademia to osobne części strony
+        treningi = []
         dane = {"zdarzenia": zdarzenia, "treningi": treningi,
                 "sezon_od": C.AKADEMIA.get("sezon_od"), "sezon_do": C.AKADEMIA.get("sezon_do"),
                 "wolne": C.AKADEMIA.get("dni_wolne", [])}

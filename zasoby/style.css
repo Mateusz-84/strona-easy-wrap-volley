@@ -2719,3 +2719,7 @@ body.strefa-glowna{min-height:100svh;display:flex;flex-direction:column}
   .strefa-glowna .w2__logo-ak{width:110px;height:110px}
   .strefa-glowna .w2__opis{margin:10px 0 0}
 }
+.kal-sub__wiecej>summary{list-style:none;display:inline-flex;cursor:pointer;margin-top:12px}
+.kal-sub__wiecej>summary::-webkit-details-marker{display:none}
+.kal-sub__wiecej[open]>summary{display:none}
+.kal-sub__wiecej .kal-sub__przyciski{margin-top:4px}
