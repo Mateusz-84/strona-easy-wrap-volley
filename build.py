@@ -2531,6 +2531,14 @@ class Budowa:
             pyt.append(("Czy dzieci są w Akademii bezpieczne?",
                         "Tak. Klub stosuje Standardy Ochrony Małoletnich, a każda osoba pracująca z dziećmi ma aktualne "
                         'zaświadczenie o niekaralności. Więcej w sekcji <a href="#ochrona">Bezpieczeństwo dzieci</a>.'))
+        pyt.append(("Jak wygląda pierwszy trening?",
+                    "Trening trwa 90 minut: rozgrzewka, ćwiczenia z piłką i gra w małych składach. Nowa zawodniczka nie musi niczego umieć. "
+                    'Krok po kroku opisujemy to w poradniku <a href="akademia-poradnik/pierwszy-trening-siatkowki.html">'
+                    "o pierwszym treningu siatkówki</a>."))
+        # Najpierw to, o co rodzice pytają przed pierwszym treningiem: miejsce, sprzęt, pierwszy trening, zapis, koszt
+        kolejnosc = ["Czy można przyjść na bezpłatny trening próbny?", "Gdzie odbywają się treningi siatkówki dla dziewcząt?",
+                     "Co zabrać na trening?", "Jak wygląda pierwszy trening?", "Jak zapisać córkę na trening próbny?"]
+        pyt.sort(key=lambda x: kolejnosc.index(x[0]) if x[0] in kolejnosc else len(kolejnosc))
         return pyt
 
     def faq_druzyny(self):
