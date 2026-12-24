@@ -137,7 +137,7 @@ ZYCZENIA = {
     "film": "zyczenia/swieta-2026.mp4",
     "okladka": "zyczenia/swieta-2026.webp",
     "opis": "Życzenia świąteczne od drużyny Easy Wrap Volley Kobyłka",
-    "strony": ["easy-wrap-volley.html", "biznes.html", "akademia.html"],   # 2. liga, partner meczu, Akademia
+    "strony": ["index.html"],   # tylko pierwsza strona (wybór 2. liga / Akademia)
 }
 
 # Zdjęcie w tle karty WYGRANEGO meczu („znak wodny”).
