@@ -2096,9 +2096,9 @@ class Budowa:
 
     def formularz_firm(self, strona, cel=None, temat=None, zrodlo=None, przycisk=None, plik=None, kotwica="wspolpraca",
                        rodzaj=False, wiadomosc_podpowiedz=None, wiadomosc=""):
-        """Formularz „Porozmawiajmy o współpracy” (FormSubmit, na skrzynkę klubu). strona: "glowna" albo "biznes".
+        """Formularz „Porozmawiajmy o współpracy” (FormSubmit, na C.EMAIL_PARTNERZY). strona: "glowna" albo "biznes".
         Pola wymagane: imię i nazwisko, firma, telefon, e-mail. Wiadomość nieobowiązkowa. Bez pakietów i cen."""
-        cel = cel or C.KLUB["email"]
+        cel = cel or getattr(C, "EMAIL_PARTNERZY", None) or C.KLUB["email"]
         baza = C.KLUB["adres_strony"].rstrip("/") + "/"
         plik = plik if plik is not None else ("" if strona == "glowna" else "biznes.html")
         adres_po = baza + plik + "?zgloszenie=wyslane#" + kotwica
