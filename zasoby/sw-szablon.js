@@ -26,7 +26,7 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET') return;
   var url = new URL(r.url);
   if (url.origin !== self.location.origin) return;           // statystyki, wyniki na żywo, mapy – bez zmian
-  if (/\.(ics)$/.test(url.pathname) || url.pathname.indexOf('statystyki') !== -1) return;
+  if (/\.(ics|mp4)$/.test(url.pathname) || url.pathname.indexOf('statystyki') !== -1) return;
 
   if (r.mode === 'navigate' || (r.headers.get('accept') || '').indexOf('text/html') !== -1) {
     e.respondWith(fetch(r).then(function (odp) {

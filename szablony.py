@@ -1283,6 +1283,28 @@ def hero(p, m):
 # Zapowiedź meczu – plakat z FB/IG pokazywany przez kilka sekund
 #   Domyślnie ukryty (hidden) – pokazuje go JavaScript, więc bez JS nic nie zasłania strony.
 # ---------------------------------------------------------------------
+def okienko_zyczen(p, k):
+    """Nakładka z rolką z życzeniami (C.ZYCZENIA). O pokazaniu decyduje main.js (data wg czasu polskiego),
+    film pobiera się dopiero po otwarciu nakładki."""
+    if not k or not k.get("wlaczone") or not jest_plik(k.get("film")) or not jest_plik(k.get("okladka")):
+        return ""
+    if date.today().isoformat() > k["do"]:
+        return ""
+    okladka = src_img(p, k["okladka"])
+    return f"""
+<div class="zycz" data-zyczenia data-od="{e(k["od"])}" data-do="{e(k["do"])}" role="dialog" aria-modal="true" aria-label="{e(k["opis"])}" hidden>
+  <div class="zycz__tlo" aria-hidden="true"></div>
+  <div class="zycz__snieg" aria-hidden="true"></div>
+  <div class="zycz__ramka">
+    <video class="zycz__film" data-src="{src_img(p, k["film"])}" data-poster="{okladka}" playsinline preload="none" disablepictureinpicture aria-label="{e(k["opis"])}"></video>
+    <button class="zycz__zamknij" type="button" data-zycz-zamknij aria-label="Zamknij życzenia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="zycz__start" type="button" data-zycz-start aria-label="Odtwórz życzenia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button>
+    <button class="zycz__dzwiek" type="button" data-zycz-dzwiek hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zycz__glosnik" d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="zycz__fale" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="zycz__skos" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span></span></button>
+    <div class="zycz__pasek" aria-hidden="true"><span></span></div>
+  </div>
+</div>"""
+
+
 def okienko_zapowiedzi(p, z, konfig, mecz):
     if not z or not jest_plik(z.get("plik")) or mecz is None:
         return ""

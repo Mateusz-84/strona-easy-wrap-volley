@@ -89,6 +89,108 @@ window.vkLicznik = (function () {
   }
 
   /* ---------------------------------------------------------------
+     ROLKA Z ŻYCZENIAMI – nakładka przy każdym otwarciu strony
+     (tylko w dniach data-od … data-do, czas polski; podgląd: ?zyczenia=1)
+       • najpierw próbuje zagrać z dźwiękiem; gdy przeglądarka tego zabrania,
+         gra bez dźwięku, a pierwsze dotknięcie włącza dźwięk od początku,
+       • zamyka się krzyżykiem, klawiszem Esc, kliknięciem w tło i po filmie.
+     --------------------------------------------------------------- */
+  (function () {
+    var okno = document.querySelector('[data-zyczenia]');
+    if (!okno) return;
+    var dzis;
+    try { dzis = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var t = new Date(); dzis = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+    if (!/[?&]zyczenia=1/.test(location.search) && (dzis < okno.dataset.od || dzis > okno.dataset.do)) return;
+
+    var html = document.documentElement;
+    var film = okno.querySelector('video');
+    var ramka = okno.querySelector('.zycz__ramka');
+    var bZamknij = okno.querySelector('[data-zycz-zamknij]');
+    var bStart = okno.querySelector('[data-zycz-start]');
+    var bDzwiek = okno.querySelector('[data-zycz-dzwiek]');
+    var pasek = okno.querySelector('.zycz__pasek span');
+    var spokojnie = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var poprzedni = document.activeElement, zamkniete = false, bylDzwiek = false;
+
+    okno.querySelector('.zycz__tlo').style.backgroundImage = 'url("' + film.dataset.poster + '")';
+    if (!spokojnie) {
+      var platki = '';
+      for (var i = 0; i < 26; i++) {
+        platki += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;--r:' + (3 + Math.random() * 5).toFixed(1) + 'px;--t:' +
+          (9 + Math.random() * 9).toFixed(1) + 's;--o:-' + (Math.random() * 18).toFixed(1) + 's;--d:' + (Math.random() * 80 - 40).toFixed(0) + 'px"></i>';
+      }
+      okno.querySelector('.zycz__snieg').innerHTML = platki;
+    }
+
+    function stan() {
+      var cicho = film.muted;
+      bDzwiek.hidden = film.paused && !film.currentTime;
+      bDzwiek.classList.toggle('zycz__dzwiek--cicho', cicho);
+      bDzwiek.querySelector('span').textContent = cicho ? 'Włącz dźwięk' : '';
+      bDzwiek.setAttribute('aria-label', cicho ? 'Włącz dźwięk' : 'Wyłącz dźwięk');
+    }
+    function pokazStart() { bStart.hidden = false; stan(); }
+    function graj(zDzwiekiem) {
+      film.muted = !zDzwiekiem;
+      var o = film.play();
+      if (!o || !o.then) { stan(); return; }
+      o.then(function () { if (zDzwiekiem) bylDzwiek = true; bStart.hidden = true; stan(); }, function (blad) {
+        if (zamkniete || (blad && blad.name === 'AbortError')) return;
+        if (zDzwiekiem) graj(false); else pokazStart();
+      });
+    }
+    function wlaczDzwiek() {
+      if (!bylDzwiek) { try { film.currentTime = 0; } catch (e) {} }   // pierwszy raz: życzenia od początku
+      bylDzwiek = true;
+      graj(true);
+    }
+    function zamknij() {
+      if (zamkniete) return;
+      zamkniete = true;
+      film.pause();
+      document.removeEventListener('keydown', klawisz);
+      html.classList.remove('zycz-otwarte');
+      okno.classList.add('znika');
+      setTimeout(function () {
+        okno.hidden = true;
+        film.removeAttribute('src'); film.load();
+        if (poprzedni && poprzedni.focus) poprzedni.focus({ preventScroll: true });
+      }, spokojnie ? 0 : 320);
+    }
+    function klawisz(e) {
+      if (e.key === 'Escape') { zamknij(); return; }
+      if (e.key !== 'Tab') return;
+      var pola = [bZamknij, bStart, bDzwiek].filter(function (b) { return !b.hidden; });
+      var nr = pola.indexOf(document.activeElement);
+      e.preventDefault();
+      pola[(nr + (e.shiftKey ? -1 : 1) + pola.length) % pola.length].focus();
+    }
+
+    film.addEventListener('timeupdate', function () {
+      if (film.duration) pasek.style.transform = 'scaleX(' + (film.currentTime / film.duration) + ')';
+    });
+    film.addEventListener('ended', zamknij);
+    okno.addEventListener('click', function (e) {
+      if (e.target.closest('[data-zycz-zamknij]') || !ramka.contains(e.target)) { zamknij(); return; }
+      if (e.target.closest('[data-zycz-dzwiek]') && !film.muted) { film.muted = true; stan(); return; }
+      if (film.muted || film.paused) wlaczDzwiek();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (zamkniete || !film.currentTime) return;
+      if (document.hidden) film.pause(); else graj(!film.muted);
+    });
+    document.addEventListener('keydown', klawisz);
+
+    film.poster = film.dataset.poster;
+    film.src = film.dataset.src;
+    html.classList.add('zycz-otwarte');
+    okno.hidden = false;
+    bZamknij.focus({ preventScroll: true });
+    if (spokojnie) pokazStart(); else graj(true);
+  })();
+
+  /* ---------------------------------------------------------------
      ZAPOWIEDŹ MECZU – plakat z FB/IG na kilka sekund
        • znika sam po N sekundach (pasek pokazuje, ile zostało),
        • zamyka się kliknięciem, krzyżykiem albo klawiszem Esc,
@@ -96,7 +198,7 @@ window.vkLicznik = (function () {
        • domyślnie tylko raz na wizytę (nie po każdym odświeżeniu).
      --------------------------------------------------------------- */
   var zapowiedz = document.querySelector('[data-zapowiedz]');
-  if (zapowiedz) {
+  if (zapowiedz && !document.documentElement.classList.contains('zycz-otwarte')) {
     var kluczPamieci = 'zapowiedz-' + zapowiedz.dataset.klucz;
     var juzWidziana = false;
     try { juzWidziana = zapowiedz.dataset.raz === '1' && sessionStorage.getItem(kluczPamieci) === '1'; } catch (e) {}
@@ -963,7 +1065,7 @@ window.vkLicznik = (function () {
   };
   if (!UKLAD[swieto]) return;
 
-  var cele = document.querySelectorAll('.naglowek .logo img, .naglowek .logo > svg, .wybor__logo, .ak-hero__logo');
+  var cele = document.querySelectorAll('.naglowek .logo img, .naglowek .logo > svg, .nk__logo img, .sg-naglowek__logo img, .wybor__logo, .w2__logo-ak, .ak-hero__logo, .ak-hero__logo-male');
   Array.prototype.forEach.call(cele, function (el, nr) {
     var src = el.getAttribute('src') || '';
     var kolo = /akademia/i.test(src) || el.classList.contains('wybor__logo--okragle') || el.classList.contains('ak-hero__logo');
@@ -972,14 +1074,20 @@ window.vkLicznik = (function () {
     opak.className = 'sw sw--' + swieto + ' sw--' + (kolo ? 'kolo' : 'tarcza');
     if (el.classList.contains('wybor__logo')) opak.className += ' sw--wybor';
     if (el.classList.contains('ak-hero__logo')) opak.className += ' sw--ak-hero';
-    if (el.closest('.naglowek')) opak.className += ' sw--naglowek';
+    if (el.closest('.naglowek, .nk, .sg-naglowek')) opak.className += ' sw--naglowek';
     opak.title = PODPIS[swieto] || '';
     ['order', 'justifySelf', 'alignSelf', 'gridColumn', 'gridRow'].forEach(function (w) { if (cs[w]) opak.style[w] = cs[w]; });
     el.parentNode.insertBefore(opak, el);
     opak.appendChild(el);
     var warstwa = document.createElement('span');
     warstwa.className = 'sw__warstwa'; warstwa.setAttribute('aria-hidden', 'true');
-    UKLAD[swieto][kolo ? 'kolo' : 'tarcza'].forEach(function (x, i) {
+    var uklad = UKLAD[swieto][kolo ? 'kolo' : 'tarcza'];
+    // w nagłówku herb jest mały i obok stoi napis: nakrycie głowy mieści się nad herbem, bez fajerwerków
+    if (!kolo && el.closest('.naglowek, .nk, .sg-naglowek')) {
+      if (swieto === 'bn') uklad = [[20, -20, 70, CZAPKA, 'sw__el--obr18']];
+      if (swieto === 'nowyrok') uklad = [[46, -22, 52, CZAPECZKA, 'sw__el--obr18']];
+    }
+    uklad.forEach(function (x, i) {
       var s = document.createElement('span');
       s.className = 'sw__el' + (x[4] ? ' ' + x[4] : '');
       s.style.left = x[0] + '%'; s.style.top = x[1] + '%'; s.style.width = x[2] + '%';

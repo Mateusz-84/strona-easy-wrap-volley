@@ -489,6 +489,8 @@ def rozdziel_napisy(html):
 
 def zapisz(sciezka, tekst):
     if sciezka.endswith(".html"):
+        if sciezka in getattr(C, "ZYCZENIA", {}).get("strony", []):    # rolka z życzeniami jako nakładka
+            tekst = tekst.replace("</body>", S.okienko_zyczen("", C.ZYCZENIA) + "\n</body>", 1)
         tekst = rozdziel_napisy(popraw_obrazki(ukryj_maile(linkuj_hale(seo_glowa(sciezka, tekst)))))
         if sciezka != "404.html":
             STRONY_HTML.append(sciezka)

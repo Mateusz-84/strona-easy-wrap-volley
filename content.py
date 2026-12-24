@@ -127,6 +127,19 @@ ZAPOWIEDZ = {
     "raz_na_wizyte": True,              # True = pokaż tylko przy pierwszym wejściu (nie po każdym odświeżeniu)
 }
 
+# Rolka z życzeniami – nakładka z filmem przy KAŻDYM otwarciu wybranych stron, tylko w podanych dniach
+#   (daty włącznie, czas polski). Po dacie "do" znika sama. Film pionowy 9:16 (mp4 H.264) i okładka leżą w img/zyczenia/.
+#   Podgląd poza terminem: dopisz do adresu ?zyczenia=1
+ZYCZENIA = {
+    "wlaczone": True,
+    "od": "2026-12-24",
+    "do": "2026-12-26",
+    "film": "zyczenia/swieta-2026.mp4",
+    "okladka": "zyczenia/swieta-2026.webp",
+    "opis": "Życzenia świąteczne od drużyny Easy Wrap Volley Kobyłka",
+    "strony": ["easy-wrap-volley.html", "biznes.html", "akademia.html"],   # 2. liga, partner meczu, Akademia
+}
+
 # Zdjęcie w tle karty WYGRANEGO meczu („znak wodny”).
 #   Źródło: post opublikowany do kilku dni po meczu z hashtagiem (np. #wygrana).
 #   Ręcznie: wrzuć zdjęcie do img/wyniki/ z nazwą <drużyna>-<data meczu>,

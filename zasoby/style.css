@@ -2731,3 +2731,40 @@ body.strefa-glowna{min-height:100svh;display:flex;flex-direction:column}
   html[data-czcionka="2"] .kadra:not(.kadra--siatka) .zawodniczka{height:min(calc(64cqw * 4 / 3),calc((100svh - 190px) / 1.5))}
   .kadra:not(.kadra--siatka) .zawodniczka__foto{height:88%}
 }
+
+/* Świąteczne dodatki przy herbie w nowych nagłówkach (style nagłówka nie mogą zmieniać ich rozmiaru) */
+.nk__logo .sw,.sg-naglowek__logo .sw,.sg-naglowek__logo .sw span{display:block;letter-spacing:0;line-height:0}
+.nk__logo .sw__el svg,.sg-naglowek__logo .sw__el svg{width:100%;height:auto;max-width:none}
+
+/* =====================================================================
+   ROLKA Z ŻYCZENIAMI – nakładka z filmem 9:16 (daty w content.py → ZYCZENIA)
+   ===================================================================== */
+html.zycz-otwarte{overflow:hidden}
+.zycz{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:#000F28;animation:zycz-wejscie .4s ease-out}
+.zycz[hidden],.zycz [hidden]{display:none!important}
+.zycz.znika{opacity:0;transition:opacity .3s ease-in}
+.zycz__tlo{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(34px) brightness(.42) saturate(1.15)}
+.zycz__snieg{position:absolute;inset:0;pointer-events:none}
+.zycz__snieg i{position:absolute;top:-12px;width:var(--r);height:var(--r);border-radius:50%;background:#fff;opacity:.75;animation:zycz-snieg var(--t) linear var(--o) infinite}
+.zycz__ramka{position:relative;width:min(calc(100vw - 28px),calc((100vh - 48px) * 9 / 16),460px);width:min(calc(100vw - 28px),calc((100svh - 48px) * 9 / 16),460px);aspect-ratio:9/16;
+  border-radius:24px;overflow:hidden;background:var(--granat-ciemny);box-shadow:0 0 0 2px var(--zolty),0 30px 80px rgba(0,0,0,.55);animation:zycz-ramka .55s cubic-bezier(.2,.9,.3,1.1)}
+.zycz__film{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.zycz button{font-family:var(--font-tresc);cursor:pointer;border:0;display:flex;align-items:center;justify-content:center}
+.zycz button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.zycz button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.zycz__zamknij{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;background:rgba(0,16,40,.72);color:#fff}
+.zycz__start{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--zolty);color:var(--granat-ciemny);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.zycz .zycz__start svg{width:38px;height:38px;fill:currentColor}
+.zycz__dzwiek{position:absolute;right:12px;bottom:18px;min-width:48px;height:48px;padding:0 12px;border-radius:24px;background:rgba(0,16,40,.72);color:#fff}
+.zycz__dzwiek .zycz__glosnik{fill:currentColor}
+.zycz__dzwiek .zycz__skos{display:none}
+.zycz__dzwiek--cicho{right:auto;left:50%;transform:translateX(-50%);gap:10px;padding:0 24px 0 20px;height:52px;border-radius:26px;background:var(--zolty);color:var(--granat-ciemny);font-weight:700;font-size:18px;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.4);animation:zycz-puls 1.8s ease-in-out infinite}
+.zycz__dzwiek--cicho .zycz__fale{display:none}
+.zycz__dzwiek--cicho .zycz__skos{display:inline}
+.zycz__pasek{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.25)}
+.zycz__pasek span{display:block;height:100%;background:var(--zolty);transform:scaleX(0);transform-origin:left;transition:transform .28s linear}
+@keyframes zycz-wejscie{from{opacity:0}to{opacity:1}}
+@keyframes zycz-ramka{from{transform:translateY(24px) scale(.95)}to{transform:none}}
+@keyframes zycz-snieg{to{transform:translate(var(--d),calc(100vh + 30px))}}
+@keyframes zycz-puls{0%,100%{box-shadow:0 8px 26px rgba(0,0,0,.4),0 0 0 0 rgba(255,199,44,.55)}50%{box-shadow:0 8px 26px rgba(0,0,0,.4),0 0 0 12px rgba(255,199,44,0)}}
+@media (prefers-reduced-motion:reduce){.zycz,.zycz__ramka,.zycz__dzwiek--cicho{animation:none}.zycz__pasek span{transition:none}}
