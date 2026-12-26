@@ -1241,6 +1241,7 @@ class Budowa:
             return f"""
 {S.plakat_podstrony(p, 'Aktualności', 'Z życia klubu', 'aktualnosci')}
 <section class="sekcja an"><div class="kontener">
+  <h2 class="ukryte">Lista aktualności</h2>
   {wyr}
   <div class="an-filtry" role="group" aria-label="Kategorie aktualności">{filtry}</div>
   <div class="an-siatka" data-an-lista>{karty}</div>
@@ -1670,7 +1671,7 @@ class Budowa:
   <input type="hidden" name="_next" value="{baza}akademia.html?zgloszenie=wyslane#zapisy">
   <input type="hidden" name="Skąd zgłoszenie" value="{e(zrodlo)}">
   <input type="text" name="_honey" class="ukryte" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <h3 class="ak-form__tytul">Umów bezpłatny trening próbny</h3>
+  <h2 class="ak-form__tytul">Umów bezpłatny trening próbny</h2>
   <p class="ak-form__wstep">Zostaw kontakt – zaproponujemy termin i odpowiemy na Twoje pytania. Wypełnienie zajmie 30 sekund.</p>
   <div class="ak-form__pola">
     <label class="ak-form__pole"><span>Imię córki *</span>

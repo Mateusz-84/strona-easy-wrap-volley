@@ -522,14 +522,14 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
     return f"""{glowa(f"{tytul}", opis, p, wersja, kolor="#1C6FD1", ikona=A.get("logo") and "img/" + A["logo"] or None)}
 <body class="strefa-akademia">
 <a class="przeskocz" href="#tresc">Przejdź do treści</a>
-<div class="belka belka--akademia"><div class="kontener">
+<div class="belka belka--akademia" role="region" aria-label="Powrót do strony klubu"><div class="kontener">
   <a class="belka__wroc" href="{p or './'}">← volleykobylka.pl</a>
 </div></div>
 <header class="naglowek naglowek--akademia">
   <div class="kontener">
     <a class="logo" href="{k_ or '#tresc'}">{logo}<span class="logo__tekst">Akademia Siatkówki<small>Volley · Kobyłka</small></span></a>
     <button class="app-przycisk" type="button" data-instaluj data-aplikacja hidden aria-label="Zainstaluj aplikację Volley Kobyłka" title="Zainstaluj aplikację"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg><span class="app-przycisk__tekst">Aplikacja</span></button>
-    <button class="czcionka-przycisk" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
+    <button class="czcionka-przycisk" type="button" aria-label="A+ – powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
     <button class="menu-przycisk" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><span class="ukryte">Menu</span></button>
     <nav class="menu" id="menu" aria-label="Menu Akademii"><ul>{menu}<li class="menu__app" data-aplikacja hidden><a href="#" data-instaluj>Pobierz aplikację na telefon</a></li></ul></nav>
   </div>
@@ -537,7 +537,7 @@ def uklad_akademii(tytul, opis, tresc, p, wersja, aktualnosci=False, kotwice=Non
 <main id="tresc">
 {tresc}
 </main>
-{f'<div class="ak-pasek" data-ak-pasek><a class="ak-pasek__tel" href="tel:{tel_link(k["telefon"])}">Zadzwoń</a><a class="ak-pasek__zapis" href="{k_}#zapisy">Umów bezpłatny trening próbny</a></div>' if k.get("telefon") else ""}
+{f'<div class="ak-pasek" data-ak-pasek role="region" aria-label="Szybki kontakt"><a class="ak-pasek__tel" href="tel:{tel_link(k["telefon"])}">Zadzwoń</a><a class="ak-pasek__zapis" href="{k_}#zapisy">Umów bezpłatny trening próbny</a></div>' if k.get("telefon") else ""}
 <footer class="stopka stopka--akademia" id="kontakt">
   <div class="kontener">
     <div class="stopka__kolumny">
@@ -1934,7 +1934,7 @@ def naglowek_klubu(p, aktywna=None, wybor=False):
 <header class="nk nk--wybor">
   <div class="kontener nk__wnetrze">
     <a class="nk__logo" href="{p or './'}" aria-label="Volley Kobyłka – strona główna">{herb_k}<span class="nk__nazwa">Volley<small>Kobyłka</small></span></a>
-    <button class="czcionka-przycisk nk__a" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
+    <button class="czcionka-przycisk nk__a" type="button" aria-label="A+ – powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
   </div>
 </header>"""
     return f"""
@@ -1946,13 +1946,13 @@ def naglowek_klubu(p, aktywna=None, wybor=False):
       <div class="nk__panel">
         <ul class="nk__dodatkowe">{dodatkowe}</ul>
         <div class="nk__narzedzia">
-          <button class="czcionka-przycisk" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
+          <button class="czcionka-przycisk" type="button" aria-label="A+ – powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
           <button class="nk__app" type="button" data-instaluj data-aplikacja hidden>Aplikacja na telefon</button>
           <span class="nk__social">{social_linki("belka")}</span>
         </div>
       </div>
     </nav>
-    <button class="czcionka-przycisk nk__a" type="button" aria-label="Powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
+    <button class="czcionka-przycisk nk__a" type="button" aria-label="A+ – powiększ tekst na stronie" title="Powiększ tekst"><span class="czcionka-przycisk__a" aria-hidden="true">A</span><span class="czcionka-przycisk__plus" aria-hidden="true">+</span></button>
     <button class="menu-przycisk nk__przycisk" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><span class="ukryte">Menu</span></button>
   </div>
 </header>"""

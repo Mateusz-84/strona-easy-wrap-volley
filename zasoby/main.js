@@ -1112,9 +1112,9 @@ window.vkLicznik = (function () {
   function poziom() { return html.getAttribute('data-czcionka') || '0'; }
   function opisz(b) {
     var p = poziom(), nast = POZIOMY[(POZIOMY.indexOf(p) + 1) % POZIOMY.length];
-    b.setAttribute('aria-label', nast === '0'
-      ? 'Przywróć zwykły rozmiar tekstu (teraz ' + PROC[p] + ')'
-      : 'Powiększ tekst do ' + PROC[nast] + ' (teraz ' + PROC[p] + ')');
+    b.setAttribute('aria-label', 'A+ – ' + (nast === '0'
+      ? 'przywróć zwykły rozmiar tekstu (teraz ' + PROC[p] + ')'
+      : 'powiększ tekst do ' + PROC[nast] + ' (teraz ' + PROC[p] + ')'));
     b.title = nast === '0' ? 'Zwykły rozmiar tekstu' : 'Powiększ tekst';
     b.setAttribute('aria-pressed', p === '0' ? 'false' : 'true');
     b.setAttribute('data-poziom', p);

@@ -294,7 +294,7 @@ img.herb,img.belka__herb,img.tabela__herb{object-fit:contain}
 .sety{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .sety span{font-family:var(--font-naglowki);font-size:20px;padding:3px 8px 1px;background:rgba(255,255,255,.14);line-height:1}
 .sety span.w{background:var(--zolty);color:var(--granat-ciemny)}
-.mecz--wyjazd .sety span{background:rgba(0,26,63,.12)}
+.mecz--wyjazd .sety span{background:rgba(0,26,63,.07)}
 .mecz--wyjazd .sety span.w{background:var(--granat);color:#fff}
 .wynik-etykieta{display:inline-block;background:var(--zolty);color:var(--granat-ciemny);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px}
 .wynik-etykieta--p{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
@@ -310,7 +310,7 @@ img.herb,img.belka__herb,img.tabela__herb{object-fit:contain}
 .zawodniczka__foto{position:absolute;inset:auto 0 0 0;width:100%;height:92%;object-fit:contain;object-position:bottom;z-index:-1}
 /* Brak zdjęcia: inicjały w barwach klubu zamiast szarej sylwetki */
 .zawodniczka__inicjaly{position:absolute;left:16px;top:50%;transform:translateY(-60%);font-family:var(--font-naglowki);font-size:110px;line-height:1;color:var(--zolty)}
-.zawodniczka__opis{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,26,63,.92) 40%)}
+.zawodniczka__opis{position:absolute;left:0;right:0;bottom:0;padding:16px;padding-top:30px;background:linear-gradient(transparent,rgba(0,26,63,.92) 28px)}
 .zawodniczka__poz{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--zolty)}
 .kapitan{display:inline-grid;place-content:center;width:20px;height:20px;background:var(--zolty);color:var(--granat-ciemny);margin-left:4px;letter-spacing:0}
 .zawodniczka h3{font-size:38px;line-height:.85}
@@ -324,7 +324,7 @@ img.herb,img.belka__herb,img.tabela__herb{object-fit:contain}
 @media (max-width:767px){
   .kadra--siatka .zawodniczka__numer{font-size:140px;top:-16px}
   .kadra--siatka .zawodniczka__inicjaly{font-size:72px;left:12px;top:36%}
-  .kadra--siatka .zawodniczka__opis{padding:10px}
+  .kadra--siatka .zawodniczka__opis{padding:28px 10px 10px}
   .kadra--siatka .zawodniczka h3{font-size:26px;overflow-wrap:anywhere}
   .kadra--siatka .zawodniczka h3 span{font-size:18px}
   .kadra--siatka .zawodniczka__poz{font-size:11px;letter-spacing:.08em}
@@ -2768,3 +2768,18 @@ html.zycz-otwarte{overflow:hidden}
 @keyframes zycz-snieg{to{transform:translate(var(--d),calc(100vh + 30px))}}
 @keyframes zycz-puls{0%,100%{box-shadow:0 8px 26px rgba(0,0,0,.4),0 0 0 0 rgba(255,199,44,.55)}50%{box-shadow:0 8px 26px rgba(0,0,0,.4),0 0 0 12px rgba(255,199,44,0)}}
 @media (prefers-reduced-motion:reduce){.zycz,.zycz__ramka,.zycz__dzwiek--cicho{animation:none}.zycz__pasek span{transition:none}}
+
+/* Dostępność (WCAG 2.2 AA): element z fokusem nie chowa się pod przyklejonym nagłówkiem ani dolnym paskiem */
+html{scroll-padding-top:96px;scroll-padding-bottom:24px}
+@media (max-width:899px){html{scroll-padding-bottom:96px}}
+.przeskocz:focus{position:fixed;z-index:250}
+/* Dolne przyciski schowane podczas przewijania wysuwają się, gdy dostaną fokus z klawiatury */
+.lepki-cta.ukryty:focus-visible{transform:none;opacity:1;pointer-events:auto}
+.ak-pasek.ukryty:focus-within,.ak-pasek--ukryty:focus-within{transform:none}
+/* Powiększone odstępy między literami i wierszami (WCAG 1.4.12) – nic nie jest ucinane */
+.wb__pod{white-space:normal}
+.logo-sp{overflow-wrap:anywhere}
+.sg-naglowek>*{flex-wrap:wrap}
+.filtry{scroll-padding-inline:16px}
+.gl-duza,.gl-duza>span{white-space:normal}
+.gl-liczby__siatka>*{min-width:0}
