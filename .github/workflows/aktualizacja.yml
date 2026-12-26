@@ -3,8 +3,7 @@
 # ---------------------------------------------------------------------
 #  Co robi: pobiera terminarz, wyniki i tabelę ze stron związków,
 #  buduje stronę i publikuje ją:
-#   • na GitHub Pages (zawsze) – adres w Settings → Pages,
-#   • dodatkowo na serwer FTP – tylko gdy wpiszesz dane FTP (sekrety).
+#   • na GitHub Pages – adres w Settings → Pages.
 #
 #  Kiedy działa:
 #   • według harmonogramu poniżej (GitHub często opóźnia lub pomija część uruchomień),
@@ -12,7 +11,7 @@
 #   • ręcznie: zakładka Actions → „Aktualizacja strony” → Run workflow.
 #
 #  Opcjonalne sekrety (Settings → Secrets and variables → Actions):
-#   FTP_SERWER, FTP_UZYTKOWNIK, FTP_HASLO, FTP_FOLDER, META_TOKEN
+#   META_TOKEN
 #  Szczegóły w INSTRUKCJA.md.
 # =====================================================================
 name: Aktualizacja strony
@@ -42,8 +41,6 @@ jobs:
       pages: read                  # odczyt ustawień GitHub Pages
     env:
       TZ: Europe/Warsaw            # daty i godziny w polskim czasie
-      # Czy wpisano dane FTP? Dopóki nie – strona trafia tylko na GitHub Pages.
-      MA_FTP: ${{ secrets.FTP_SERWER != '' && secrets.FTP_HASLO != '' }}
     steps:
       - name: Pobierz pliki repozytorium
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -87,17 +84,6 @@ jobs:
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: ./strona
-
-      - name: Wgraj na serwer FTP (tylko zmienione pliki)
-        if: env.MA_FTP == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERWER }}
-          username: ${{ secrets.FTP_UZYTKOWNIK }}
-          password: ${{ secrets.FTP_HASLO }}
-          server-dir: ${{ secrets.FTP_FOLDER || './' }}
-          local-dir: ./strona/
-          protocol: ${{ vars.FTP_PROTOKOL || 'ftps' }}   # gdy serwer nie obsługuje FTPS: zmienna FTP_PROTOKOL = ftp
 
   publikuj:
     needs: buduj
