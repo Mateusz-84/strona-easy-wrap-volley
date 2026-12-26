@@ -25,10 +25,9 @@ on:
     paths-ignore: ["dane/**", "img/herby/**", "img/zapowiedz/**", "img/wyniki/**", "**.md"]
   workflow_dispatch:
 
-permissions:
-  contents: write                  # zapis kopii danych ze związków
-  pages: write                     # publikacja na GitHub Pages
-  id-token: write                  # potwierdzenie tożsamości przy publikacji Pages
+# Uprawnienia nadawane osobno każdemu zadaniu (tylko tyle, ile potrzebuje)
+permissions: {}
+# Dodatki przypięte do konkretnej wersji (skrót commita) – aby je zaktualizować, zmień skrót i numer w komentarzu.
 
 concurrency:
   group: aktualizacja-strony
@@ -38,16 +37,19 @@ jobs:
   buduj:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write              # zapis kopii danych ze związków
+      pages: read                  # odczyt ustawień GitHub Pages
     env:
       TZ: Europe/Warsaw            # daty i godziny w polskim czasie
       # Czy wpisano dane FTP? Dopóki nie – strona trafia tylko na GitHub Pages.
       MA_FTP: ${{ secrets.FTP_SERWER != '' && secrets.FTP_HASLO != '' }}
     steps:
       - name: Pobierz pliki repozytorium
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Przygotuj Pythona
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
 
@@ -79,16 +81,16 @@ jobs:
           git push
 
       - name: Przygotuj publikację na GitHub Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
       - name: Spakuj stronę dla GitHub Pages
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: ./strona
 
       - name: Wgraj na serwer FTP (tylko zmienione pliki)
         if: env.MA_FTP == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ secrets.FTP_SERWER }}
           username: ${{ secrets.FTP_UZYTKOWNIK }}
@@ -100,10 +102,13 @@ jobs:
   publikuj:
     needs: buduj
     runs-on: ubuntu-latest
+    permissions:
+      pages: write                 # publikacja na GitHub Pages
+      id-token: write              # potwierdzenie tożsamości przy publikacji Pages
     environment:
       name: github-pages
       url: ${{ steps.publikacja.outputs.page_url }}
     steps:
       - name: Opublikuj na GitHub Pages
         id: publikacja
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

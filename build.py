@@ -12,6 +12,7 @@
 #  kolory i układ w zasoby/style.css.
 # =====================================================================
 
+import base64
 import hashlib
 import json
 import re
@@ -2988,6 +2989,58 @@ def zapas_licznika(bez_internetu):
     S.LICZNIK_DZIENNIK = dict(sorted(dziennik.items()))
 
 
+def polityka_bezpieczenstwa(wyjscie):
+    """Dokłada do każdej strony politykę bezpieczeństwa treści (CSP): przeglądarka ładuje tylko dozwolone źródła,
+    a ze skryptów wpisanych w HTML wykonuje wyłącznie te, które powstały przy budowaniu (skrót SHA-256).
+    Nowe zewnętrzne źródło (np. mapa, film) trzeba dopisać tutaj, inaczej przeglądarka je zablokuje."""
+    domena = C.KLUB["adres_strony"].rstrip("/")
+    A = getattr(C, "ANALITYKA", {}) or {}
+    skrypty, obrazy, polaczenia = [], [], []
+    if A.get("ga4"):
+        skrypty.append("https://www.googletagmanager.com")
+        obrazy += ["https://www.googletagmanager.com", "https://*.google-analytics.com"]
+        polaczenia += ["https://www.googletagmanager.com", "https://*.google-analytics.com",
+                       "https://*.analytics.google.com"]
+    if A.get("meta_pixel"):
+        skrypty.append("https://connect.facebook.net")
+        obrazy.append("https://www.facebook.com")
+        polaczenia += ["https://www.facebook.com", "https://connect.facebook.net"]
+    for folder, _, pliki in os.walk(wyjscie):
+        for plik in pliki:
+            if not plik.endswith(".html"):
+                continue
+            sciezka = os.path.join(folder, plik)
+            with open(sciezka, encoding="utf-8", newline="") as f:
+                html_ = f.read()
+            if '<meta charset="utf-8">' not in html_ or "Content-Security-Policy" in html_:
+                continue
+            skroty = []
+            for atrybuty, kod in re.findall(r"<script\b([^>]*)>(.*?)</script>", html_, flags=re.S | re.I):
+                if "src=" in atrybuty or "json" in atrybuty:     # pliki i dane (nie są wykonywane)
+                    continue
+                skrot = "'sha256-" + base64.b64encode(hashlib.sha256(kod.encode("utf-8")).digest()).decode() + "'"
+                if skrot not in skroty:
+                    skroty.append(skrot)
+            zasady = [
+                ("default-src", ["'self'", domena]),
+                ("script-src", ["'self'", domena] + skrypty + skroty),
+                ("style-src", ["'self'", "'unsafe-inline'", domena]),
+                ("img-src", ["'self'", "data:", "blob:", domena] + obrazy),
+                ("media-src", ["'self'", "blob:", domena]),
+                ("font-src", ["'self'", "data:", domena]),
+                ("connect-src", ["'self'", domena, "https://abacus.jasoncameron.dev", "https://formsubmit.co"] + polaczenia),
+                ("frame-src", ["'self'", "https://docs.google.com"]),
+                ("form-action", ["'self'", domena, "https://formsubmit.co"]),
+                ("object-src", ["'none'"]),
+                ("base-uri", ["'self'"]),
+            ]
+            csp = "; ".join(f"{nazwa} {' '.join(zrodla_)}" for nazwa, zrodla_ in zasady)
+            html_ = html_.replace('<meta charset="utf-8">',
+                                  f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{csp}">', 1)
+            with open(sciezka, "w", encoding="utf-8", newline="\n") as f:
+                f.write(html_)
+
+
 def main():
     bez_internetu = "--bez-internetu" in sys.argv
     zapas_licznika(bez_internetu)
@@ -3150,6 +3203,7 @@ def main():
     ile = S.generuj_warianty(WYJSCIE)
     if ile:
         print(f"  Mniejsze wersje zdjęć: {ile}")
+    polityka_bezpieczenstwa(WYJSCIE)   # na samym końcu – gdy wszystkie strony są gotowe
     print(f"\nGotowe! Strona jest w folderze: {WYJSCIE}")
     print(f"  Meczów: {len(b.mecze)}, aktualności: {len(b.newsy)}")
     if nm:
