@@ -2217,7 +2217,12 @@ def strona_glowna_v2(p, wersja, m=None, mecz_partnera=None, lider=False, wiersz=
     postacie = ""
     if z_foto:
         z = z_foto[date.today().toordinal() % len(z_foto)]
-        postacie = (f'<img class="w2__postac" src="{src_img(p, z["zdjecie"])}" alt="" width="368" height="450" fetchpriority="high">'
+        foto = src_img(p, z["zdjecie"])
+        szer = _szerokosc(z["zdjecie"])
+        if szer and z["zdjecie"].lower().endswith(".webp"):
+            WARIANTY.add((z["zdjecie"], szer))
+            foto = foto.replace("img/", f"img/_w{szer}/", 1)
+        postacie = (f'<img class="w2__postac" src="{foto}" alt="" width="368" height="450" fetchpriority="high">'
                     f'<span class="w2__podpis">#{z["numer"]} {e(z["imie"])} {e(z["nazwisko"])}</span>')
     znaczek = (f'Lider 2. ligi kobiet · grupa 2' if lider else C.DRUZYNY['seniorki']['liga'])
     h = A.get("harmonogram") or []

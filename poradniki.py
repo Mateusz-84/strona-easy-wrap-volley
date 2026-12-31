@@ -115,9 +115,9 @@ przechodzą do gry w większych drużynach. Pełny plan treningów znajdziesz na
     {
         "adres": "jakie-buty-do-siatkowki-dla-dziecka",
         "tytul": "Buty do siatkówki dla dziewczynki – jakie wybrać?",
-        "title_seo": "Buty do siatkówki dla dzieci i dziewczynki – jak wybrać?",
-        "opis": "Buty do siatkówki dla dziewczynki: halowe czy siatkarskie, jak zmierzyć stopę i dobrać rozmiar, "
-                "na co patrzeć w sklepie i kiedy wymienić. Poradnik dla rodziców.",
+        "title_seo": "Buty do siatkówki dziewczęce i dla dzieci – jak wybrać?",
+        "opis": "Jakie buty do siatkówki dla dziewczynki? Halowe czy siatkarskie, jak zmierzyć stopę i dobrać "
+                "rozmiar, kiedy kupić nowe. Krótki poradnik trenerski dla rodziców.",
         "zajawka": "Buty halowe czy biegowe, jaki rozmiar i czy potrzebne są nakolanniki.",
         "data": "2026-11-15",
         "tresc": """

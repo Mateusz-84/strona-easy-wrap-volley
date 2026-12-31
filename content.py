@@ -45,9 +45,9 @@ KLUB = {
     "wyniki_na_zywo": "https://2ligakobiet.volleystation.com/pl/",
     "adres_strony": "https://volleykobylka.pl/",
     # Tytuł strony głównej drużyny w Google (karta przeglądarki i wyniki wyszukiwania)
-    "tytul_glowny": "Easy Wrap Volley Kobyłka – siatkówka kobiet | Volley Kobyłka",
-    "opis": "Siatkówka kobiet Kobyłka – Easy Wrap Volley (Volley Kobyłka), 2. liga kobiet. Terminarz, wyniki, "
-            "tabela, kadra i aktualności. Mecze w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57.",
+    "tytul_glowny": "Easy Wrap Volley Kobyłka – 2. liga kobiet: mecze, wyniki, kadra",
+    "opis": "Easy Wrap Volley Kobyłka gra w 2. lidze siatkówki kobiet. Sprawdź najbliższy mecz, wyniki, tabelę "
+            "i kadrę. Gramy w hali przy PSP nr 3 w Kobyłce, ul. Załuskiego 57.",
 }
 
 # Hala, w której gramy u siebie (używana przy meczach wpisanych ręcznie)

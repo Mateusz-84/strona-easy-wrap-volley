@@ -590,6 +590,7 @@ def przekierowania_starych_adresow(wyjscie):
         znane = set(json.load(open(plik, encoding="utf-8")))
     except Exception:
         znane = set()
+    znane.add("aktualnosci/2026-10-28-uwaga.html")     # stary adres, który Google nadal pamięta (błąd 404)
     teraz = set(STRONY_HTML)
     baza = C.KLUB["adres_strony"].rstrip("/") + "/"
     ile = 0
@@ -1514,6 +1515,13 @@ class Budowa:
   <div class="kontener artykul__kontener">
     <div class="artykul__tresc">{tekst_art}</div>
     {zrodlo_html}
+    <aside class="art-lokalnie"><h2>Treningi siatkówki dla dziewcząt w okolicy</h2>
+      <p>Trenujemy w Kobyłce. Zobacz, jak dojechać na
+      <a href="{pp}siatkowka-dla-dzieci-wolomin.html">siatkówkę z Wołomina</a>,
+      <a href="{pp}siatkowka-dla-dzieci-radzymin.html">z Radzymina</a>,
+      <a href="{pp}siatkowka-dla-dzieci-marki.html">z Marek</a> i
+      <a href="{pp}siatkowka-dla-dzieci-zielonka.html">z Zielonki</a>.</p>
+    </aside>
     {self.ak_ramka_zapisow(A, pp)}
     {S.przycisk_fb(n)}
     <p><a class="sekcja__link" href="{pp}akademia.html#aktualnosci">← Wszystkie aktualności Akademii</a></p>

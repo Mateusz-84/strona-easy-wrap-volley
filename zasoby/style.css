@@ -2783,3 +2783,5 @@ html{scroll-padding-top:96px;scroll-padding-bottom:24px}
 .filtry{scroll-padding-inline:16px}
 .gl-duza,.gl-duza>span{white-space:normal}
 .gl-liczby__siatka>*{min-width:0}
+/* Stopka strony głównej w czcionce systemowej: ma od razu właściwą wysokość, więc kafle nie przeskakują (CLS) */
+.stopka-mini,.stopka-mini *{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:0!important}
