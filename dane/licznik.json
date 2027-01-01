@@ -1,7 +1,8 @@
 {
  "miesiace": {
   "2026-11": 445,
-  "2026-12": 561
+  "2026-12": 561,
+  "2027-01": 1
  },
  "aktualizacja": "2027-01-01",
  "opis": "Liczba wejść na volleykobylka.pl w każdym miesiącu (wejście = przyjście na stronę z zewnątrz)."
